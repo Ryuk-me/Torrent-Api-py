@@ -72,7 +72,7 @@ Each site's categories are listed at [`/api/v1/sites/config`](#site-status-and-c
 
 ```sh
 pip install torrent-api-py               # the SDK: aiohttp, selectolax and pydantic
-pip install "torrent-api-py[server]"     # adds FastAPI, uvicorn, gunicorn and Mangum to run the HTTP API
+pip install "torrent-api-py[server]"     # adds FastAPI, uvicorn, gunicorn, uvicorn-worker and Mangum to run the HTTP API
 pip install "torrent-api-py[redis]"      # adds the Redis client, for cache="redis"
 ```
 
@@ -237,7 +237,7 @@ The default `cache="memory"` keeps everything in the process and writes no files
 
 ### Several workers or processes
 
-Server workers and SDK processes don't share memory. Shared state goes through the cache store; the rest is per process.
+Server workers and SDK processes don't share memory. Shared state goes through the cache store; the rest is per process (and, in the SDK, per client).
 
 | State | Server with several gunicorn workers (`Settings.from_env()`) | SDK in several processes (default `Settings()`) |
 |---|---|---|
@@ -376,7 +376,7 @@ All endpoints are `GET`. Interactive docs are at `/docs`.
 
 ### Search by category
 
-`/api/v1/category?site=therarbg&query=avengers&category=movies` takes the same parameters as search, plus a required `category`. Supported by 1337x and TheRARBG.
+`/api/v1/category?site=therarbg&query=avengers&category=movies` takes the same parameters as search, plus a required `category`. Supported by 1337x, TheRARBG, TGx, Knaben and Uindex.
 
 ### Trending and recent
 

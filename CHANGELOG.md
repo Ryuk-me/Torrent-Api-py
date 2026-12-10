@@ -38,6 +38,8 @@ The project is now also a Python library, published on PyPI as `torrent-api-py`.
 - A scraper crash on a single-site request returns `503` instead of `500`.
 - When the `uploader` or `language` filter empties a single-site page on which some rows had no fetchable magnet, the response is `404` instead of `503`.
 - `/` redirects to `/docs` when there's no `README.md` in the working directory, instead of returning `500`.
+- Rows are checked against the `Torrent` model: a number in a text field becomes a string, and a row that still doesn't fit is dropped and logged instead of failing the page. `null` entries are removed from `files` and `screenshot` lists.
+- `time` is `0` instead of `null` when a site gives none.
 - `/health` reports the package version (`v2.0.0`) instead of `v1.0.1`.
 - The API key is compared in constant time.
 - The server needs its lifespan to run, because that's where it builds its client. Without it (for example `uvicorn --lifespan off`), `/health` still answers but searches return `500` and log why. In 1.x they worked.

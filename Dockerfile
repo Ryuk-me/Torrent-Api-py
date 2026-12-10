@@ -5,7 +5,7 @@ ENV POETRY_VIRTUALENVS_CREATE=false PIP_NO_CACHE_DIR=1 WEB_CONCURRENCY=4
 RUN pip install "poetry>=2,<3"
 # dependencies first, so a code change doesn't reinstall them; the redis extra lets the image use
 # CACHE_BACKEND=redis (without REDIS_URL it uses sqlite)
-COPY pyproject.toml poetry.lock README.md LICENSE ./
+COPY pyproject.toml poetry.lock ./
 RUN poetry install --only main --no-root -E server -E redis
 COPY . .
 RUN poetry install --only-root -E server -E redis
