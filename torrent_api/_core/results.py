@@ -95,13 +95,13 @@ async def _one(site, method, args, page, limit):
         resp = await asyncio.wait_for(get_results(site, method, *args, page, limit), timeout)
     except asyncio.TimeoutError:
         log.warning("%s %s timed out after %ss in a multi-site request", site, method, timeout)
-        return [], "timed out"
+        return [], "timed out", 0
     except Exception:
         log.exception("%s %s failed in a multi-site request", site, method)
-        return [], "error"
+        return [], "error", 0
     if resp is None:
-        return [], "blocked or down"
-    return resp["data"], "ok" if resp["data"] else "no results"
+        return [], "blocked or down", 0
+    return resp["data"], "ok" if resp["data"] else "no results", resp["dropped_without_link"]
 
 
 async def combined(sites, method, args, page=1, limit=0, uploader=None, language=None, skipped=None):
@@ -109,15 +109,17 @@ async def combined(sites, method, args, page=1, limit=0, uploader=None, language
     start_time = time.time()
     statuses = dict(skipped or {})
     results = await asyncio.gather(*(_one(s, method, args, page, _limit(s, limit)) for s in sites))
-    rows = []
-    for site, (data, state) in zip(sites, results):
+    rows, dropped = [], 0
+    for site, (data, state, site_dropped) in zip(sites, results):
         statuses[site] = state
         rows += data
+        dropped += site_dropped
     merged = _merge(rows)
     filtered = _filter({"data": merged, "total": len(merged)}, uploader, language)["data"]
     return _model({
         "data": filtered,
         "duplicates_merged": len(rows) - len(merged),
+        "dropped_without_link": dropped,
         "sites": statuses,
         "time": time.time() - start_time,
     })
@@ -131,7 +133,8 @@ def _model(resp):
             rows.append(Torrent.model_validate(row))
         except ValidationError as e:
             log.warning("dropped a %s row that doesn't fit the model: %s", row.get("site"), e)
-    return SearchResult.model_validate({**resp, "data": rows, "total": len(rows)})
+    # time: results cached before normalize defaulted it to 0 can hold null
+    return SearchResult.model_validate({**resp, "data": rows, "total": len(rows), "time": resp.get("time") or 0})
 
 
 def _single(site, resp, uploader=None, language=None):

@@ -42,7 +42,7 @@ async def test_all_rows_dropped_is_unavailable(fake_sites):
 
 
 async def test_bad_row_is_dropped_not_the_page(fake_sites):
-    FakeSite.rows = [ROW, {**OTHER, "screenshot": [None]}]  # kickass can put None in screenshot
+    FakeSite.rows = [ROW, {**OTHER, "poster": ["not", "a", "string"]}]
     r = await run("fake", "search", ("q",))
     assert [t.name for t in r.data] == [ROW["name"]] and r.total == 1
 
@@ -172,3 +172,55 @@ async def test_site_list(fake_sites):
     assert info["fake"].status == "ok" and info["fake"].url == "https://fake.example" and info["fake"].url_lookup
     assert info["1337x"].status == "needs FLARESOLVERR_URL" and info["1337x"].cloudflare
     assert not info["libgen"].trending and info["yts"].mirrors
+
+
+async def test_none_inside_a_list_field_is_removed_not_the_row(fake_sites):
+    FakeSite.rows = [{**ROW, "screenshot": [None, "https://img"]}]  # kickass can put None in screenshot
+    r = await run("fake", "search", ("q",))
+    assert r.data[0].screenshot == ["https://img"]
+
+
+async def test_multi_site_timeout_and_error_are_reported(fake_sites, monkeypatch):
+    import asyncio
+
+    from torrent_api._core.runtime import Runtime, using
+    from torrent_api.settings import Settings
+
+    FakeSite.rows = [ROW]
+
+    async def slow(self, *a):
+        await asyncio.sleep(5)
+
+    async def boom(self, *a):
+        raise KeyError("layout changed")
+
+    monkeypatch.setattr(FakeSite2, "search", slow)
+    with using(Runtime(Settings(site_timeout=0.1))):
+        r = await run("fake,fake2", "search", ("q",))
+    assert r.total == 1 and r.sites == {"fake": "ok", "fake2": "timed out"}
+    monkeypatch.setattr(FakeSite2, "search", boom)
+    r = await run("fake,fake2", "search", ("q2",))
+    assert r.sites == {"fake": "ok", "fake2": "error"}
+
+
+async def test_multi_site_sums_dropped_without_link(fake_sites):
+    FakeSite.rows = [ROW, ROW_WITHOUT_LINK]
+    r = await run("fake,fake2", "search", ("q",))
+    assert r.dropped_without_link == 2
+
+
+async def test_repeat_request_is_served_from_cache(fake_sites):
+    FakeSite.rows = [ROW]
+    await run("fake", "search", ("Q",))
+    again = await run("FAKE", "search", ("q",), limit=0)
+    assert len(FakeSite.calls) == 1 and again.total == 1
+
+
+async def test_one_name_in_a_list_is_single_and_none_is_multi(fake_sites, monkeypatch):
+    FakeSite.fail = True
+    with pytest.raises(SiteUnavailable):  # single: raises
+        await run(["fake"], "search", ("q",))
+    for name in [n for n in all_sites if n != "fake"]:
+        monkeypatch.delitem(all_sites, name)
+    r = await run(None, "search", ("q",))  # multi even with one site: reports instead of raising
+    assert r.sites == {"fake": "blocked or down"}

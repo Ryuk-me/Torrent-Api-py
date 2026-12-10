@@ -168,6 +168,9 @@ def normalize_item(item, site, now):
         row["files"] = None
     if row["screenshot"] is not None and not isinstance(row["screenshot"], list):
         row["screenshot"] = [row["screenshot"]]
+    for k in ("files", "screenshot"):  # an attribute without a value comes back as None (kickass screenshots)
+        if row[k] is not None:
+            row[k] = [v for v in row[k] if v is not None]
     row["site"] = site
     row["found_on"] = [site]
     for k in ("seeders", "leechers", "downloads"):
