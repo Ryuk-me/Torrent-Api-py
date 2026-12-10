@@ -1,6 +1,7 @@
 from typing import Optional
 from fastapi import APIRouter
-from torrent_api._core.results import serve
+from torrent_api._core.results import run
+from torrent_api.server.errors import reply
 
 router = APIRouter(tags=["Trending Torrents"])
 
@@ -15,8 +16,7 @@ async def get_trending(
     uploader: Optional[str] = None,
     language: Optional[str] = None,
 ):
-    category = category.lower() if category else None
-    return await serve(
-        site, "trending", (category,), page, limit,
+    return reply(await run(
+        site, "trending", (category,), page=page, limit=limit,
         category=category, uploader=uploader, language=language,
-    )
+    ))

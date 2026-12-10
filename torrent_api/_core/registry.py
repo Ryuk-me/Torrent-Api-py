@@ -20,8 +20,10 @@ from torrent_api._sites.animetosho import AnimeTosho
 from torrent_api._sites.uindex import Uindex
 from torrent_api._sites.tokyotosho import Tokyotosho
 from torrent_api._sites.dmhy import Dmhy
+from collections.abc import Sequence
 from urllib.parse import urlsplit
 from torrent_api._core.http import REQUEST_INTERVAL
+from torrent_api.exceptions import SiteRetired, UnknownSite, UnsupportedFeature
 
 # Optional keys of a site:
 #   cloudflare       - its pages are behind a Cloudflare check, so it needs FLARESOLVERR_URL
@@ -356,18 +358,49 @@ sites_config = {
     } for key, site_info in all_sites.items()
 }
 
-class DeprecatedSite(Exception):
-    """Raised for a site that no longer works; main.py turns it into a 410 response."""
+# method -> (flag that says the site supports it, flag that says it supports a category)
+_FEATURES = {
+    "search": (None, None),
+    "search_by_category": ("search_by_category", None),
+    "trending": ("trending_available", "trending_category"),
+    "recent": ("recent_available", "recent_category_available"),
+}
+_LABELS = {"search": "Search", "search_by_category": "Category search", "trending": "Trending", "recent": "Recent"}
 
-    def __init__(self, site):
-        self.site, self.reason = site, deprecated_sites[site]
+
+def unsupported(site, method, category):
+    """Returns why the site can't serve this request, or None if it can."""
+    info = all_sites[site]
+    feature, category_flag = _FEATURES[method]
+    if feature and not info[feature]:
+        return f"{_LABELS[method]} is not available for {site}."
+    if category is not None:
+        if category_flag and not info[category_flag]:
+            return f"{_LABELS[method]} by category is not available for {site}."
+        if category not in info["categories"]:
+            return f"Category {category!r} is not available for {site}."
+    return None
 
 
-def active_sites():
-    return all_sites
+def resolve(site: str | Sequence[str] | None, method: str, category: str | None) -> tuple[list[str], dict[str, str]]:
+    """Returns (sites to run, {site: "not supported"}) for a site argument.
 
-
-def check_if_site_available(site):
-    if site in deprecated_sites:
-        raise DeprecatedSite(site)
-    return all_sites if site in all_sites else False
+    None means every site that supports the request. A string is split on commas; names are
+    stripped, lowercased and deduplicated in order. One named site that can't serve the request
+    raises UnsupportedFeature; in a list of several it is skipped instead.
+    """
+    if site is None:
+        return [s for s in all_sites if not unsupported(s, method, category)], {}
+    parts = site.split(",") if isinstance(site, str) else site
+    names = list(dict.fromkeys(n.strip().lower() for n in parts if n.strip()))
+    if not names:
+        raise UnknownSite("", all_sites)
+    for name in names:
+        if name in deprecated_sites:
+            raise SiteRetired(name, deprecated_sites[name])
+        if name not in all_sites:
+            raise UnknownSite(name, all_sites)
+    if len(names) == 1 and (problem := unsupported(names[0], method, category)):
+        raise UnsupportedFeature(problem, names[0], all_sites[names[0]]["categories"])
+    skipped = {n: "not supported" for n in names if unsupported(n, method, category)}
+    return [n for n in names if n not in skipped], skipped

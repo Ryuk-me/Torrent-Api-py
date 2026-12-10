@@ -1,32 +1,23 @@
-"""Runs site scrapers through the response cache, puts their results in one shape and builds the reply.
+"""Runs site scrapers through the response cache, puts their results in one shape and returns SearchResult models.
 
-Every route goes through serve(): one site, a comma-separated list of sites, or all of them.
+Every request goes through run(): one site, several sites, or all of them; lookup() fetches one torrent page.
 """
 import asyncio
 import json
 import logging
 import time
 from urllib.parse import urlsplit
-from fastapi import status
-from torrent_api._core.cache import EMPTY_TTL, cache_get, cache_set
+from pydantic import ValidationError
+from torrent_api._core.cache import EMPTY_TTL, cache_get, cache_set, is_down
 from torrent_api._core.runtime import current
-from torrent_api.server.errors import error_handler
-from torrent_api._core.registry import all_sites, check_if_site_available
+from torrent_api._core.registry import all_sites, deprecated_sites, resolve
 from torrent_api._core.normalize import normalize
+from torrent_api.exceptions import InvalidUrl, SiteRetired, SiteUnavailable
+from torrent_api.models import SearchResult, SiteInfo, Torrent
 
 log = logging.getLogger("torrent_api")
 # bump when the shape of a result changes, so stale cached results are not served
 _VERSION = "v3"
-
-# method -> (flag that says the site supports it, flag that says it supports a category)
-_FEATURES = {
-    "search": (None, None),
-    "search_by_category": ("search_by_category", None),
-    "trending": ("trending_available", "trending_category"),
-    "recent": ("recent_available", "recent_category_available"),
-}
-_LABELS = {"search": "Search", "search_by_category": "Category search", "trending": "Trending", "recent": "Recent"}
-
 
 async def _scrape(site, method, args):
     """Runs the scraper on the site's main domain, then on each mirror until one answers."""
@@ -76,48 +67,9 @@ def _filter(resp, uploader, language):
     return {**resp, "data": data, "total": len(data)}
 
 
-def respond(site, resp):
-    if resp is None:
-        return error_handler(
-            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
-            json_message={
-                "error": f"Couldn't get results from {site}: the site is blocked, down, timed out "
-                "or has changed its layout. Try again later."
-            },
-        )
-    if not resp["data"] and resp["dropped_without_link"]:
-        return error_handler(
-            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
-            json_message={
-                "error": f"{site} listed {resp['dropped_without_link']} results, but none of their "
-                "magnet links could be fetched. Try again later."
-            },
-        )
-    if not resp["data"]:
-        return error_handler(
-            status_code=status.HTTP_404_NOT_FOUND,
-            json_message={"error": "Result not found."},
-        )
-    return resp
-
-
 def _limit(site, limit):
     most = all_sites[site]["limit"]
     return most if not limit or limit > most else limit
-
-
-def unsupported(site, method, category):
-    """Returns why the site can't serve this request, or None if it can."""
-    info = all_sites[site]
-    feature, category_flag = _FEATURES[method]
-    if feature and not info[feature]:
-        return f"{_LABELS[method]} is not available for {site}."
-    if category is not None:
-        if category_flag and not info[category_flag]:
-            return f"{_LABELS[method]} by category is not available for {site}."
-        if category not in info["categories"]:
-            return f"Category {category!r} is not available for {site}."
-    return None
 
 
 def _merge(rows):
@@ -163,41 +115,105 @@ async def combined(sites, method, args, page=1, limit=0, uploader=None, language
         rows += data
     merged = _merge(rows)
     filtered = _filter({"data": merged, "total": len(merged)}, uploader, language)["data"]
-    if not filtered:
-        return error_handler(
-            status_code=status.HTTP_404_NOT_FOUND,
-            json_message={"error": "Result not found.", "sites": statuses},
-        )
-    return {
+    return _model({
         "data": filtered,
-        "total": len(filtered),
         "duplicates_merged": len(rows) - len(merged),
         "sites": statuses,
         "time": time.time() - start_time,
-    }
+    })
 
 
-async def serve(site_param, method, args, page=1, limit=0, category=None, uploader=None, language=None):
-    """Answers a request for one site, or for a comma-separated list of sites."""
-    names = list(dict.fromkeys(s.strip().lower() for s in site_param.split(",") if s.strip()))
-    for site in names:
-        if not check_if_site_available(site):  # raises the 410 for retired sites
-            return error_handler(
-                status_code=status.HTTP_404_NOT_FOUND,
-                json_message={"error": f"Selected site not available: {site}", "supported_sites": list(all_sites)},
-            )
-    if not names:
-        return error_handler(status_code=status.HTTP_404_NOT_FOUND, json_message={"error": "No site given."})
-    if len(names) == 1:
-        site = names[0]
-        problem = unsupported(site, method, category)
-        if problem:
-            return error_handler(
-                status_code=status.HTTP_404_NOT_FOUND,
-                json_message={"error": problem, "available_categories": all_sites[site]["categories"]},
-            )
-        resp = await get_results(site, method, *args, page, _limit(site, limit))
-        return respond(site, _filter(resp, uploader, language))
-    skipped = {s: "not supported" for s in names if unsupported(s, method, category)}
-    sites = [s for s in names if s not in skipped]
+def _model(resp):
+    """Builds the SearchResult, dropping (and logging) any row that doesn't fit the Torrent model."""
+    rows = []
+    for row in resp["data"]:
+        try:
+            rows.append(Torrent.model_validate(row))
+        except ValidationError as e:
+            log.warning("dropped a %s row that doesn't fit the model: %s", row.get("site"), e)
+    return SearchResult.model_validate({**resp, "data": rows, "total": len(rows)})
+
+
+def _single(site, resp, uploader=None, language=None):
+    if resp is None:
+        raise SiteUnavailable(site)
+    if not resp["data"] and resp["dropped_without_link"]:
+        raise SiteUnavailable(site, resp["dropped_without_link"])
+    result = _model(_filter(resp, uploader, language))
+    result.sites = {site: "ok" if result.data else "no results"}
+    return result
+
+
+async def run(site, method, args, *, page=1, limit=None, category=None, uploader=None, language=None):
+    """Runs search, search_by_category, trending or recent on one site, several, or all of them (site=None).
+
+    One site raises SiteUnavailable when it fails; several sites report each failure in .sites instead.
+    No results is an empty SearchResult, not an error. limit None or 0 means each site's maximum.
+    """
+    args = tuple(a.lower() if isinstance(a, str) else a for a in args)
+    category = category.lower() if category else None
+    sites, skipped = resolve(site, method, category)
+    if site is not None and len(sites) == 1 and not skipped:
+        site = sites[0]
+        return _single(site, await get_results(site, method, *args, page, _limit(site, limit)), uploader, language)
     return await combined(sites, method, args, page, limit, uploader, language, skipped)
+
+
+def _host(url):
+    return urlsplit(url).netloc.lower().removeprefix("www.")
+
+
+def _lookup_sites():
+    return [s for s, info in all_sites.items() if hasattr(info["website"], "get_torrent_by_url")]
+
+
+async def lookup(url, site=None):
+    """Returns the one torrent on a torrent page. The site is worked out from the URL; site, if given, must match."""
+    site = site.lower() if site else None
+    if site in deprecated_sites:
+        raise SiteRetired(site, deprecated_sites[site])
+    parts = urlsplit(url)
+    # only fetch pages on a supported site's own domain, so the API can't be pointed at arbitrary hosts
+    matches = [
+        s for s, info in all_sites.items()
+        if _host(url) in {_host(b) for b in [info["website"]().BASE_URL, *info.get("mirrors", [])]}
+    ]
+    if parts.scheme not in ("http", "https") or not matches:
+        raise InvalidUrl("URL is not on a supported site.", _lookup_sites())
+    found = matches[0]
+    if site and site != found:
+        raise InvalidUrl(f"URL belongs to {found}, not {site}.")
+    if found not in _lookup_sites():
+        raise InvalidUrl(f"Lookup by URL is not available for {found}.", _lookup_sites())
+    resp = await get_results(found, "get_torrent_by_url", parts._replace(scheme="https", fragment="").geturl())
+    return _single(found, resp)
+
+
+async def _status(name, info):
+    url = info["website"]().BASE_URL
+    if info.get("cloudflare") and not current().settings.flaresolverr_url:
+        status = "needs FLARESOLVERR_URL"
+    elif await is_down(url):
+        status = "down"  # failed recently, so requests skip it until down_ttl passes
+    else:
+        status = "ok"
+    return SiteInfo(
+        name=name,
+        url=url,
+        mirrors=info.get("mirrors", []),
+        categories=info["categories"],
+        limit=info["limit"],
+        search_by_category=info["search_by_category"],
+        trending=info["trending_available"],
+        trending_category=info["trending_category"],
+        recent=info["recent_available"],
+        recent_category=info["recent_category_available"],
+        url_lookup=hasattr(info["website"], "get_torrent_by_url"),
+        cloudflare=bool(info.get("cloudflare")),
+        status=status,
+    )
+
+
+async def site_list():
+    """Every working site with its features and its status: ok, down (failed recently) or needs FLARESOLVERR_URL."""
+    return list(await asyncio.gather(*(_status(name, info) for name, info in all_sites.items())))

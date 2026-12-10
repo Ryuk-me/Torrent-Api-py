@@ -16,7 +16,8 @@ from torrent_api.server.uptime import getUptime
 from torrent_api.server.auth import authenticate_request
 from torrent_api._core.runtime import Runtime, set_default
 from torrent_api.settings import Settings
-from torrent_api._core.registry import DeprecatedSite
+from torrent_api.exceptions import TorrentApiError
+from torrent_api.server.errors import sdk_error
 from contextlib import asynccontextmanager
 from mangum import Mangum
 from math import ceil
@@ -78,12 +79,7 @@ async def health_route(req: Request):
     )
 
 
-@app.exception_handler(DeprecatedSite)
-async def deprecated_site(req: Request, exc: DeprecatedSite):
-    return JSONResponse(
-        status_code=410,
-        content={"error": f"{exc.site} is deprecated: {exc.reason}"},
-    )
+app.add_exception_handler(TorrentApiError, sdk_error)
 
 
 app.include_router(search_router, prefix="/api/v1/search", dependencies=[Depends(authenticate_request)])
