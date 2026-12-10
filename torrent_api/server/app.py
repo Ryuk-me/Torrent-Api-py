@@ -14,8 +14,8 @@ from torrent_api.server.routers.home import router as home_router
 from torrent_api.server.routers.v1.search_url_router import router as search_url_router
 from torrent_api.server.uptime import getUptime
 from torrent_api.server.auth import authenticate_request
-from torrent_api._core.http import close_http_session
-from torrent_api._core.cache import close_cache
+from torrent_api._core.runtime import Runtime, set_default
+from torrent_api.settings import Settings
 from torrent_api._core.registry import DeprecatedSite
 from contextlib import asynccontextmanager
 from mangum import Mangum
@@ -31,9 +31,11 @@ logging.basicConfig(
 
 @asynccontextmanager
 async def lifespan(app):
+    runtime = Runtime(Settings.from_env())
+    set_default(runtime)
     yield
-    await close_http_session()
-    await close_cache()
+    set_default(None)
+    await runtime.aclose()
 
 
 app = FastAPI(

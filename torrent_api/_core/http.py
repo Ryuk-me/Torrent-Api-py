@@ -1,4 +1,3 @@
-import os
 import asyncio
 import json
 import logging
@@ -10,20 +9,13 @@ from selectolax.lexbor import LexborHTMLParser
 from .asyncio_fix import decorator_asyncio_fix
 from torrent_api._core.headers import HEADER_AIO
 from .cache import cache_get, cache_set, is_down, mark_down, mark_up
+from .runtime import current
 
 log = logging.getLogger("torrent_api")
 
-HTTP_PROXY = os.environ.get("HTTP_PROXY", None)
-# optional self-hosted FlareSolverr (or Byparr, same API) used only when a site answers with a Cloudflare block
-FLARESOLVERR_URL = os.environ.get("FLARESOLVERR_URL", "").rstrip("/")
+# the proxy, the optional FlareSolverr (or Byparr, same API) used only when a site answers with a
+# Cloudflare block, and how long a solved clearance is shared come from current().settings
 FLARESOLVERR_TIMEOUT = 60
-# a solved clearance is shared with the other workers through the cache for this long
-CLEARANCE_TTL = int(os.environ.get("CLEARANCE_TTL", 1800))
-
-# sock_* bounds each network step without counting time spent queued for a pooled connection
-TIMEOUT = aiohttp.ClientTimeout(total=None, sock_connect=5, sock_read=10)
-# caps parallel requests to one site so detail-page fan-out doesn't trip rate limits
-LIMIT_PER_HOST = 10
 # minimum seconds between two requests to a host, for sites that throttle bursts (per worker);
 # filled from each site's "request_interval" in torrent_api/_core/registry.py
 REQUEST_INTERVAL = {}
@@ -41,28 +33,10 @@ class SiteError(Exception):
         self.status, self.retry_after = status, retry_after
 
 
-_session = None
-_session_loop = None
-
-
 @asynccontextmanager
 async def http_session():
-    """Yields the process-wide session, reusing pooled connections and DNS across requests."""
-    global _session, _session_loop
-    loop = asyncio.get_running_loop()
-    # sessions are bound to their loop; recreate if the loop changed (e.g. Mangum/Lambda)
-    if _session is None or _session.closed or _session_loop is not loop:
-        _session = aiohttp.ClientSession(
-            timeout=TIMEOUT,
-            connector=aiohttp.TCPConnector(limit_per_host=LIMIT_PER_HOST),
-        )
-        _session_loop = loop
-    yield _session
-
-
-async def close_http_session():
-    if _session is not None and not _session.closed:
-        await _session.close()
+    """Yields the current client's session, reusing pooled connections and DNS across requests."""
+    yield await current().session()
 
 
 def _cloudflare_blocked(r):
@@ -71,18 +45,13 @@ def _cloudflare_blocked(r):
     )
 
 
-# per-host headers carrying a solved Cloudflare clearance cookie, reused for direct requests;
-# also kept in the cache so one solve serves every worker
-_clearance = {}
-_solving = {}  # one FlareSolverr solve per host at a time; the other requests wait and reuse it
-
-
 async def _flaresolverr(session, url, cookies=None):
+    rt = current()
     payload = {"cmd": "request.get", "url": url, "maxTimeout": FLARESOLVERR_TIMEOUT * 1000}
     if cookies:
         payload["cookies"] = [{"name": k, "value": v} for k, v in cookies.items()]
     async with session.post(
-        FLARESOLVERR_URL + "/v1",
+        rt.settings.flaresolverr_url + "/v1",
         json=payload,
         timeout=aiohttp.ClientTimeout(total=FLARESOLVERR_TIMEOUT + 10),
     ) as r:
@@ -93,12 +62,12 @@ async def _flaresolverr(session, url, cookies=None):
     cookies = "; ".join(f"{c['name']}={c['value']}" for c in solution.get("cookies", []))
     host = urlsplit(url).netloc
     # the clearance cookie only works with the browser's User-Agent
-    _clearance[host] = {
+    rt.clearance[host] = {
         **HEADER_AIO,
         "User-Agent": solution["userAgent"],
         "Cookie": "; ".join(filter(None, [HEADER_AIO.get("Cookie"), cookies])),
     }
-    await cache_set("clearance:" + host, json.dumps(_clearance[host]), CLEARANCE_TTL)
+    await cache_set("clearance:" + host, json.dumps(rt.clearance[host]), rt.settings.clearance_ttl)
     log.info("solved Cloudflare for %s with FlareSolverr", host)
     return solution["response"]
 
@@ -131,7 +100,7 @@ async def _get(session, url, headers, encoding):
     for attempt in range(2):
         await _pace(host)
         try:
-            async with session.get(url, headers=headers, proxy=HTTP_PROXY) as r:
+            async with session.get(url, headers=headers, proxy=current().settings.http_proxy) as r:
                 text = await r.text(encoding=encoding)
                 blocked, status = _cloudflare_blocked(r), r.status
                 wait = _retry_after(r.headers.get("Retry-After"))
@@ -151,11 +120,11 @@ async def post_json(session, url, data, referer):
     """POSTs a form the way the site's own page does, reusing any clearance cookie for the host."""
     await _pace(urlsplit(url).netloc)
     headers = {
-        **_clearance.get(urlsplit(url).netloc, HEADER_AIO),
+        **current().clearance.get(urlsplit(url).netloc, HEADER_AIO),
         "X-Requested-With": "XMLHttpRequest",
         "Referer": referer,
     }
-    async with session.post(url, data=data, headers=headers, proxy=HTTP_PROXY) as r:
+    async with session.post(url, data=data, headers=headers, proxy=current().settings.http_proxy) as r:
         return await r.json(content_type=None)
 
 
@@ -170,23 +139,24 @@ async def fetch_text(session, url, encoding=None, cookies=None):
     """GETs a page; if Cloudflare blocks it, reuses a clearance another worker solved,
     else solves one through FlareSolverr when FLARESOLVERR_URL is set.
     cookies: extra site cookies to send, e.g. a layout preference."""
+    rt = current()
     host = urlsplit(url).netloc
-    tried = _clearance.get(host, HEADER_AIO)
+    tried = rt.clearance.get(host, HEADER_AIO)
     text, blocked = await _get(session, url, _with_cookies(tried, cookies), encoding)
     if not blocked:
         return text
-    async with _solving.setdefault(host, asyncio.Lock()):
+    async with rt.solving.setdefault(host, asyncio.Lock()):
         shared = await cache_get("clearance:" + host)
         if shared:
-            _clearance[host] = json.loads(shared)
-        if _clearance.get(host, tried) != tried:
-            text, blocked = await _get(session, url, _with_cookies(_clearance[host], cookies), encoding)
+            rt.clearance[host] = json.loads(shared)
+        if rt.clearance.get(host, tried) != tried:
+            text, blocked = await _get(session, url, _with_cookies(rt.clearance[host], cookies), encoding)
             if not blocked:
                 return text
-        if FLARESOLVERR_URL:
+        if rt.settings.flaresolverr_url:
             solved = await _flaresolverr(session, url, cookies)
             # the browser's copy is its rendered DOM; fetch the raw page now that we hold the clearance
-            text, blocked = await _get(session, url, _with_cookies(_clearance[host], cookies), encoding)
+            text, blocked = await _get(session, url, _with_cookies(rt.clearance[host], cookies), encoding)
             return solved if blocked else text
     log.warning("Cloudflare blocked %s; set FLARESOLVERR_URL to get past it", host)
     return None  # a challenge page has no results; None makes the route answer 503, not "no results"
@@ -248,7 +218,7 @@ async def post_api(url, payload):
     await _pace(urlsplit(url).netloc)
     try:
         async with http_session() as session:
-            async with session.post(url, json=payload, headers=HEADER_AIO, proxy=HTTP_PROXY) as r:
+            async with session.post(url, json=payload, headers=HEADER_AIO, proxy=current().settings.http_proxy) as r:
                 if r.status in RETRY_STATUSES:
                     raise SiteError(url, r.status, _retry_after(r.headers.get("Retry-After")) if r.status == 429 else None)
                 r.raise_for_status()

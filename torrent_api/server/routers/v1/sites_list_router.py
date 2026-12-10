@@ -3,14 +3,14 @@ from fastapi import APIRouter, status
 from torrent_api._core.registry import active_sites, deprecated_sites, sites_config
 from torrent_api.server.errors import error_handler
 from torrent_api._core.cache import is_down
-from torrent_api._core.http import FLARESOLVERR_URL
+from torrent_api._core.runtime import current
 
 router = APIRouter(tags=["Get all sites"])
 
 
 async def _status(info):
     url = info["website"]().BASE_URL
-    if info.get("cloudflare") and not FLARESOLVERR_URL:
+    if info.get("cloudflare") and not current().settings.flaresolverr_url:
         state = "needs FLARESOLVERR_URL"
     elif await is_down(url):
         state = "down"  # failed recently, so requests skip it until DOWN_TTL passes

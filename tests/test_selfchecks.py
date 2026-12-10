@@ -1,7 +1,8 @@
 import base64
 from datetime import datetime, timezone
 
-from torrent_api._core.cache import DOWN_TTL, DOWN_TTL_MAX, backoff
+from torrent_api._core.cache import backoff
+from torrent_api._core.runtime import Runtime, using
 from torrent_api._core.normalize import (
     FIELDS,
     RESULT_FIELDS,
@@ -12,6 +13,7 @@ from torrent_api._core.normalize import (
     size_bytes,
 )
 from torrent_api._core.torznab import human_size, parse
+from torrent_api.settings import Settings
 
 
 def test_normalize_selfcheck():
@@ -57,9 +59,11 @@ def test_normalize_selfcheck():
 
 
 def test_cache_backoff_selfcheck():
-    assert backoff(1) == DOWN_TTL and backoff(2) == 2 * DOWN_TTL
-    assert backoff(30) == DOWN_TTL_MAX and backoff(3, retry_after=42) == 42
-    assert backoff(1, retry_after=10**9) == DOWN_TTL_MAX
+    with using(Runtime(Settings(cache=None))) as rt:
+        down_ttl, down_ttl_max = rt.settings.down_ttl, rt.settings.down_ttl_max
+        assert backoff(1) == down_ttl and backoff(2) == 2 * down_ttl
+        assert backoff(30) == down_ttl_max and backoff(3, retry_after=42) == 42
+        assert backoff(1, retry_after=10**9) == down_ttl_max
 
 
 def test_torznab_selfcheck():

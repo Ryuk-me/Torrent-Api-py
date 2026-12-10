@@ -1,12 +1,13 @@
 """
-Response cache and "site is down" memory, shared by all workers.
+Response cache and "site is down" memory; with sqlite or redis, shared by all workers.
 
-CACHE_BACKEND picks the store:
-  redis  - needs REDIS_URL and the optional redis package (poetry install -E redis)
-  sqlite - Python's built-in sqlite3, a file shared by all workers (default without REDIS_URL)
-  none   - no caching and no site skipping
-CACHE_TTL=0 turns off only the response cache; DOWN_TTL=0 turns off only site skipping.
-A site that keeps failing is skipped for DOWN_TTL, then twice that, and so on up to DOWN_TTL_MAX.
+Settings.cache picks the store (the server sets it from CACHE_BACKEND):
+  memory - a dict in this process (the SDK default)
+  redis  - needs redis_url and the optional redis package (poetry install -E redis)
+  sqlite - Python's built-in sqlite3, a file shared by all workers (the server default without REDIS_URL)
+  None   - no caching and no site skipping
+cache_ttl=0 turns off only the response cache; down_ttl=0 turns off only site skipping.
+A site that keeps failing is skipped for down_ttl, then twice that, and so on up to down_ttl_max.
 """
 import asyncio
 import os
@@ -17,14 +18,8 @@ import time
 from contextlib import closing
 from urllib.parse import urlsplit
 
-REDIS_URL = os.environ.get("REDIS_URL")
-CACHE_BACKEND = (
-    os.environ.get("CACHE_BACKEND") or ("redis" if REDIS_URL else "sqlite")
-).lower()
-CACHE_TTL = int(os.environ.get("CACHE_TTL", 600))  # seconds a scraped result is reused
-DOWN_TTL = int(os.environ.get("DOWN_TTL", 300))  # seconds an unreachable site is first skipped
-# each failure in a row doubles the skip, up to this many seconds
-DOWN_TTL_MAX = int(os.environ.get("DOWN_TTL_MAX", 86400))
+from .runtime import current
+
 EMPTY_TTL = 60  # seconds a result with no torrents is reused
 _PREFIX = "torrent-api:"
 
@@ -131,65 +126,98 @@ class _SqliteStore:
         pass
 
 
-if CACHE_BACKEND == "redis":
-    _store = _RedisStore(REDIS_URL)
-elif CACHE_BACKEND == "sqlite":
-    _store = _SqliteStore(os.environ.get("CACHE_SQLITE_PATH") or _default_sqlite_path())
-elif CACHE_BACKEND == "none":
-    _store = None
-else:
-    raise RuntimeError(f"Unknown CACHE_BACKEND={CACHE_BACKEND!r}: use redis, sqlite or none")
+class _MemoryStore:
+    def __init__(self):
+        self._data = {}  # key -> (value, expires_at)
+
+    def _purge(self, now):
+        for key in [k for k, (_, exp) in self._data.items() if exp <= now]:
+            del self._data[key]
+
+    async def get(self, key):
+        item = self._data.get(key)
+        if item is None:
+            return None
+        if item[1] <= time.monotonic():
+            self._data.pop(key, None)
+            return None
+        return item[0]
+
+    async def set(self, key, value, ttl):
+        now = time.monotonic()
+        self._purge(now)  # like the sqlite store, so a long-running process doesn't grow forever
+        self._data[key] = (value, now + ttl)
+
+    async def delete(self, key):
+        self._data.pop(key, None)
+
+    async def close(self):
+        pass
+
+
+def make_store(settings):
+    if settings.cache == "memory":
+        return _MemoryStore()
+    if settings.cache == "redis":
+        return _RedisStore(settings.redis_url)
+    if settings.cache == "sqlite":
+        return _SqliteStore(settings.sqlite_path or _default_sqlite_path())
+    return None
 
 
 # The store is best-effort: an error counts as a cache miss, never a failed request.
 async def cache_get(key):
-    if _store is None:
+    store = current().store
+    if store is None:
         return None
     try:
-        return await _store.get(_PREFIX + key)
+        return await store.get(_PREFIX + key)
     except Exception:
         return None
 
 
 async def cache_set(key, value, ttl):
-    if _store is None or ttl <= 0:
+    store = current().store
+    if store is None or ttl <= 0:
         return
     try:
-        await _store.set(_PREFIX + key, value, ttl)
+        await store.set(_PREFIX + key, value, ttl)
     except Exception:
         pass
 
 
 async def cache_delete(key):
-    if _store is None:
+    store = current().store
+    if store is None:
         return
     try:
-        await _store.delete(_PREFIX + key)
+        await store.delete(_PREFIX + key)
     except Exception:
         pass
 
 
 async def is_down(url):
-    if DOWN_TTL <= 0:
+    if current().settings.down_ttl <= 0:
         return False
     return await cache_get("down:" + urlsplit(url).netloc) is not None
 
 
 def backoff(fails, retry_after=None):
     """Seconds to skip a site after its fails-th failure in a row, or what the site asked for."""
+    s = current().settings
     if retry_after:
-        return min(retry_after, DOWN_TTL_MAX)
-    return min(DOWN_TTL * 2 ** (fails - 1), DOWN_TTL_MAX)
+        return min(retry_after, s.down_ttl_max)
+    return min(s.down_ttl * 2 ** (fails - 1), s.down_ttl_max)
 
 
 async def mark_down(url, retry_after=None):
     """Skips the site for a while; returns how many seconds."""
-    if DOWN_TTL <= 0:
+    if current().settings.down_ttl <= 0:
         return 0
     host = urlsplit(url).netloc
     # shortcut: get-then-set is not atomic, so two workers failing together count once; harmless here
     fails = int(await cache_get("fails:" + host) or 0) + 1
-    await cache_set("fails:" + host, fails, DOWN_TTL_MAX)
+    await cache_set("fails:" + host, fails, current().settings.down_ttl_max)
     ttl = backoff(fails, retry_after)
     await cache_set("down:" + host, 1, ttl)
     return ttl
@@ -198,10 +226,6 @@ async def mark_down(url, retry_after=None):
 async def mark_up(url):
     """A success resets the failure count."""
     key = "fails:" + urlsplit(url).netloc
-    if DOWN_TTL > 0 and await cache_get(key) is not None:
+    if current().settings.down_ttl > 0 and await cache_get(key) is not None:
         await cache_delete(key)
 
-
-async def close_cache():
-    if _store is not None:
-        await _store.close()

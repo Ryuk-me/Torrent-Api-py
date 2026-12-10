@@ -8,7 +8,8 @@ import logging
 import time
 from urllib.parse import urlsplit
 from fastapi import status
-from torrent_api._core.cache import CACHE_TTL, EMPTY_TTL, cache_get, cache_set
+from torrent_api._core.cache import EMPTY_TTL, cache_get, cache_set
+from torrent_api._core.runtime import current
 from torrent_api.server.errors import error_handler
 from torrent_api._core.registry import all_sites, check_if_site_available
 from torrent_api._core.normalize import normalize
@@ -16,8 +17,6 @@ from torrent_api._core.normalize import normalize
 log = logging.getLogger("torrent_api")
 # bump when the shape of a result changes, so stale cached results are not served
 _VERSION = "v3"
-# a slow or dead site is dropped after this many seconds instead of holding up a multi-site response
-SITE_TIMEOUT = 20
 
 # method -> (flag that says the site supports it, flag that says it supports a category)
 _FEATURES = {
@@ -51,7 +50,8 @@ async def _scrape(site, method, args):
 async def get_results(site, method, *args):
     """Runs the site's scraper method, reusing a recent result for the same arguments."""
     key = "cache:" + json.dumps([_VERSION, site, method, *args])
-    if CACHE_TTL > 0:
+    cache_ttl = current().settings.cache_ttl
+    if cache_ttl > 0:
         hit = await cache_get(key)
         if hit is not None:
             return json.loads(hit)
@@ -60,7 +60,7 @@ async def get_results(site, method, *args):
         log.warning("%s %s%r returned nothing: blocked, down, timed out or layout changed", site, method, args)
         return None
     # empty results are cached only briefly, as they may be a soft block
-    ttl = CACHE_TTL if result["data"] else min(CACHE_TTL, EMPTY_TTL)
+    ttl = cache_ttl if result["data"] else min(cache_ttl, EMPTY_TTL)
     await cache_set(key, json.dumps(result), ttl)
     return result
 
@@ -137,10 +137,12 @@ def _merge(rows):
 
 
 async def _one(site, method, args, page, limit):
+    # a slow or dead site is dropped after this many seconds instead of holding up a multi-site response
+    timeout = current().settings.site_timeout
     try:
-        resp = await asyncio.wait_for(get_results(site, method, *args, page, limit), SITE_TIMEOUT)
+        resp = await asyncio.wait_for(get_results(site, method, *args, page, limit), timeout)
     except asyncio.TimeoutError:
-        log.warning("%s %s timed out after %ss in a multi-site request", site, method, SITE_TIMEOUT)
+        log.warning("%s %s timed out after %ss in a multi-site request", site, method, timeout)
         return [], "timed out"
     except Exception:
         log.exception("%s %s failed in a multi-site request", site, method)
