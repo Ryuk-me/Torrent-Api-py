@@ -1,6 +1,6 @@
 # Torrent-Api-py as an SDK: design
 
-Date: 2026-12-10. Status: for approval (builder check done).
+Date: 2026-12-10. Status: approved by the user on 2026-12-10.
 
 ## Intent
 
@@ -214,6 +214,25 @@ The scrapers keep their signatures. They call the existing fetch helpers (`get_t
 The fix: each client owns a runtime object holding its settings, its aiohttp session, its cache store and its clearance table. While a client runs a request, it sets that runtime in a `contextvars.ContextVar`. The HTTP and cache layers read the runtime from there instead of from module globals. `asyncio.gather` copies the context into child tasks, so fan-out keeps working.
 
 Per-host request spacing (`REQUEST_INTERVAL` and the next-slot table) stays process-wide. It describes the sites, not a client, and two clients in one process should still share one gap per host.
+
+### Multiple workers and processes
+
+Server workers and SDK processes don't share memory. Shared state goes through the cache store; anything else stays per process. *(The user approved this behaviour.)*
+
+| State | Server with several gunicorn workers (`Settings.from_env()`) | SDK in several processes (default `Settings()`) |
+|---|---|---|
+| Result cache | Shared: the SQLite file (one machine) or Redis (several machines), as today | Per process (memory store); shared if the user passes `cache="sqlite"` or `cache="redis"` |
+| "Site failed recently" and backoff count | Shared through the store | Per process with memory; shared with SQLite or Redis |
+| Solved Cloudflare clearances | Shared through the store: one worker solves, the others reuse it | Per process with memory, so each solves once |
+| Spacing between requests to a site (`request_interval`) | Per worker, as today: N workers can reach N× the configured rate | Per process |
+| aiohttp connections | Per worker | Per client |
+
+Known and accepted:
+
+- The failure count is a get-then-set, so two workers failing on the same site at once count it once. The backoff just grows one step slower.
+- Spacing is not shared across workers. Sharing it would cost a store round trip before every request to every site. If a site rate-limits a multi-worker deployment, raise that site's `request_interval`.
+
+The README's configuration section explains both columns, including how to share the SDK's state between processes.
 
 ### Sync client
 
