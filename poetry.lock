@@ -2620,4 +2620,4 @@ server = ["fastapi", "gunicorn", "mangum", "uvicorn", "uvicorn-worker"]
 [metadata]
 lock-version = "2.1"
 python-versions = ">=3.12,<3.16"
-content-hash = "3e56cf604f72d1e401ee23dd5558e0fa8979615e88ab9860d1b02a3d39be11c2"
+content-hash = "4b66c5b602155b200f5ead1879603e9034aaf1705676f33d07fe8b85c54cd277"
