@@ -1,14 +1,16 @@
 from typing import Optional
 from fastapi import APIRouter
-from torrent_api._core.results import run
-from torrent_api.server.errors import reply
+from torrent_api.models import SearchResult
+from torrent_api.server.auth import Client
+from torrent_api.server.errors import reply, several
 
 router = APIRouter(tags=["Search"])
 
 
-@router.get("/")
-@router.get("")
+@router.get("/", response_model=SearchResult)
+@router.get("", response_model=SearchResult)
 async def search_for_torrents(
+    client: Client,
     site: str,
     query: str,
     limit: Optional[int] = 0,
@@ -17,4 +19,6 @@ async def search_for_torrents(
     language: Optional[str] = None,
 ):
     """`site` may be one site or several, comma-separated (e.g. `1337x,nyaasi`)."""
-    return reply(await run(site, "search", (query,), page=page, limit=limit, uploader=uploader, language=language))
+    return reply(
+        await client.search(query, site, page=page, limit=limit, uploader=uploader, language=language), several(site)
+    )

@@ -1,14 +1,16 @@
 from typing import Optional
 from fastapi import APIRouter
-from torrent_api._core.results import run
-from torrent_api.server.errors import reply
+from torrent_api.models import SearchResult
+from torrent_api.server.auth import Client
+from torrent_api.server.errors import reply, several
 
 router = APIRouter(tags=["Category Torrents Route"])
 
 
-@router.get("/")
-@router.get("")
+@router.get("/", response_model=SearchResult)
+@router.get("", response_model=SearchResult)
 async def get_category(
+    client: Client,
     site: str,
     query: str,
     category: str,
@@ -17,7 +19,6 @@ async def get_category(
     uploader: Optional[str] = None,
     language: Optional[str] = None,
 ):
-    return reply(await run(
-        site, "search_by_category", (query, category), page=page, limit=limit,
-        category=category, uploader=uploader, language=language,
-    ))
+    return reply(await client.search(
+        query, site, category=category, page=page, limit=limit, uploader=uploader, language=language,
+    ), several(site))

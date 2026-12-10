@@ -1,34 +1,35 @@
 from typing import Optional
 from fastapi import APIRouter
-from torrent_api._core.results import run
+from torrent_api.models import SearchResult
+from torrent_api.server.auth import Client
 from torrent_api.server.errors import reply
 
 router = APIRouter(tags=["Combo Routes"])
 
 
-@router.get("/search")
+@router.get("/search", response_model=SearchResult)
 async def get_search_combo(
-    query: str, limit: Optional[int] = 0, uploader: Optional[str] = None, language: Optional[str] = None
+    client: Client, query: str, limit: Optional[int] = 0, uploader: Optional[str] = None, language: Optional[str] = None
 ):
     """`limit` applies to each site. Shares cache entries with the single-site routes."""
-    return reply(await run(None, "search", (query,), limit=limit, uploader=uploader, language=language), multi=True)
+    return reply(await client.search(query, None, limit=limit, uploader=uploader, language=language), multi=True)
 
 
-@router.get("/trending")
+@router.get("/trending", response_model=SearchResult)
 async def get_all_trending(
-    limit: Optional[int] = 0, category: Optional[str] = None,
+    client: Client, limit: Optional[int] = 0, category: Optional[str] = None,
     uploader: Optional[str] = None, language: Optional[str] = None,
 ):
-    return reply(await run(
-        None, "trending", (category,), limit=limit, category=category, uploader=uploader, language=language,
+    return reply(await client.trending(
+        None, category=category, limit=limit, uploader=uploader, language=language,
     ), multi=True)
 
 
-@router.get("/recent")
+@router.get("/recent", response_model=SearchResult)
 async def get_all_recent(
-    limit: Optional[int] = 0, category: Optional[str] = None,
+    client: Client, limit: Optional[int] = 0, category: Optional[str] = None,
     uploader: Optional[str] = None, language: Optional[str] = None,
 ):
-    return reply(await run(
-        None, "recent", (category,), limit=limit, category=category, uploader=uploader, language=language,
+    return reply(await client.recent(
+        None, category=category, limit=limit, uploader=uploader, language=language,
     ), multi=True)
