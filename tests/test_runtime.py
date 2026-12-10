@@ -45,3 +45,19 @@ def test_runtime_survives_a_new_event_loop():  # Review Focus 3
     s2 = asyncio.run(rt.session())
     assert s2 is not s1 and not s2.closed
     asyncio.run(rt.aclose())
+
+
+def test_ext_magnet_slots_work_across_event_loops():
+    from torrent_api._sites.ext import _magnet_slots
+
+    async def contend():
+        sem = _magnet_slots()
+
+        async def hold():
+            async with sem:
+                await asyncio.sleep(0.001)
+
+        await asyncio.gather(*(hold() for _ in range(8)))
+
+    asyncio.run(contend())
+    asyncio.run(contend())  # raised "bound to a different event loop" with a module-level semaphore

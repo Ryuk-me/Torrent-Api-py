@@ -3,14 +3,25 @@ import hashlib
 import re
 import logging
 import time
+import weakref
 from urllib.parse import urlencode
 from selectolax.lexbor import LexborHTMLParser
 from torrent_api._core.http import Scraper, http_session, post_json
 from torrent_api._sites.urls import EXT
 
 log = logging.getLogger("torrent_api")
-# ext.to answers "Too many requests" when magnets are fetched in a burst
-_MAGNET_CONCURRENCY = asyncio.Semaphore(4)
+# ext.to answers "Too many requests" when magnets are fetched in a burst; one semaphore per event loop
+# because a semaphore binds to the loop it first waits on (asyncio.run twice, sync and async clients)
+_MAGNET_CONCURRENCY: "weakref.WeakKeyDictionary[asyncio.AbstractEventLoop, asyncio.Semaphore]" = (
+    weakref.WeakKeyDictionary()
+)
+
+
+def _magnet_slots() -> asyncio.Semaphore:
+    loop = asyncio.get_running_loop()
+    if loop not in _MAGNET_CONCURRENCY:
+        _MAGNET_CONCURRENCY[loop] = asyncio.Semaphore(4)
+    return _MAGNET_CONCURRENCY[loop]
 _CATEGORIES = {"movies": 1, "tv": 2, "music": 3, "games": 4, "apps": 5, "books": 6, "anime": 7, "other": 8}
 
 
@@ -83,7 +94,7 @@ class Ext:
         page_token, csrf = tokens
         data = {"torrent_id": torrent_id, "hash": "", "name": "", "sessid": csrf}
         try:
-            async with _MAGNET_CONCURRENCY:
+            async with _magnet_slots():
                 for attempt in range(3):
                     data["timestamp"] = ts = int(time.time())
                     data["hmac"] = hashlib.sha256(f"{torrent_id}|{ts}|{page_token}".encode()).hexdigest()
