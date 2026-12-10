@@ -7,8 +7,10 @@ on:
 permissions:
   contents: read
 
+# Only the repository owner can release: a tag pushed (or a run re-run) by anyone else skips every job.
 jobs:
   build:
+    if: github.actor == github.repository_owner && github.triggering_actor == github.repository_owner
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -38,7 +40,8 @@ jobs:
   publish:
     needs: build
     runs-on: ubuntu-latest
-    # PYPI_API_TOKEN can be a repository secret or a secret of this environment
+    if: github.actor == github.repository_owner && github.triggering_actor == github.repository_owner
+    # keep PYPI_API_TOKEN as a secret of this environment, so only jobs that run in it can read it
     environment: pypi
     steps:
       - name: The PyPI token is set
