@@ -13,3 +13,4 @@ docs
 dist
 response-fixtures
 .pytest_cache
+vercel.json

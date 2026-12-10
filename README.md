@@ -522,10 +522,13 @@ Recognised languages: `english`, `hindi`, `tamil`, `telugu`, `malayalam`, `kanna
 | Docker / any VPS / NAS | `docker compose up -d`, or build the `Dockerfile` (listens on 8009) |
 | Render | [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/Ryuk-me/Torrent-Api-py). Uses `render.yaml` |
 | Heroku | [![Deploy](https://www.herokucdn.com/deploy/button.svg)](https://heroku.com/deploy). Uses `Procfile` and `app.json`; `bin/post_compile` installs the `server` and `redis` extras |
+| Vercel | [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FRyuk-me%2FTorrent-Api-py). Uses `vercel.json` (installs the `server` and `redis` extras) and `[tool.vercel]` in `pyproject.toml` |
 | Okteto | `okteto-stack.yaml` builds the Dockerfile |
 | AWS Lambda | `torrent_api.server.app.handler` (or `main.handler` from a checkout) is a [Mangum](https://github.com/jordaneremieff/mangum) handler. Install the `server` extra. Set `CACHE_BACKEND=none` or point `REDIS_URL` at a Redis |
 
 Any other platform needs the `server` extra installed (`pip install "torrent-api-py[server,redis]"` or `poetry install --only main -E server -E redis`) and the start command `gunicorn -k uvicorn_worker.UvicornWorker torrent_api.server.app:app`. Without the extra the server fails at startup with `No module named 'fastapi'`. A Render service created in the dashboard instead of from `render.yaml` needs its build command changed to `poetry install --only main -E server -E redis`.
+
+On Vercel, each function instance starts the app once and keeps its own cache while it stays warm; instances don't share it, so set `REDIS_URL` for a shared cache. Set any other variables from [Configuration](#configuration) in the project's settings.
 
 On Lambda, Mangum runs the app's lifespan on every invocation, so nothing stays warm between invocations: no in-process cache, connection pool or Cloudflare clearance. Use Redis to share the cache.
 

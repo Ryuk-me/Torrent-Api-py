@@ -17,6 +17,7 @@ The project is now also a Python library, published on PyPI as `torrent-api-py`.
 - An in-memory cache store, the SDK's default (`Settings(cache="memory")`). It writes no files.
 - The `torrent-api serve [--host] [--port] [--workers]` command.
 - `py.typed`: the package ships type information.
+- Vercel deployment: `vercel.json` and a "Deploy with Vercel" button in the README.
 - PyPI releases: pushing a `v*` tag builds the package and publishes it with trusted publishing.
 - A pytest suite, run in CI, plus a CI check that the bare wheel imports without the server packages.
 
