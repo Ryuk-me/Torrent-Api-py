@@ -1,23 +1,39 @@
 from torrents.bitsearch import Bitsearch
-from torrents.glodls import Glodls
 from torrents.kickass import Kickass
 from torrents.libgen import Libgen
 from torrents.limetorrents import Limetorrent
-from torrents.magnet_dl import Magnetdl
 from torrents.nyaa_si import NyaaSi
 from torrents.pirate_bay import PirateBay
 from torrents.torlock import Torlock
-from torrents.torrent_galaxy import TorrentGalaxy
 from torrents.torrentfunk import TorrentFunk
-from torrents.torrentProject import TorrentProject
 from torrents.x1337 import x1337
 from torrents.your_bittorrent import YourBittorrent
 from torrents.yts import Yts
-from torrents.zooqle import Zooqle
+from torrents.ext import Ext
+from torrents.therarbg import TheRarbg
+from torrents.tgx import Tgx
+from torrents.knaben import Knaben
+from torrents.torrents_csv import TorrentsCsv
+from torrents.subsplease import SubsPlease
+from torrents.eztv import Eztv
+from torrents.animetosho import AnimeTosho
+from torrents.uindex import Uindex
+from torrents.tokyotosho import Tokyotosho
+from torrents.dmhy import Dmhy
+from urllib.parse import urlsplit
+from helper.html_scraper import REQUEST_INTERVAL
+
+# Optional keys of a site:
+#   cloudflare       - its pages are behind a Cloudflare check, so it needs FLARESOLVERR_URL
+#   mirrors          - other domains serving the same site, tried in order when the main one fails
+#   request_interval - minimum seconds between two requests to it, for sites that throttle bursts
 
 all_sites = {
     "1337x": {
+        "mirrors": ["https://1337x.st", "https://x1337x.ws", "https://x1337x.eu", "https://x1337x.cc"],
+        "request_interval": 0.1,
         "website": x1337,
+        "cloudflare": True,  # needs FLARESOLVERR_URL
         "trending_available": True,
         "trending_category": True,
         "search_by_category": True,
@@ -38,8 +54,8 @@ all_sites = {
     },
     "torlock": {
         "website": Torlock,
-        "trending_available": True,
-        "trending_category": True,
+        "trending_available": False,
+        "trending_category": False,
         "search_by_category": False,
         "recent_available": True,
         "recent_category_available": True,
@@ -49,58 +65,16 @@ all_sites = {
             "games",
             "tv",
             "apps",
-            "documentaries",
             "other",
             "xxx",
             "movies",
             "books",
-            "images",
-        ],  # ebooks
-        "limit": 50,
-    },
-    "zooqle": {
-        "website": Zooqle,
-        "trending_available": False,
-        "trending_category": False,
-        "search_by_category": False,
-        "recent_available": False,
-        "recent_category_available": False,
-        "categories": [],
-        "limit": 30,
-    },
-    "magnetdl": {
-        "website": Magnetdl,
-        "trending_available": False,
-        "trending_category": False,
-        "search_by_category": False,
-        "recent_available": True,
-        "recent_category_available": True,
-        # e-books
-        "categories": ["apps", "movies", "music", "games", "tv", "books"],
-        "limit": 40,
-    },
-    "tgx": {
-        "website": TorrentGalaxy,
-        "trending_available": True,
-        "trending_category": True,
-        "search_by_category": False,
-        "recent_available": True,
-        "recent_category_available": True,
-        "categories": [
-            "anime",
-            "music",
-            "games",
-            "tv",
-            "apps",
-            "documentaries",
-            "other",
-            "xxx",
-            "movies",
-            "books",
-        ],
+        ],  # served by Torlock's Torznab API, which has no documentaries or images category
         "limit": 50,
     },
     "nyaasi": {
+        "mirrors": ["https://nyaa.wiki"],
+        "request_interval": 0.5,
         "website": NyaaSi,
         "trending_available": False,
         "trending_category": False,
@@ -131,6 +105,7 @@ all_sites = {
         "limit": 50,
     },
     "kickass": {
+        "request_interval": 0.1,
         "website": Kickass,
         "trending_available": True,
         "trending_category": True,
@@ -162,6 +137,8 @@ all_sites = {
         "limit": 25,
     },
     "yts": {
+        "mirrors": ["https://movies-api.accel.li"],
+        "request_interval": 0.5,
         "website": Yts,
         "trending_available": True,
         "trending_category": False,
@@ -172,6 +149,7 @@ all_sites = {
         "limit": 20,
     },
     "limetorrent": {
+        "request_interval": 0.1,
         "website": Limetorrent,
         "trending_available": True,
         "trending_category": False,
@@ -192,8 +170,8 @@ all_sites = {
     },
     "torrentfunk": {
         "website": TorrentFunk,
-        "trending_available": True,
-        "trending_category": True,
+        "trending_available": False,
+        "trending_category": False,
         "search_by_category": False,
         "recent_available": True,
         "recent_category_available": True,
@@ -209,30 +187,11 @@ all_sites = {
         ],  # television # software #adult # ebooks
         "limit": 50,
     },
-    "glodls": {
-        "website": Glodls,
-        "trending_available": True,
-        "trending_category": False,
-        "search_by_category": False,
-        "recent_available": True,
-        "recent_category_available": False,
-        "categories": [],
-        "limit": 45,
-    },
-    "torrentproject": {
-        "website": TorrentProject,
+    "ybt": {
+        "mirrors": ["https://yourbittorrent2.com"],  # behind Cloudflare, so only used with FLARESOLVERR_URL
+        "website": YourBittorrent,
         "trending_available": False,
         "trending_category": False,
-        "search_by_category": False,
-        "recent_available": False,
-        "recent_category_available": False,
-        "categories": [],
-        "limit": 20,
-    },
-    "ybt": {
-        "website": YourBittorrent,
-        "trending_available": True,
-        "trending_category": True,
         "search_by_category": False,
         "recent_available": True,
         "recent_category_available": True,
@@ -245,12 +204,150 @@ all_sites = {
             "xxx",
             "movies",
             "books",
-            "pictures",
             "other",
-        ],  # book -> ebooks
+        ],  # served by its Torznab API, which has no pictures category
         "limit": 20,
     },
+    "therarbg": {
+        "website": TheRarbg,
+        "trending_available": True,
+        "trending_category": True,
+        "search_by_category": True,
+        "recent_available": True,
+        "recent_category_available": True,
+        "categories": ["movies", "tv", "games", "music", "apps", "anime", "books", "documentaries", "other", "xxx"],
+        "limit": 100,
+    },
+    "ext": {
+        "request_interval": 0.1,
+        "website": Ext,
+        "cloudflare": True,  # needs FLARESOLVERR_URL
+        "trending_available": True,
+        "trending_category": True,
+        "search_by_category": False,
+        "recent_available": True,
+        "recent_category_available": True,
+        "categories": ["movies", "tv", "music", "games", "apps", "books", "anime", "other"],
+        "limit": 50,
+    },
+    "tgx": {
+        "website": Tgx,
+        "mirrors": ["https://torrentgalaxy.info"],
+        "trending_available": True,
+        "trending_category": True,
+        "search_by_category": True,
+        "recent_available": True,
+        "recent_category_available": True,
+        "categories": ["movies", "tv", "games", "music", "apps", "anime", "books", "documentaries", "other", "xxx"],
+        "limit": 100,
+    },
+    "knaben": {
+        "website": Knaben,
+        "request_interval": 0.5,
+        "trending_available": False,
+        "trending_category": False,
+        "search_by_category": True,
+        "recent_available": True,
+        "recent_category_available": True,
+        "categories": ["movies", "tv", "music", "games", "apps", "anime", "books", "xxx", "other"],
+        "limit": 100,
+    },
+    "torrentscsv": {
+        "website": TorrentsCsv,
+        "request_interval": 1,
+        "trending_available": False,
+        "trending_category": False,
+        "search_by_category": False,
+        "recent_available": False,
+        "recent_category_available": False,
+        "categories": [],
+        "limit": 100,
+    },
+    "subsplease": {
+        "website": SubsPlease,
+        "request_interval": 0.5,
+        "trending_available": False,
+        "trending_category": False,
+        "search_by_category": False,
+        "recent_available": True,
+        "recent_category_available": False,
+        "categories": [],
+        "limit": 50,
+    },
+    "eztv": {
+        "website": Eztv,
+        "cloudflare": True,  # text search needs FLARESOLVERR_URL; recent and IMDb-id search (tt1234567) don't
+        "mirrors": ["https://eztv.wf", "https://eztv.tf"],
+        "request_interval": 0.5,
+        "trending_available": False,
+        "trending_category": False,
+        "search_by_category": False,
+        "recent_available": True,
+        "recent_category_available": False,
+        "categories": [],
+        "limit": 100,
+    },
+    "animetosho": {
+        "website": AnimeTosho,
+        "cloudflare": True,  # needs FLARESOLVERR_URL
+        "request_interval": 0.5,
+        "trending_available": False,
+        "trending_category": False,
+        "search_by_category": False,
+        "recent_available": True,
+        "recent_category_available": False,
+        "categories": [],
+        "limit": 75,
+    },
+    "uindex": {
+        "website": Uindex,
+        "cloudflare": True,  # needs FLARESOLVERR_URL
+        "request_interval": 0.5,
+        "trending_available": False,
+        "trending_category": False,
+        "search_by_category": True,
+        "recent_available": True,
+        "recent_category_available": True,
+        "categories": ["movies", "tv", "games", "music", "apps", "xxx", "anime", "other"],
+        "limit": 100,
+    },
+    "tokyotosho": {
+        "website": Tokyotosho,
+        "mirrors": ["https://www.tokyotosho.info"],  # behind Cloudflare
+        "request_interval": 0.5,
+        "trending_available": False,
+        "trending_category": False,
+        "search_by_category": False,
+        "recent_available": True,
+        "recent_category_available": False,
+        "categories": [],
+        "limit": 75,
+    },
+    "dmhy": {
+        "website": Dmhy,
+        "request_interval": 0.5,
+        "trending_available": False,
+        "trending_category": False,
+        "search_by_category": False,
+        "recent_available": True,
+        "recent_category_available": False,
+        "categories": [],
+        "limit": 80,
+    },
 }
+
+# sites that stopped working; requests for them get a 410 with the reason
+deprecated_sites = {
+    "zooqle": "site is down (Cloudflare 522: origin unreachable)",
+    "magnetdl": "site is down (Cloudflare 522: origin unreachable)",
+    "glodls": "site serves a placeholder page instead of torrents",
+    "torrentproject": "torrentproject2.com and torrentproject.cc have both expired",
+}
+
+for _info in all_sites.values():
+    if _info.get("request_interval"):
+        for _base in [_info["website"]().BASE_URL, *_info.get("mirrors", [])]:
+            REQUEST_INTERVAL[urlsplit(_base).netloc] = _info["request_interval"]
 
 sites_config = {
     key: {
@@ -259,7 +356,18 @@ sites_config = {
     } for key, site_info in all_sites.items()
 }
 
+class DeprecatedSite(Exception):
+    """Raised for a site that no longer works; main.py turns it into a 410 response."""
+
+    def __init__(self, site):
+        self.site, self.reason = site, deprecated_sites[site]
+
+
+def active_sites():
+    return all_sites
+
+
 def check_if_site_available(site):
-    if site in all_sites.keys():
-        return all_sites
-    return False
+    if site in deprecated_sites:
+        raise DeprecatedSite(site)
+    return all_sites if site in all_sites else False

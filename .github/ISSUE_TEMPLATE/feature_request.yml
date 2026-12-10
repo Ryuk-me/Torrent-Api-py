@@ -1,0 +1,29 @@
+name: Feature or new site
+description: Suggest a new site, endpoint or improvement
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind
+      options: ["New site", "New endpoint or parameter", "Other improvement"]
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What and why
+      description: What you'd like, and the problem it solves
+    validations:
+      required: true
+  - type: textarea
+    id: site
+    attributes:
+      label: For a new site
+      description: URL, whether it needs an account, whether it's behind Cloudflare, and whether it has an API or RSS/JSON feed
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Contributing
+      options:
+        - label: I'd like to open a pull request for this

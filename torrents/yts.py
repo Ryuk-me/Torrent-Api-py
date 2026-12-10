@@ -1,174 +1,104 @@
-import asyncio
-import re
+import json
+import math
 import time
-import aiohttp
-from bs4 import BeautifulSoup
-from helper.asyncioPoliciesFix import decorator_asyncio_fix
-from helper.html_scraper import Scraper
+from datetime import datetime, timezone
+from urllib.parse import quote, quote_plus, urlencode
+from helper.html_scraper import Scraper, http_session
 from constants.base_url import YTS
-from constants.headers import HEADER_AIO
+
+# the trackers YTS's API documentation lists for building magnet links
+_TRACKERS = "".join(
+    "&tr=" + quote(t, safe="")
+    for t in [
+        "udp://open.demonii.com:1337/announce",
+        "udp://tracker.openbittorrent.com:80",
+        "udp://tracker.coppersurfer.tk:6969",
+        "udp://glotorrents.pw:6969/announce",
+        "udp://tracker.opentrackr.org:1337/announce",
+        "udp://torrent.gresille.org:80/announce",
+        "udp://p4p.arenabg.com:1337",
+        "udp://tracker.leechers-paradise.org:6969",
+    ]
+)
+_TYPES = {"web": "WEB", "bluray": "BluRay"}
+
+
+def _runtime(minutes):
+    if not minutes:
+        return ""
+    hours, mins = divmod(int(minutes), 60)
+    return f"{hours} hr {mins} min" if hours else f"{mins} min"
+
+
+def _iso(ts):
+    return datetime.fromtimestamp(int(ts), timezone.utc).isoformat() if ts else None
 
 
 class Yts:
     _name = "YTS"
+
     def __init__(self):
         self.BASE_URL = YTS
         self.LIMIT = None
 
-    @decorator_asyncio_fix
-    async def _individual_scrap(self, session, url, obj):
-        try:
-            async with session.get(url, headers=HEADER_AIO) as res:
-                html = await res.text(encoding="ISO-8859-1")
-                soup = BeautifulSoup(html, "html.parser")
-                try:
-                    name = soup.select_one("div.hidden-xs h1").text
-                    div = soup.select("div.hidden-xs h2")
-                    date = div[0].text
-                    genre = div[1].text.split("/")
-                    rating = soup.select_one("[itemprop=ratingValue]").text
-                    poster = (
-                        soup.find("div", id="movie-poster")
-                        .find("img")["src"]
-                        .split("/")
-                    )
-                    poster[-1] = poster[-1].replace("medium", "large")
-                    poster = "/".join(poster)
-                    description = soup.select("div#synopsis > p")[0].text.strip()
-                    runtime = (
-                        soup.select_one(".tech-spec-info")
-                        .find_all("div", class_="row")[-1]
-                        .find_all("div")[-3]
-                        .text.strip()
-                    )
+    def _movie(self, m):
+        """One row per file (quality), so every row carries its own magnet like other sites' rows."""
+        rows = []
+        for t in m.get("torrents") or []:
+            kind = _TYPES.get(t.get("type", ""), t.get("type", "").title())
+            name = f"{m['title_long']} [{t['quality']}] [{kind}] [YTS]"
+            rows.append(
+                {
+                    "name": name,
+                    "url": m["url"],
+                    "size": t["size"],
+                    "torrent": t["url"],
+                    "magnet": f"magnet:?xt=urn:btih:{t['hash']}&dn={quote_plus(name)}{_TRACKERS}",
+                    "hash": t["hash"],
+                    "seeders": t.get("seeds"),
+                    "leechers": t.get("peers"),
+                    "date": t.get("date_uploaded") or str(m["year"]),
+                    "published": _iso(t.get("date_uploaded_unix") or m.get("date_uploaded_unix")),
+                    "category": "Movies",
+                    "imdb": m.get("imdb_code") or None,
+                    "poster": m.get("large_cover_image"),
+                    "quality": t["quality"],
+                    "type": kind,
+                    "year": m.get("year"),
+                    "genre": m.get("genres") or [],
+                    "rating": m.get("rating"),
+                    "runtime": _runtime(m.get("runtime")),
+                    "description": (m.get("description_full") or "").strip(),
+                }
+            )
+        return rows
 
-                    screenshots = soup.find_all("a", class_="screenshot-group")
-                    screenshots = [a["href"] for a in screenshots]
-                    torrents = []
-                    for div in soup.find_all("div", class_="modal-torrent"):
-                        quality = (
-                            div.find("div", class_="modal-quality").find("span").text
-                        )
-                        all_p = div.find_all("p", class_="quality-size")
-                        quality_type = all_p[0].text
-                        size = all_p[1].text
-                        torrent_link = div.find("a", class_="download-torrent")["href"]
-                        magnet = div.find("a", class_="magnet-download")["href"]
-                        hash = re.search(r"([{a-f\d,A-F\d}]{32,40})\b", magnet).group(0)
-                        torrents.append(
-                            {
-                                "quality": quality,
-                                "type": quality_type,
-                                "size": size,
-                                "torrent": torrent_link,
-                                "magnet": magnet,
-                                "hash": hash,
-                            }
-                        )
-                    obj["name"] = name
-                    obj["date"] = date
-                    obj["genre"] = genre
-                    obj["rating"] = rating
-                    obj["poster"] = poster
-                    obj["description"] = description
-                    obj["runtime"] = runtime
-                    obj["screenshot"] = screenshots
-                    obj["torrents"] = torrents
-                except:
-                    ...
-        except:
+    async def _list(self, page, limit, **params):
+        start_time = time.time()
+        self.LIMIT = limit
+        query = urlencode({"page": page, "limit": limit, **params})
+        url = f"{self.BASE_URL}/api/v2/list_movies.json?{query}"
+        async with http_session() as session:
+            texts = await Scraper().get_all_results(session, url)
+        try:
+            data = json.loads(texts[0])["data"]
+        except Exception:
             return None
-
-    async def _get_torrent(self, result, session, urls):
-        tasks = []
-        for idx, url in enumerate(urls):
-            for obj in result["data"]:
-                if obj["url"] == url:
-                    task = asyncio.create_task(
-                        self._individual_scrap(session, url, result["data"][idx])
-                    )
-                    tasks.append(task)
-        await asyncio.gather(*tasks)
-        return result
-
-    def _parser(self, htmls):
-        try:
-            for html in htmls:
-                soup = BeautifulSoup(html, "html.parser")
-                list_of_urls = []
-                my_dict = {"data": []}
-                for div in soup.find_all("div", class_="browse-movie-wrap"):
-                    url = div.find("a")["href"]
-                    list_of_urls.append(url)
-                    my_dict["data"].append({"url": url})
-                    if len(my_dict["data"]) == self.LIMIT:
-                        break
-                try:
-                    ul = soup.find("ul", class_="tsc_pagination")
-                    current_page = ul.find("a", class_="current").text
-                    my_dict["current_page"] = int(current_page)
-                    if current_page:
-                        total_results = soup.select_one(
-                            "body > div.main-content > div.browse-content > div > h2 > b"
-                        ).text
-                        if "," in total_results:
-                            total_results = total_results.replace(",", "")
-                        total_page = int(total_results) / 20
-                        my_dict["total_pages"] = (
-                            int(total_page) + 1
-                            if type(total_page) == float
-                            else int(total_page)
-                        )
-
-                except:
-                    ...
-                return my_dict, list_of_urls
-        except:
-            return None, None
+        movies = data.get("movies") or []
+        return {
+            # one row per file (quality), capped at limit like every other site
+            "data": [row for m in movies for row in self._movie(m)][:limit],
+            "current_page": data.get("page_number", page),
+            "total_pages": math.ceil(data.get("movie_count", 0) / (data.get("limit") or limit or 1)),
+            "time": time.time() - start_time,
+        }
 
     async def search(self, query, page, limit):
-        async with aiohttp.ClientSession() as session:
-            start_time = time.time()
-            self.LIMIT = limit
-            if page != 1:
-                url = (
-                    self.BASE_URL
-                    + "/browse-movies/{}/all/all/0/latest/0/all?page={}".format(
-                        query, page
-                    )
-                )
-            else:
-                url = self.BASE_URL + "/browse-movies/{}/all/all/0/latest/0/all".format(
-                    query
-                )
-            return await self.parser_result(start_time, url, session)
+        return await self._list(page, limit, query_term=query, sort_by="date_added")
 
-    async def parser_result(self, start_time, url, session):
-        htmls = await Scraper().get_all_results(session, url)
-        result, urls = self._parser(htmls)
-        if result is not None:
-            results = await self._get_torrent(result, session, urls)
-            results["time"] = time.time() - start_time
-            results["total"] = len(results["data"])
-            return results
-        return result
-
+    # the API has no trending list; most downloaded is the closest it offers
     async def trending(self, category, page, limit):
-        async with aiohttp.ClientSession() as session:
-            start_time = time.time()
-            self.LIMIT = limit
-            url = self.BASE_URL + "/trending-movies"
-            return await self.parser_result(start_time, url, session)
+        return await self._list(page, limit, sort_by="download_count")
 
     async def recent(self, category, page, limit):
-        async with aiohttp.ClientSession() as session:
-            start_time = time.time()
-            self.LIMIT = limit
-            if page != 1:
-                url = (
-                    self.BASE_URL
-                    + "/browse-movies/0/all/all/0/featured/0/all?page={}".format(page)
-                )
-            else:
-                url = self.BASE_URL + "/browse-movies/0/all/all/0/featured/0/all"
-            return await self.parser_result(start_time, url, session)
+        return await self._list(page, limit, sort_by="date_added")

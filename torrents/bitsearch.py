@@ -1,9 +1,12 @@
 import re
 import time
-import aiohttp
-from bs4 import BeautifulSoup
-from helper.html_scraper import Scraper
+from urllib.parse import quote_plus
+from selectolax.lexbor import LexborHTMLParser
+import logging
+from helper.html_scraper import Scraper, http_session
 from constants.base_url import BITSEARCH
+
+log = logging.getLogger("torrent_api")
 
 
 class Bitsearch:
@@ -12,80 +15,75 @@ class Bitsearch:
         self.BASE_URL = BITSEARCH
         self.LIMIT = None
 
+    @staticmethod
+    def _stat(meta, *icons):
+        # stats are found by their icon, since the site leaves out ones that are empty
+        # and uses different icons on search and trending pages
+        for span in meta.css("span.inline-flex"):
+            if any(span.css_first(f"i.{icon}") is not None for icon in icons):
+                value = span.css_first("span.font-medium") or span.css("span")[-1]
+                return value.text().strip()
+        return None
+
+    def _card(self, link):
+        # the result card is the closest ancestor that also holds the magnet link
+        node = link
+        while node is not None and node.css_first('a[href^="magnet:"]') is None:
+            node = node.parent
+        return node
+
     def _parser(self, htmls):
         try:
             for html in htmls:
-                soup = BeautifulSoup(html, "html.parser")
-
+                if not html:  # not fetched (blocked, down or timed out); already logged
+                    return None
+                tree = LexborHTMLParser(html)
                 my_dict = {"data": []}
-                for divs in soup.find_all("li", class_="search-result"):
-                    info = divs.find("div", class_="info")
-                    name = info.find("h5", class_="title").find("a").text
-                    url = info.find("h5", class_="title").find("a")["href"]
-                    category = info.find("div").find("a", class_="category").text
+                for link in tree.css("h3 a[data-listed-torrent]"):
+                    card = self._card(link)
+                    if card is None:
+                        continue
+                    meta = card.css("div.torrent-result-meta")
+                    category = meta[0].css_first("span.inline-flex > span").text().strip()
                     if not category:
                         continue
-                    stats = info.find("div", class_="stats").find_all("div")
-                    if stats:
-                        downloads = stats[0].text
-                        size = stats[1].text
-                        seeders = stats[2].text.strip()
-                        leechers = stats[3].text.strip()
-                        date = stats[4].text
-                        links = divs.find("div", class_="links").find_all("a")
-                        magnet = links[1]["href"]
-                        torrent = links[0]["href"]
-                        my_dict["data"].append(
-                            {
-                                "name": name,
-                                "size": size,
-                                "seeders": seeders,
-                                "leechers": leechers,
-                                "category": category,
-                                "hash": re.search(
-                                    r"([{a-f\d,A-F\d}]{32,40})\b", magnet
-                                ).group(0),
-                                "magnet": magnet,
-                                "torrent": torrent,
-                                "url": self.BASE_URL + url,
-                                "date": date,
-                                "downloads": downloads,
-                            }
-                        )
+                    magnet = card.css_first('a[href^="magnet:"]').attributes["href"]
+                    torrent = card.css_first('a[href^="/download/torrent/"]')
+                    my_dict["data"].append(
+                        {
+                            "name": link.text().strip(),
+                            "size": self._stat(meta[0], "fa-download", "fa-hdd"),
+                            "seeders": card.css_first('[data-swarm-field="seeders"]').text().strip(),
+                            "leechers": card.css_first('[data-swarm-field="leechers"]').text().strip(),
+                            "category": category,
+                            "hash": re.search(r"([{a-f\d,A-F\d}]{32,40})\b", magnet).group(0),
+                            "magnet": magnet,
+                            "torrent": self.BASE_URL + torrent.attributes["href"] if torrent else None,
+                            "url": self.BASE_URL + link.attributes["href"],
+                            "date": self._stat(meta[0], "fa-calendar", "fa-clock"),
+                            "downloads": self._stat(meta[1], "fa-download") or "0",
+                        }
+                    )
                     if len(my_dict["data"]) == self.LIMIT:
                         break
-                try:
-                    total_pages = (
-                        int(
-                            soup.select(
-                                "body > main > div.container.mt-2 > div > div:nth-child(1) > div > span > b"
-                            )[0].text
-                        )
-                        / 20
-                    )  # !20 search result available on each page
-                    total_pages = (
-                        total_pages + 1
-                        if type(total_pages) == float
-                        else total_pages
-                        if int(total_pages) > 0
-                        else total_pages + 1
-                    )
-
-                    current_page = int(
-                        soup.find("div", class_="pagination")
-                        .find("a", class_="active")
-                        .text
-                    )
-                    my_dict["current_page"] = current_page
-                    my_dict["total_pages"] = int(total_pages)
-                except:
-                    ...
+                # pagination: the current page is the highlighted number, the last page the highest link
+                numbers = [
+                    int(n.text().strip())
+                    for n in tree.css("nav a, nav span")
+                    if n.text().strip().isdigit()
+                ]
+                current = tree.css_first("nav span.bg-primary")
+                if numbers and current is not None:
+                    my_dict["current_page"] = int(current.text().strip())
+                    my_dict["total_pages"] = max(numbers)
                 return my_dict
-        except:
+        except Exception:
+            log.exception("%s: could not parse the page; its layout may have changed", self._name)
             return None
 
     async def search(self, query, page, limit):
-        async with aiohttp.ClientSession() as session:
+        query = quote_plus(query, safe="")  # ':', '/', '#', '?' would otherwise break the URL
+        async with http_session() as session:
             start_time = time.time()
             self.LIMIT = limit
             url = self.BASE_URL + "/search?q={}&page={}".format(query, page)
@@ -101,7 +99,7 @@ class Bitsearch:
         return results
 
     async def trending(self, category, page, limit):
-        async with aiohttp.ClientSession() as session:
+        async with http_session() as session:
             start_time = time.time()
             self.LIMIT = limit
             url = self.BASE_URL + "/trending"

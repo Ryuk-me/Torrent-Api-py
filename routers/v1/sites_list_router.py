@@ -1,22 +1,39 @@
+import asyncio
 from fastapi import APIRouter, status
-from helper.is_site_available import check_if_site_available, sites_config
+from helper.is_site_available import active_sites, deprecated_sites, sites_config
 from helper.error_messages import error_handler
+from helper.cache import is_down
+from helper.html_scraper import FLARESOLVERR_URL
 
 router = APIRouter(tags=["Get all sites"])
+
+
+async def _status(info):
+    url = info["website"]().BASE_URL
+    if info.get("cloudflare") and not FLARESOLVERR_URL:
+        state = "needs FLARESOLVERR_URL"
+    elif await is_down(url):
+        state = "down"  # failed recently, so requests skip it until DOWN_TTL passes
+    else:
+        state = "ok"
+    return {"url": url, "status": state}
 
 
 @router.get("/")
 @router.get("")
 async def get_all_supported_sites():
-    all_sites = check_if_site_available("1337x")
-    sites_list = [site for site in all_sites.keys() if all_sites[site]["website"]]
+    sites = active_sites()
+    statuses = await asyncio.gather(*(_status(info) for info in sites.values()))
     return error_handler(
         status_code=status.HTTP_200_OK,
         json_message={
-            "supported_sites": sites_list,
+            "supported_sites": list(sites),
+            "deprecated_sites": deprecated_sites,
+            "status": dict(zip(sites, statuses)),
         },
     )
-    
+
+
 @router.get("/config")
 async def get_site_config():
     return error_handler(

@@ -1,0 +1,28 @@
+name: Bug report
+description: Something in the API itself is wrong (not a single site)
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what happened instead
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: How to reproduce
+      description: Requests, configuration (environment variables, without secrets) and steps
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or traceback
+      render: text
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Commit, Docker image tag or deployment (e.g. Docker, Render, local), and Python version if not Docker
