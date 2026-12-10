@@ -187,3 +187,110 @@ def test_public_names():
         "__version__",
     }
     assert isinstance(torrent_api.__version__, str) and torrent_api.__version__
+
+
+def _block_fake_search(monkeypatch, started, release=None):
+    """Makes FakeSite.search wait until cancelled (or until release is set)."""
+
+    async def slow(self, *a):
+        started.set()
+        while not (release and release.is_set()):
+            await asyncio.sleep(0.01)
+        return {"data": [dict(ROW)]}
+
+    monkeypatch.setattr(FakeSite, "search", slow)
+
+
+def test_close_cancels_a_call_in_progress(rows, monkeypatch):
+    import threading
+
+    started, out = threading.Event(), {}
+    _block_fake_search(monkeypatch, started)
+    c = Client()
+
+    def call():
+        try:
+            c.search("q", site="fake")
+        except Exception as e:
+            out["error"] = e
+
+    t = threading.Thread(target=call)
+    t.start()
+    assert started.wait(5)
+    c.close()
+    t.join(5)
+    assert not t.is_alive()
+    assert isinstance(out["error"], RuntimeError) and "closed during" in str(out["error"])
+
+
+def test_interrupted_call_is_cancelled(rows, monkeypatch):
+    import concurrent.futures
+    import threading
+
+    started = threading.Event()
+    _block_fake_search(monkeypatch, started)
+    c = Client()
+    real_result = concurrent.futures.Future.result
+
+    def interrupted(fut, timeout=None):
+        assert started.wait(5)
+        raise KeyboardInterrupt
+
+    monkeypatch.setattr(concurrent.futures.Future, "result", interrupted)
+    with pytest.raises(KeyboardInterrupt):
+        c.search("q", site="fake")
+    monkeypatch.setattr(concurrent.futures.Future, "result", real_result)
+    assert asyncio.run_coroutine_threadsafe(_other_tasks(), c._loop).result() == 0
+    c.close()
+
+
+async def _other_tasks():
+    await asyncio.sleep(0.05)  # let the cancellation finish
+    return len([t for t in asyncio.all_tasks() if t is not asyncio.current_task()])
+
+
+def test_calling_a_client_from_its_own_loop_thread_raises(rows):
+    with Client() as c:
+        c.search("q", site="fake")  # starts the thread
+
+        async def inside():
+            return c.search("q", site="fake")
+
+        with pytest.raises(RuntimeError, match="own event loop thread"):
+            asyncio.run_coroutine_threadsafe(inside(), c._loop).result(5)
+
+
+@pytest.mark.skipif(not hasattr(__import__("os"), "fork"), reason="needs os.fork")
+@pytest.mark.filterwarnings("ignore:This process .* is multi-threaded")
+def test_forked_child_gets_a_working_client(rows):
+    import os
+
+    c = Client()
+    assert c.search("q", site="fake").total == 1  # parent's loop thread is running
+    torrent_api.search("q", site="fake")
+    pid = os.fork()
+    if pid == 0:  # child: must neither hang nor reuse the parent's dead thread, and must exit cleanly
+        code = 1
+        try:
+            import signal
+
+            signal.alarm(10)
+            ok = c.search("q", site="fake").total == 1 and torrent_api.search("q", site="fake").total == 1
+            c.close()
+            code = 0 if ok else 2
+        finally:
+            os._exit(code)
+    _, status = os.waitpid(pid, 0)
+    assert os.waitstatus_to_exitcode(status) == 0
+    assert c.search("q", site="fake").total == 1  # parent unaffected
+    c.close()
+
+
+def test_sync_signatures_are_spelled_out():
+    import inspect
+
+    want = ["query", "site", "category", "page", "limit", "uploader", "language"]
+    for fn in (Client.search, torrent_api.search):
+        params = [p for p in inspect.signature(fn).parameters if p != "self"]
+        assert params == want
+    assert "options" not in inspect.signature(Client.trending).parameters
