@@ -1,12 +1,13 @@
 """Result models. Fields follow torrent_api._core.normalize.FIELDS; types are lenient because scraped data is messy."""
-from datetime import datetime
+from datetime import datetime, timezone
 from typing import Any, Literal
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, field_validator
 
 
 class Torrent(BaseModel):
-    model_config = ConfigDict(extra="ignore")
+    # a site API returning 5 where text is expected mustn't reject the row (and with it the page)
+    model_config = ConfigDict(extra="ignore", coerce_numbers_to_str=True)
 
     name: str | None = None
     site: str | None = None
@@ -30,6 +31,14 @@ class Torrent(BaseModel):
     screenshot: list[str] | None = None
     found_on: list[str] = []
     extra: dict[str, Any] = {}
+
+    @field_validator("published")
+    @classmethod
+    def _utc(cls, v: datetime | None) -> datetime | None:
+        """Always UTC so it serializes with Z; a naive time is taken as UTC."""
+        if v is None:
+            return v
+        return v.replace(tzinfo=timezone.utc) if v.tzinfo is None else v.astimezone(timezone.utc)
 
 
 class SearchResult(BaseModel):

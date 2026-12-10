@@ -195,5 +195,5 @@ def normalize(result, site):
         "total_pages": result.get("total_pages"),
         # the site listed these, but their detail pages failed, so there was no link to return
         "dropped_without_link": len(rows) - len(data),
-        "time": result.get("time"),
+        "time": result.get("time") or 0,
     }

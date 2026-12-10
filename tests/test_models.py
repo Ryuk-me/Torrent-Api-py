@@ -80,3 +80,39 @@ def test_exception_messages_match_todays_errors():
         "x listed 3 results, but none of their magnet links could be fetched. Try again later.")
     e = InvalidUrl("URL is not on a supported site.", ["1337x"])
     assert str(e) == "URL is not on a supported site." and e.supported == ["1337x"]
+
+
+def test_numbers_where_text_is_expected_are_kept_as_text():
+    assert Torrent.model_validate({"category": 5, "uploader": 123}).category == "5"
+
+
+def test_published_is_always_utc_z():
+    from torrent_api.models import Torrent as T
+
+    assert T(published="2026-11-13T21:45:00+02:00").model_dump(mode="json")["published"] == "2026-11-13T19:45:00Z"
+    assert T(published="2026-11-13T19:45:00").model_dump(mode="json")["published"] == "2026-11-13T19:45:00Z"
+
+
+def test_missing_time_is_zero_not_a_validation_error():
+    from torrent_api._core.normalize import normalize
+    from torrent_api.models import SearchResult as SR
+
+    assert SR.model_validate(normalize({"data": []}, "ext")).time == 0
+
+
+def test_exceptions_survive_pickle():
+    import pickle
+
+    from torrent_api.exceptions import InvalidUrl, SiteRetired, SiteUnavailable, UnknownSite, UnsupportedFeature
+
+    for e in (
+        UnknownSite("x", ["yts"]),
+        UnknownSite("", []),
+        SiteRetired("zooqle", "gone"),
+        UnsupportedFeature("Trending is not available for x.", "x", ["movies"]),
+        SiteUnavailable("x"),
+        SiteUnavailable("x", 3),
+        InvalidUrl("URL is not on a supported site.", ["yts"]),
+    ):
+        back = pickle.loads(pickle.dumps(e))
+        assert type(back) is type(e) and str(back) == str(e) and vars(back) == vars(e)

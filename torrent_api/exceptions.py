@@ -10,11 +10,17 @@ class UnknownSite(TorrentApiError, ValueError):
         self.site, self.supported = site, list(supported)
         super().__init__(f"Selected site not available: {site}" if site else "No site given.")
 
+    def __reduce__(self):  # args holds only the message; rebuild from the init arguments (pickle, copy)
+        return type(self), (self.site, self.supported)
+
 
 class SiteRetired(TorrentApiError):
     def __init__(self, site, reason):
         self.site, self.reason = site, reason
         super().__init__(f"{site} is deprecated: {reason}")
+
+    def __reduce__(self):
+        return type(self), (self.site, self.reason)
 
 
 class UnsupportedFeature(TorrentApiError, ValueError):
@@ -23,6 +29,9 @@ class UnsupportedFeature(TorrentApiError, ValueError):
     def __init__(self, message, site, categories):
         self.site, self.categories = site, list(categories)
         super().__init__(message)
+
+    def __reduce__(self):
+        return type(self), (str(self), self.site, self.categories)
 
 
 class SiteUnavailable(TorrentApiError):
@@ -35,6 +44,9 @@ class SiteUnavailable(TorrentApiError):
             else f"Couldn't get results from {site}: the site is blocked, down, timed out "
             "or has changed its layout. Try again later."
         )
+
+    def __reduce__(self):
+        return type(self), (self.site, self.dropped_without_link)
 
 
 class InvalidUrl(TorrentApiError, ValueError):
