@@ -313,6 +313,16 @@ Free hosting tiers don't run FlareSolverr, so 1337x and EXT will answer `503` th
 
 ---
 
+## Contributing
+
+Fixes for broken sites, new sites and improvements are welcome. [CONTRIBUTING.md](CONTRIBUTING.md) covers setup, how to add a site, and how to test it. Open pull requests against `dev`.
+
+- Site not working? [Open a "Site not working" issue](https://github.com/Ryuk-me/Torrent-Api-py/issues/new/choose).
+- Security problem? Follow [SECURITY.md](SECURITY.md) instead of opening an issue.
+- Everyone taking part follows the [Code of Conduct](CODE_OF_CONDUCT.md).
+
+---
+
 ## Donations
 
 If you feel like showing your appreciation for this project, how about buying me a coffee?
