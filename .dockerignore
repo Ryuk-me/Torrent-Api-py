@@ -1,7 +1,10 @@
 # created by virtualenv automatically
-__pycache__
+**/__pycache__
+.claude
 api-py
 .env
 function.*
 .vscode
 .github
+.venv
+.git

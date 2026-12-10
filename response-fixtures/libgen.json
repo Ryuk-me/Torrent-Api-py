@@ -1,0 +1,1053 @@
+{
+  "request": "/api/v1/search?site=libgen&query=avengers",
+  "status": 200,
+  "response": {
+    "data": [
+      {
+        "name": "Avengers vs. Pet Avengers  1",
+        "site": "libgen",
+        "url": "https://libgen.bz/series.php?id=116703",
+        "magnet": null,
+        "torrent": null,
+        "hash": null,
+        "size": "25 MB",
+        "size_bytes": 26214400,
+        "seeders": null,
+        "leechers": null,
+        "downloads": null,
+        "date": null,
+        "published": null,
+        "category": null,
+        "uploader": null,
+        "imdb": null,
+        "languages": [
+          "english"
+        ],
+        "files": null,
+        "poster": null,
+        "screenshot": null,
+        "found_on": [
+          "libgen"
+        ],
+        "extra": {
+          "id": "1417248",
+          "authors": [
+            "Chris Eliopoulos (writer), Chris Sotomayor (cover), Gabriel Hardman (cover), Ig Guara Barros (artist),[...] Jeremy Roberts (colorist), Joe Sabino (letterer), Nate Cosby (editor), Skottie Young (cover)"
+          ],
+          "publisher": "Marvel",
+          "year": "2010 December 1",
+          "pages": "22",
+          "extension": "cbz",
+          "md5": "ef4a93c7630a9439f35b37ae54d7c820",
+          "download": "https://libgen.bz/ads.php?md5=ef4a93c7630a9439f35b37ae54d7c820",
+          "annas_archive": "https://en.annas-archive.gl/md5/ef4a93c7630a9439f35b37ae54d7c820",
+          "mirrors": [
+            "https://en.annas-archive.gl/md5/ef4a93c7630a9439f35b37ae54d7c820"
+          ]
+        }
+      },
+      {
+        "name": "Avengers vs. Pet Avengers  1",
+        "site": "libgen",
+        "url": "https://libgen.bz/series.php?id=116703",
+        "magnet": null,
+        "torrent": null,
+        "hash": null,
+        "size": "20 MB",
+        "size_bytes": 20971520,
+        "seeders": null,
+        "leechers": null,
+        "downloads": null,
+        "date": null,
+        "published": null,
+        "category": null,
+        "uploader": null,
+        "imdb": null,
+        "languages": [
+          "english"
+        ],
+        "files": null,
+        "poster": null,
+        "screenshot": null,
+        "found_on": [
+          "libgen"
+        ],
+        "extra": {
+          "id": "1417249",
+          "authors": [
+            "Chris Eliopoulos (writer), Chris Sotomayor (cover), Gabriel Hardman (cover), Ig Guara Barros (artist),[...] Jeremy Roberts (colorist), Joe Sabino (letterer), Nate Cosby (editor), Skottie Young (cover)"
+          ],
+          "publisher": "Marvel",
+          "year": "2010 December 1",
+          "pages": "24",
+          "extension": "cbz",
+          "md5": "6d2ea867577ca0549f793828333a90f6",
+          "download": "https://libgen.bz/ads.php?md5=6d2ea867577ca0549f793828333a90f6",
+          "annas_archive": "https://en.annas-archive.gl/md5/6d2ea867577ca0549f793828333a90f6",
+          "mirrors": [
+            "https://en.annas-archive.gl/md5/6d2ea867577ca0549f793828333a90f6"
+          ]
+        }
+      },
+      {
+        "name": "Avengers: Avengers Initiative  1",
+        "site": "libgen",
+        "url": "https://libgen.bz/series.php?id=116678",
+        "magnet": null,
+        "torrent": null,
+        "hash": null,
+        "size": "25 MB",
+        "size_bytes": 26214400,
+        "seeders": null,
+        "leechers": null,
+        "downloads": null,
+        "date": null,
+        "published": null,
+        "category": null,
+        "uploader": null,
+        "imdb": null,
+        "languages": [
+          "english"
+        ],
+        "files": null,
+        "poster": null,
+        "screenshot": null,
+        "found_on": [
+          "libgen"
+        ],
+        "extra": {
+          "id": "1417847",
+          "authors": [],
+          "publisher": "Marvel",
+          "year": "2012",
+          "pages": "24",
+          "extension": "cbr",
+          "md5": "bb8a165e213186c2578b323e0144dc15",
+          "download": "https://libgen.bz/ads.php?md5=bb8a165e213186c2578b323e0144dc15",
+          "annas_archive": "https://en.annas-archive.gl/md5/bb8a165e213186c2578b323e0144dc15",
+          "mirrors": [
+            "https://en.annas-archive.gl/md5/bb8a165e213186c2578b323e0144dc15"
+          ]
+        }
+      },
+      {
+        "name": "Avengers vs. Pet Avengers  1",
+        "site": "libgen",
+        "url": "https://libgen.bz/series.php?id=116703",
+        "magnet": null,
+        "torrent": null,
+        "hash": null,
+        "size": "23 MB",
+        "size_bytes": 24117248,
+        "seeders": null,
+        "leechers": null,
+        "downloads": null,
+        "date": null,
+        "published": null,
+        "category": null,
+        "uploader": null,
+        "imdb": null,
+        "languages": [
+          "english"
+        ],
+        "files": null,
+        "poster": null,
+        "screenshot": null,
+        "found_on": [
+          "libgen"
+        ],
+        "extra": {
+          "id": "1639339",
+          "authors": [
+            "Chris Eliopoulos (writer), Chris Sotomayor (cover), Gabriel Hardman (cover), Ig Guara Barros (artist),[...] Jeremy Roberts (colorist), Joe Sabino (letterer), Nate Cosby (editor), Skottie Young (cover)"
+          ],
+          "publisher": "Marvel",
+          "year": "2010 December 1",
+          "pages": "23",
+          "extension": "cbz",
+          "md5": "360f7da9af98064f6932f5f3f791e485",
+          "download": "https://libgen.bz/ads.php?md5=360f7da9af98064f6932f5f3f791e485",
+          "annas_archive": "https://en.annas-archive.gl/md5/360f7da9af98064f6932f5f3f791e485",
+          "mirrors": [
+            "https://en.annas-archive.gl/md5/360f7da9af98064f6932f5f3f791e485"
+          ]
+        }
+      },
+      {
+        "name": "Avengers vs. Pet Avengers  1",
+        "site": "libgen",
+        "url": "https://libgen.bz/series.php?id=116703",
+        "magnet": null,
+        "torrent": null,
+        "hash": null,
+        "size": "1 MB",
+        "size_bytes": 1048576,
+        "seeders": null,
+        "leechers": null,
+        "downloads": null,
+        "date": null,
+        "published": null,
+        "category": null,
+        "uploader": null,
+        "imdb": null,
+        "languages": [
+          "english"
+        ],
+        "files": null,
+        "poster": null,
+        "screenshot": null,
+        "found_on": [
+          "libgen"
+        ],
+        "extra": {
+          "id": "1766700",
+          "authors": [
+            "Chris Eliopoulos (writer), Chris Sotomayor (cover), Gabriel Hardman (cover), Ig Guara Barros (artist),[...] Jeremy Roberts (colorist), Joe Sabino (letterer), Nate Cosby (editor), Skottie Young (cover)"
+          ],
+          "publisher": "Marvel",
+          "year": "2010 December 1",
+          "pages": "2",
+          "extension": "cbr",
+          "md5": "020c95779ec43472f6fddd50b7378b79",
+          "download": "https://libgen.bz/ads.php?md5=020c95779ec43472f6fddd50b7378b79",
+          "annas_archive": "https://en.annas-archive.gl/md5/020c95779ec43472f6fddd50b7378b79",
+          "mirrors": [
+            "https://en.annas-archive.gl/md5/020c95779ec43472f6fddd50b7378b79"
+          ]
+        }
+      },
+      {
+        "name": "Avengers vs. Pet Avengers  1",
+        "site": "libgen",
+        "url": "https://libgen.bz/series.php?id=116703",
+        "magnet": null,
+        "torrent": null,
+        "hash": null,
+        "size": "23 MB",
+        "size_bytes": 24117248,
+        "seeders": null,
+        "leechers": null,
+        "downloads": null,
+        "date": null,
+        "published": null,
+        "category": null,
+        "uploader": null,
+        "imdb": null,
+        "languages": [
+          "english"
+        ],
+        "files": null,
+        "poster": null,
+        "screenshot": null,
+        "found_on": [
+          "libgen"
+        ],
+        "extra": {
+          "id": "2027347",
+          "authors": [
+            "Chris Eliopoulos (writer), Chris Sotomayor (cover), Gabriel Hardman (cover), Ig Guara Barros (artist),[...] Jeremy Roberts (colorist), Joe Sabino (letterer), Nate Cosby (editor), Skottie Young (cover)"
+          ],
+          "publisher": "Marvel",
+          "year": "2010 December 1",
+          "pages": "23",
+          "extension": "cbz",
+          "md5": "5647eddb9bc0a9ad81289f81d4e354dd",
+          "download": "https://libgen.bz/ads.php?md5=5647eddb9bc0a9ad81289f81d4e354dd",
+          "annas_archive": "https://en.annas-archive.gl/md5/5647eddb9bc0a9ad81289f81d4e354dd",
+          "mirrors": [
+            "https://en.annas-archive.gl/md5/5647eddb9bc0a9ad81289f81d4e354dd"
+          ]
+        }
+      },
+      {
+        "name": "The Avengers Extra  2",
+        "site": "libgen",
+        "url": "https://libgen.bz/series.php?id=157704",
+        "magnet": null,
+        "torrent": null,
+        "hash": null,
+        "size": "160 MB",
+        "size_bytes": 167772160,
+        "seeders": null,
+        "leechers": null,
+        "downloads": null,
+        "date": null,
+        "published": null,
+        "category": null,
+        "uploader": null,
+        "imdb": null,
+        "languages": [
+          "french"
+        ],
+        "files": null,
+        "poster": null,
+        "screenshot": null,
+        "found_on": [
+          "libgen"
+        ],
+        "extra": {
+          "id": "309905",
+          "authors": [
+            "Parker, Jeff (sc.)",
+            "Shalvey, Declan Edwards, Neil Hernández Walta, Gabriel Walker, Kevin (des.)",
+            "Sotomayor, Chris (col.)",
+            "[...]"
+          ],
+          "publisher": "Panini Comics",
+          "year": "2013 Juillet",
+          "pages": "0",
+          "extension": "cbz",
+          "md5": "2bf598420e8a1d064c367ffc2efdd3f8",
+          "download": "https://libgen.bz/ads.php?md5=2bf598420e8a1d064c367ffc2efdd3f8",
+          "annas_archive": "https://en.annas-archive.gl/md5/2bf598420e8a1d064c367ffc2efdd3f8",
+          "mirrors": [
+            "https://en.annas-archive.gl/md5/2bf598420e8a1d064c367ffc2efdd3f8"
+          ]
+        }
+      },
+      {
+        "name": "Avengers (The)  4",
+        "site": "libgen",
+        "url": "https://libgen.bz/series.php?id=380388",
+        "magnet": null,
+        "torrent": null,
+        "hash": null,
+        "size": "135 MB",
+        "size_bytes": 141557760,
+        "seeders": null,
+        "leechers": null,
+        "downloads": null,
+        "date": null,
+        "published": null,
+        "category": null,
+        "uploader": null,
+        "imdb": null,
+        "languages": [
+          "french"
+        ],
+        "files": null,
+        "poster": null,
+        "screenshot": null,
+        "found_on": [
+          "libgen"
+        ],
+        "extra": {
+          "id": "368780",
+          "authors": [],
+          "publisher": "",
+          "year": "",
+          "pages": "114",
+          "extension": "cbz",
+          "md5": "ce6134f5d7a3f2a0bd3fae5eb1273f44",
+          "download": "https://libgen.bz/ads.php?md5=ce6134f5d7a3f2a0bd3fae5eb1273f44",
+          "annas_archive": "https://en.annas-archive.gl/md5/ce6134f5d7a3f2a0bd3fae5eb1273f44",
+          "mirrors": [
+            "https://en.annas-archive.gl/md5/ce6134f5d7a3f2a0bd3fae5eb1273f44"
+          ]
+        }
+      },
+      {
+        "name": "Avengers Spotlight  1",
+        "site": "libgen",
+        "url": "https://libgen.bz/series.php?id=116581",
+        "magnet": null,
+        "torrent": null,
+        "hash": null,
+        "size": "10 MB",
+        "size_bytes": 10485760,
+        "seeders": null,
+        "leechers": null,
+        "downloads": null,
+        "date": null,
+        "published": null,
+        "category": null,
+        "uploader": null,
+        "imdb": null,
+        "languages": [
+          "english"
+        ],
+        "files": null,
+        "poster": null,
+        "screenshot": null,
+        "found_on": [
+          "libgen"
+        ],
+        "extra": {
+          "id": "589572",
+          "authors": [],
+          "publisher": "Marvel",
+          "year": "1990 October",
+          "pages": "0",
+          "extension": "cbz",
+          "md5": "310bbc1b3397ff5002310fe9f9a89c0a",
+          "download": "https://libgen.bz/ads.php?md5=310bbc1b3397ff5002310fe9f9a89c0a",
+          "annas_archive": "https://en.annas-archive.gl/md5/310bbc1b3397ff5002310fe9f9a89c0a",
+          "mirrors": [
+            "https://en.annas-archive.gl/md5/310bbc1b3397ff5002310fe9f9a89c0a"
+          ]
+        }
+      },
+      {
+        "name": "Avengers Spotlight  1",
+        "site": "libgen",
+        "url": "https://libgen.bz/series.php?id=116581",
+        "magnet": null,
+        "torrent": null,
+        "hash": null,
+        "size": "9 MB",
+        "size_bytes": 9437184,
+        "seeders": null,
+        "leechers": null,
+        "downloads": null,
+        "date": null,
+        "published": null,
+        "category": null,
+        "uploader": null,
+        "imdb": null,
+        "languages": [
+          "english"
+        ],
+        "files": null,
+        "poster": null,
+        "screenshot": null,
+        "found_on": [
+          "libgen"
+        ],
+        "extra": {
+          "id": "690944",
+          "authors": [],
+          "publisher": "Marvel",
+          "year": "1990 November",
+          "pages": "0",
+          "extension": "cbz",
+          "md5": "c21d89473cd53cf2516e2a44552d8a00",
+          "download": "https://libgen.bz/ads.php?md5=c21d89473cd53cf2516e2a44552d8a00",
+          "annas_archive": "https://en.annas-archive.gl/md5/c21d89473cd53cf2516e2a44552d8a00",
+          "mirrors": [
+            "https://en.annas-archive.gl/md5/c21d89473cd53cf2516e2a44552d8a00"
+          ]
+        }
+      },
+      {
+        "name": "Avengers Spotlight  1",
+        "site": "libgen",
+        "url": "https://libgen.bz/series.php?id=116581",
+        "magnet": null,
+        "torrent": null,
+        "hash": null,
+        "size": "5 MB",
+        "size_bytes": 5242880,
+        "seeders": null,
+        "leechers": null,
+        "downloads": null,
+        "date": null,
+        "published": null,
+        "category": null,
+        "uploader": null,
+        "imdb": null,
+        "languages": [
+          "english"
+        ],
+        "files": null,
+        "poster": null,
+        "screenshot": null,
+        "found_on": [
+          "libgen"
+        ],
+        "extra": {
+          "id": "699792",
+          "authors": [],
+          "publisher": "Marvel",
+          "year": "1990 December",
+          "pages": "0",
+          "extension": "cbz",
+          "md5": "d7fa40eb5897ab68422fffb669ac7ae2",
+          "download": "https://libgen.bz/ads.php?md5=d7fa40eb5897ab68422fffb669ac7ae2",
+          "annas_archive": "https://en.annas-archive.gl/md5/d7fa40eb5897ab68422fffb669ac7ae2",
+          "mirrors": [
+            "https://en.annas-archive.gl/md5/d7fa40eb5897ab68422fffb669ac7ae2"
+          ]
+        }
+      },
+      {
+        "name": "Avengers Spotlight  1",
+        "site": "libgen",
+        "url": "https://libgen.bz/series.php?id=116581",
+        "magnet": null,
+        "torrent": null,
+        "hash": null,
+        "size": "8 MB",
+        "size_bytes": 8388608,
+        "seeders": null,
+        "leechers": null,
+        "downloads": null,
+        "date": null,
+        "published": null,
+        "category": null,
+        "uploader": null,
+        "imdb": null,
+        "languages": [
+          "english"
+        ],
+        "files": null,
+        "poster": null,
+        "screenshot": null,
+        "found_on": [
+          "libgen"
+        ],
+        "extra": {
+          "id": "699793",
+          "authors": [],
+          "publisher": "Marvel",
+          "year": "1991 January",
+          "pages": "0",
+          "extension": "cbz",
+          "md5": "4682f3b68a005e4f1be3624efefdd7c2",
+          "download": "https://libgen.bz/ads.php?md5=4682f3b68a005e4f1be3624efefdd7c2",
+          "annas_archive": "https://en.annas-archive.gl/md5/4682f3b68a005e4f1be3624efefdd7c2",
+          "mirrors": [
+            "https://en.annas-archive.gl/md5/4682f3b68a005e4f1be3624efefdd7c2"
+          ]
+        }
+      },
+      {
+        "name": "Avengers Chronology (The) TPB",
+        "site": "libgen",
+        "url": "https://libgen.bz/series.php?id=371903",
+        "magnet": null,
+        "torrent": null,
+        "hash": null,
+        "size": "178 MB",
+        "size_bytes": 186646528,
+        "seeders": null,
+        "leechers": null,
+        "downloads": null,
+        "date": null,
+        "published": null,
+        "category": null,
+        "uploader": null,
+        "imdb": null,
+        "languages": [
+          "english"
+        ],
+        "files": null,
+        "poster": null,
+        "screenshot": null,
+        "found_on": [
+          "libgen"
+        ],
+        "extra": {
+          "id": "771155",
+          "authors": [],
+          "publisher": "Marvel",
+          "year": "2016 June",
+          "pages": "164",
+          "extension": "cbz",
+          "md5": "36b732e3af3ccdb6e318f74714a52b9d",
+          "download": "https://libgen.bz/ads.php?md5=36b732e3af3ccdb6e318f74714a52b9d",
+          "annas_archive": "https://en.annas-archive.gl/md5/36b732e3af3ccdb6e318f74714a52b9d",
+          "mirrors": [
+            "https://en.annas-archive.gl/md5/36b732e3af3ccdb6e318f74714a52b9d"
+          ]
+        }
+      },
+      {
+        "name": "Mighty Avengers (The) TPB",
+        "site": "libgen",
+        "url": "https://libgen.bz/series.php?id=373766",
+        "magnet": null,
+        "torrent": null,
+        "hash": null,
+        "size": "157 MB",
+        "size_bytes": 164626432,
+        "seeders": null,
+        "leechers": null,
+        "downloads": null,
+        "date": null,
+        "published": null,
+        "category": null,
+        "uploader": null,
+        "imdb": null,
+        "languages": [
+          "english"
+        ],
+        "files": null,
+        "poster": null,
+        "screenshot": null,
+        "found_on": [
+          "libgen"
+        ],
+        "extra": {
+          "id": "951601",
+          "authors": [],
+          "publisher": "",
+          "year": "2014",
+          "pages": "88",
+          "extension": "cbr",
+          "md5": "e843e899ef0d4d9f2336fe9d05caa9ac",
+          "download": "https://libgen.bz/ads.php?md5=e843e899ef0d4d9f2336fe9d05caa9ac",
+          "annas_archive": "https://en.annas-archive.gl/md5/e843e899ef0d4d9f2336fe9d05caa9ac",
+          "mirrors": [
+            "https://en.annas-archive.gl/md5/e843e899ef0d4d9f2336fe9d05caa9ac"
+          ]
+        }
+      },
+      {
+        "name": "Avengers  1",
+        "site": "libgen",
+        "url": "https://libgen.bz/series.php?id=116827",
+        "magnet": null,
+        "torrent": null,
+        "hash": null,
+        "size": "19 MB",
+        "size_bytes": 19922944,
+        "seeders": null,
+        "leechers": null,
+        "downloads": null,
+        "date": null,
+        "published": null,
+        "category": null,
+        "uploader": null,
+        "imdb": null,
+        "languages": [
+          "english"
+        ],
+        "files": null,
+        "poster": null,
+        "screenshot": null,
+        "found_on": [
+          "libgen"
+        ],
+        "extra": {
+          "id": "1412170",
+          "authors": [],
+          "publisher": "Marvel",
+          "year": "1963 September",
+          "pages": "37",
+          "extension": "cbr",
+          "md5": "06696631ab65901fb64d0bc239473838",
+          "download": "https://libgen.bz/ads.php?md5=06696631ab65901fb64d0bc239473838",
+          "annas_archive": "https://en.annas-archive.gl/md5/06696631ab65901fb64d0bc239473838",
+          "mirrors": [
+            "https://en.annas-archive.gl/md5/06696631ab65901fb64d0bc239473838"
+          ]
+        }
+      },
+      {
+        "name": "Avengers (The)  3",
+        "site": "libgen",
+        "url": "https://libgen.bz/series.php?id=112952",
+        "magnet": null,
+        "torrent": null,
+        "hash": null,
+        "size": "17 MB",
+        "size_bytes": 17825792,
+        "seeders": null,
+        "leechers": null,
+        "downloads": null,
+        "date": null,
+        "published": null,
+        "category": null,
+        "uploader": null,
+        "imdb": null,
+        "languages": [
+          "english"
+        ],
+        "files": null,
+        "poster": null,
+        "screenshot": null,
+        "found_on": [
+          "libgen"
+        ],
+        "extra": {
+          "id": "1415195",
+          "authors": [],
+          "publisher": "Marvel",
+          "year": "1998",
+          "pages": "25",
+          "extension": "cbr",
+          "md5": "0b451e24b93038ab0c1d1f71b32276c8",
+          "download": "https://libgen.bz/ads.php?md5=0b451e24b93038ab0c1d1f71b32276c8",
+          "annas_archive": "https://en.annas-archive.gl/md5/0b451e24b93038ab0c1d1f71b32276c8",
+          "mirrors": [
+            "https://en.annas-archive.gl/md5/0b451e24b93038ab0c1d1f71b32276c8"
+          ]
+        }
+      },
+      {
+        "name": "Avengers (The)  3",
+        "site": "libgen",
+        "url": "https://libgen.bz/series.php?id=112952",
+        "magnet": null,
+        "torrent": null,
+        "hash": null,
+        "size": "12 MB",
+        "size_bytes": 12582912,
+        "seeders": null,
+        "leechers": null,
+        "downloads": null,
+        "date": null,
+        "published": null,
+        "category": null,
+        "uploader": null,
+        "imdb": null,
+        "languages": [
+          "english"
+        ],
+        "files": null,
+        "poster": null,
+        "screenshot": null,
+        "found_on": [
+          "libgen"
+        ],
+        "extra": {
+          "id": "1415644",
+          "authors": [],
+          "publisher": "Marvel",
+          "year": "2002",
+          "pages": "23",
+          "extension": "cbr",
+          "md5": "ba950115d950928c9c243c1385e58198",
+          "download": "https://libgen.bz/ads.php?md5=ba950115d950928c9c243c1385e58198",
+          "annas_archive": "https://en.annas-archive.gl/md5/ba950115d950928c9c243c1385e58198",
+          "mirrors": [
+            "https://en.annas-archive.gl/md5/ba950115d950928c9c243c1385e58198"
+          ]
+        }
+      },
+      {
+        "name": "Avengers Legends TPB 1",
+        "site": "libgen",
+        "url": "https://libgen.bz/series.php?id=116752",
+        "magnet": null,
+        "torrent": null,
+        "hash": null,
+        "size": "2 MB",
+        "size_bytes": 2097152,
+        "seeders": null,
+        "leechers": null,
+        "downloads": null,
+        "date": null,
+        "published": null,
+        "category": null,
+        "uploader": null,
+        "imdb": null,
+        "languages": [
+          "english"
+        ],
+        "files": null,
+        "poster": null,
+        "screenshot": null,
+        "found_on": [
+          "libgen"
+        ],
+        "extra": {
+          "id": "1416989",
+          "authors": [],
+          "publisher": "Marvel",
+          "year": "2002",
+          "pages": "2",
+          "extension": "cbz",
+          "md5": "39cd8df8acdbd824a5f34a0175c2caf8",
+          "download": "https://libgen.bz/ads.php?md5=39cd8df8acdbd824a5f34a0175c2caf8",
+          "annas_archive": "https://en.annas-archive.gl/md5/39cd8df8acdbd824a5f34a0175c2caf8",
+          "mirrors": [
+            "https://en.annas-archive.gl/md5/39cd8df8acdbd824a5f34a0175c2caf8"
+          ]
+        }
+      },
+      {
+        "name": "Avengers Rough Cut  3",
+        "site": "libgen",
+        "url": "https://libgen.bz/series.php?id=116724",
+        "magnet": null,
+        "torrent": null,
+        "hash": null,
+        "size": "21 MB",
+        "size_bytes": 22020096,
+        "seeders": null,
+        "leechers": null,
+        "downloads": null,
+        "date": null,
+        "published": null,
+        "category": null,
+        "uploader": null,
+        "imdb": null,
+        "languages": [
+          "english"
+        ],
+        "files": null,
+        "poster": null,
+        "screenshot": null,
+        "found_on": [
+          "libgen"
+        ],
+        "extra": {
+          "id": "1417097",
+          "authors": [],
+          "publisher": "Marvel",
+          "year": "1998 July",
+          "pages": "48",
+          "extension": "cbr",
+          "md5": "9b75cc664b326b432cf191b95a385483",
+          "download": "https://libgen.bz/ads.php?md5=9b75cc664b326b432cf191b95a385483",
+          "annas_archive": "https://en.annas-archive.gl/md5/9b75cc664b326b432cf191b95a385483",
+          "mirrors": [
+            "https://en.annas-archive.gl/md5/9b75cc664b326b432cf191b95a385483"
+          ]
+        }
+      },
+      {
+        "name": "Avengers Spotlight  1",
+        "site": "libgen",
+        "url": "https://libgen.bz/series.php?id=116581",
+        "magnet": null,
+        "torrent": null,
+        "hash": null,
+        "size": "11 MB",
+        "size_bytes": 11534336,
+        "seeders": null,
+        "leechers": null,
+        "downloads": null,
+        "date": null,
+        "published": null,
+        "category": null,
+        "uploader": null,
+        "imdb": null,
+        "languages": [
+          "english"
+        ],
+        "files": null,
+        "poster": null,
+        "screenshot": null,
+        "found_on": [
+          "libgen"
+        ],
+        "extra": {
+          "id": "1417105",
+          "authors": [],
+          "publisher": "Marvel",
+          "year": "1989 September",
+          "pages": "23",
+          "extension": "cbr",
+          "md5": "0e42bdd750a4b9e4095d219a2e28b9e3",
+          "download": "https://libgen.bz/ads.php?md5=0e42bdd750a4b9e4095d219a2e28b9e3",
+          "annas_archive": "https://en.annas-archive.gl/md5/0e42bdd750a4b9e4095d219a2e28b9e3",
+          "mirrors": [
+            "https://en.annas-archive.gl/md5/0e42bdd750a4b9e4095d219a2e28b9e3"
+          ]
+        }
+      },
+      {
+        "name": "Avengers Spotlight  1",
+        "site": "libgen",
+        "url": "https://libgen.bz/series.php?id=116581",
+        "magnet": null,
+        "torrent": null,
+        "hash": null,
+        "size": "11 MB",
+        "size_bytes": 11534336,
+        "seeders": null,
+        "leechers": null,
+        "downloads": null,
+        "date": null,
+        "published": null,
+        "category": null,
+        "uploader": null,
+        "imdb": null,
+        "languages": [
+          "english"
+        ],
+        "files": null,
+        "poster": null,
+        "screenshot": null,
+        "found_on": [
+          "libgen"
+        ],
+        "extra": {
+          "id": "1417107",
+          "authors": [],
+          "publisher": "Marvel",
+          "year": "1989 October",
+          "pages": "23",
+          "extension": "cbr",
+          "md5": "46d11af63ed578a3d5d274a4aee87424",
+          "download": "https://libgen.bz/ads.php?md5=46d11af63ed578a3d5d274a4aee87424",
+          "annas_archive": "https://en.annas-archive.gl/md5/46d11af63ed578a3d5d274a4aee87424",
+          "mirrors": [
+            "https://en.annas-archive.gl/md5/46d11af63ed578a3d5d274a4aee87424"
+          ]
+        }
+      },
+      {
+        "name": "Avengers Spotlight  1",
+        "site": "libgen",
+        "url": "https://libgen.bz/series.php?id=116581",
+        "magnet": null,
+        "torrent": null,
+        "hash": null,
+        "size": "12 MB",
+        "size_bytes": 12582912,
+        "seeders": null,
+        "leechers": null,
+        "downloads": null,
+        "date": null,
+        "published": null,
+        "category": null,
+        "uploader": null,
+        "imdb": null,
+        "languages": [
+          "english"
+        ],
+        "files": null,
+        "poster": null,
+        "screenshot": null,
+        "found_on": [
+          "libgen"
+        ],
+        "extra": {
+          "id": "1417110",
+          "authors": [],
+          "publisher": "Marvel",
+          "year": "1989 November",
+          "pages": "24",
+          "extension": "cbr",
+          "md5": "2fb09c3bd45dd455bc93c6efda0391c7",
+          "download": "https://libgen.bz/ads.php?md5=2fb09c3bd45dd455bc93c6efda0391c7",
+          "annas_archive": "https://en.annas-archive.gl/md5/2fb09c3bd45dd455bc93c6efda0391c7",
+          "mirrors": [
+            "https://en.annas-archive.gl/md5/2fb09c3bd45dd455bc93c6efda0391c7"
+          ]
+        }
+      },
+      {
+        "name": "Avengers Spotlight  1",
+        "site": "libgen",
+        "url": "https://libgen.bz/series.php?id=116581",
+        "magnet": null,
+        "torrent": null,
+        "hash": null,
+        "size": "11 MB",
+        "size_bytes": 11534336,
+        "seeders": null,
+        "leechers": null,
+        "downloads": null,
+        "date": null,
+        "published": null,
+        "category": null,
+        "uploader": null,
+        "imdb": null,
+        "languages": [
+          "english"
+        ],
+        "files": null,
+        "poster": null,
+        "screenshot": null,
+        "found_on": [
+          "libgen"
+        ],
+        "extra": {
+          "id": "1417113",
+          "authors": [],
+          "publisher": "Marvel",
+          "year": "1989 November",
+          "pages": "23",
+          "extension": "cbr",
+          "md5": "b0f244473566ff7d414fa92d33a707c3",
+          "download": "https://libgen.bz/ads.php?md5=b0f244473566ff7d414fa92d33a707c3",
+          "annas_archive": "https://en.annas-archive.gl/md5/b0f244473566ff7d414fa92d33a707c3",
+          "mirrors": [
+            "https://en.annas-archive.gl/md5/b0f244473566ff7d414fa92d33a707c3"
+          ]
+        }
+      },
+      {
+        "name": "Avengers Spotlight  1",
+        "site": "libgen",
+        "url": "https://libgen.bz/series.php?id=116581",
+        "magnet": null,
+        "torrent": null,
+        "hash": null,
+        "size": "13 MB",
+        "size_bytes": 13631488,
+        "seeders": null,
+        "leechers": null,
+        "downloads": null,
+        "date": null,
+        "published": null,
+        "category": null,
+        "uploader": null,
+        "imdb": null,
+        "languages": [
+          "english"
+        ],
+        "files": null,
+        "poster": null,
+        "screenshot": null,
+        "found_on": [
+          "libgen"
+        ],
+        "extra": {
+          "id": "1417116",
+          "authors": [],
+          "publisher": "Marvel",
+          "year": "1989 December",
+          "pages": "24",
+          "extension": "cbr",
+          "md5": "70a3f053f75c301793ad297a05b18340",
+          "download": "https://libgen.bz/ads.php?md5=70a3f053f75c301793ad297a05b18340",
+          "annas_archive": "https://en.annas-archive.gl/md5/70a3f053f75c301793ad297a05b18340",
+          "mirrors": [
+            "https://en.annas-archive.gl/md5/70a3f053f75c301793ad297a05b18340"
+          ]
+        }
+      },
+      {
+        "name": "Avengers Spotlight  1",
+        "site": "libgen",
+        "url": "https://libgen.bz/series.php?id=116581",
+        "magnet": null,
+        "torrent": null,
+        "hash": null,
+        "size": "11 MB",
+        "size_bytes": 11534336,
+        "seeders": null,
+        "leechers": null,
+        "downloads": null,
+        "date": null,
+        "published": null,
+        "category": null,
+        "uploader": null,
+        "imdb": null,
+        "languages": [
+          "english"
+        ],
+        "files": null,
+        "poster": null,
+        "screenshot": null,
+        "found_on": [
+          "libgen"
+        ],
+        "extra": {
+          "id": "1417119",
+          "authors": [],
+          "publisher": "Marvel",
+          "year": "1989 December",
+          "pages": "23",
+          "extension": "cbr",
+          "md5": "907ff47af08740a9a3c1ea4aff627a69",
+          "download": "https://libgen.bz/ads.php?md5=907ff47af08740a9a3c1ea4aff627a69",
+          "annas_archive": "https://en.annas-archive.gl/md5/907ff47af08740a9a3c1ea4aff627a69",
+          "mirrors": [
+            "https://en.annas-archive.gl/md5/907ff47af08740a9a3c1ea4aff627a69"
+          ]
+        }
+      }
+    ],
+    "total": 25,
+    "current_page": 1,
+    "total_pages": null,
+    "dropped_without_link": 0,
+    "time": 16.44055700302124
+  }
+}

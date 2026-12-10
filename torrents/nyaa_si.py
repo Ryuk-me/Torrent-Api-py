@@ -1,9 +1,12 @@
 import re
 import time
-import aiohttp
-from bs4 import BeautifulSoup
-from helper.html_scraper import Scraper
+from urllib.parse import quote_plus
+from selectolax.lexbor import LexborHTMLParser
+import logging
+from helper.html_scraper import Scraper, http_session
 from constants.base_url import NYAASI
+
+log = logging.getLogger("torrent_api")
 
 
 class NyaaSi:
@@ -15,22 +18,24 @@ class NyaaSi:
     def _parser(self, htmls):
         try:
             for html in htmls:
-                soup = BeautifulSoup(html, "html.parser")
+                if not html:  # not fetched (blocked, down or timed out); already logged
+                    return None
+                tree = LexborHTMLParser(html)
 
                 my_dict = {"data": []}
-                for tr in (soup.find("table")).find_all("tr")[1:]:
-                    td = tr.find_all("td")
-                    name = td[1].find_all("a")[-1].text
-                    url = td[1].find_all("a")[-1]["href"]
-                    magnet_and_torrent = td[2].find_all("a")
-                    magnet = magnet_and_torrent[-1]["href"]
-                    torrent = self.BASE_URL + magnet_and_torrent[0]["href"]
-                    size = td[3].text
-                    date = td[4].text
-                    seeders = td[5].text
-                    leechers = td[6].text
-                    downloads = td[7].text
-                    category = td[0].find("a")["title"].split("-")[0].strip()
+                for tr in tree.css_first("table").css("tr")[1:]:
+                    td = tr.css("td")
+                    name = td[1].css("a")[-1].text()
+                    url = td[1].css("a")[-1].attributes["href"]
+                    magnet_and_torrent = td[2].css("a")
+                    magnet = magnet_and_torrent[-1].attributes["href"]
+                    torrent = self.BASE_URL + magnet_and_torrent[0].attributes["href"]
+                    size = td[3].text()
+                    date = td[4].text()
+                    seeders = td[5].text()
+                    leechers = td[6].text()
+                    downloads = td[7].text()
+                    category = td[0].css_first("a").attributes["title"].split("-")[0].strip()
                     my_dict["data"].append(
                         {
                             "name": name,
@@ -52,20 +57,22 @@ class NyaaSi:
                         break
 
                 try:
-                    ul = soup.find("ul", class_="pagination")
-                    tpages = ul.find_all("a")[-2].text
-                    current_page = (ul.find("li", class_="active")).find("a").text
+                    ul = tree.css_first("ul.pagination")
+                    tpages = ul.css("a")[-2].text()
+                    current_page = ul.css_first("li.active").css_first("a").text()
                     my_dict["current_page"] = int(current_page)
                     my_dict["total_pages"] = int(tpages)
                 except:
                     my_dict["current_page"] = None
                     my_dict["total_pages"] = None
                 return my_dict
-        except:
+        except Exception:
+            log.exception("%s: could not parse the page; its layout may have changed", self._name)
             return None
 
     async def search(self, query, page, limit):
-        async with aiohttp.ClientSession() as session:
+        query = quote_plus(query, safe="")  # ':', '/', '#', '?' would otherwise break the URL
+        async with http_session() as session:
             start_time = time.time()
             self.LIMIT = limit
             url = self.BASE_URL + "/?f=0&c=0_0&q={}&p={}".format(query, page)
@@ -81,7 +88,7 @@ class NyaaSi:
         return results
 
     async def recent(self, category, page, limit):
-        async with aiohttp.ClientSession() as session:
+        async with http_session() as session:
             start_time = time.time()
             self.LIMIT = limit
             url = self.BASE_URL

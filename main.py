@@ -1,3 +1,5 @@
+import logging
+import os
 import uvicorn
 from fastapi import FastAPI, Request, Depends
 from fastapi.responses import JSONResponse
@@ -12,13 +14,30 @@ from routers.home_router import router as home_router
 from routers.v1.search_url_router import router as search_url_router
 from helper.uptime import getUptime
 from helper.dependencies import authenticate_request
+from helper.html_scraper import close_http_session
+from helper.cache import close_cache
+from helper.is_site_available import DeprecatedSite
+from contextlib import asynccontextmanager
 from mangum import Mangum
 from math import ceil
 import time
 
 startTime = time.time()
+logging.basicConfig(
+    level=os.environ.get("LOG_LEVEL", "INFO").upper(),
+    format="%(asctime)s %(levelname)s %(name)s: %(message)s",
+)
+
+
+@asynccontextmanager
+async def lifespan(app):
+    yield
+    await close_http_session()
+    await close_cache()
+
 
 app = FastAPI(
+    lifespan=lifespan,
     title="Torrent-Api-Py",
     version="1.0.1",
     description="Unofficial Torrent-Api",
@@ -54,6 +73,14 @@ async def health_route(req: Request):
             "ip": req.client.host,
             "uptime": ceil(getUptime(startTime)),
         }
+    )
+
+
+@app.exception_handler(DeprecatedSite)
+async def deprecated_site(req: Request, exc: DeprecatedSite):
+    return JSONResponse(
+        status_code=410,
+        content={"error": f"{exc.site} is deprecated: {exc.reason}"},
     )
 
 

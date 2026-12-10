@@ -7,3 +7,4 @@ function.*
 test.py
 *.log
 test.json
+.venv

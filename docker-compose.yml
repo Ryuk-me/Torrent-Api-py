@@ -1,6 +1,19 @@
-version: '3.9'
 services:
   api-py:
     build: .
     ports:
       - "8009:8009"
+    environment:
+      - REDIS_URL=redis://redis:6379/0
+      # optional: remove to stop routing Cloudflare-blocked pages through FlareSolverr
+      - FLARESOLVERR_URL=http://flaresolverr:8191
+    depends_on:
+      - redis
+      - flaresolverr
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+  flaresolverr:
+    image: ghcr.io/flaresolverr/flaresolverr:latest
+    environment:
+      - LOG_LEVEL=info

@@ -4,7 +4,7 @@ services:
     build: .
     replicas: 1
     ports:
-      - 8080
+      - 8009
     resources:
       requests:
         cpu: 500m

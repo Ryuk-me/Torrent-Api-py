@@ -1,0 +1,792 @@
+{
+  "request": "/api/v1/search?site=yts&query=avengers",
+  "status": 200,
+  "response": {
+    "data": [
+      {
+        "name": "The Avenger (2024) [720p] [WEB] [YTS]",
+        "site": "yts",
+        "url": "https://yts.pw/movies/the-avenger-2024",
+        "magnet": "magnet:?xt=urn:btih:BB36FCA157B406A8C3BF70718478E94CE24AB6AC&dn=The+Avenger+%282024%29+%5B720p%5D+%5BWEB%5D+%5BYTS%5D&tr=udp%3A%2F%2Fopen.demonii.com%3A1337%2Fannounce&tr=udp%3A%2F%2Ftracker.openbittorrent.com%3A80&tr=udp%3A%2F%2Ftracker.coppersurfer.tk%3A6969&tr=udp%3A%2F%2Fglotorrents.pw%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&tr=udp%3A%2F%2Ftorrent.gresille.org%3A80%2Fannounce&tr=udp%3A%2F%2Fp4p.arenabg.com%3A1337&tr=udp%3A%2F%2Ftracker.leechers-paradise.org%3A6969",
+        "torrent": "https://yts.pw/torrent/download/BB36FCA157B406A8C3BF70718478E94CE24AB6AC",
+        "hash": "BB36FCA157B406A8C3BF70718478E94CE24AB6AC",
+        "size": "740.04 MB",
+        "size_bytes": 775988183,
+        "seeders": 9,
+        "leechers": 3,
+        "downloads": null,
+        "date": "2026-09-23 20:30:57",
+        "published": "2026-09-23T18:30:57+00:00",
+        "category": "Movies",
+        "uploader": null,
+        "imdb": "tt26548305",
+        "languages": [],
+        "files": null,
+        "poster": "https://yts.pw/assets/images/movies/the_avenger_2024/large-cover.jpg",
+        "screenshot": null,
+        "found_on": [
+          "yts"
+        ],
+        "extra": {
+          "quality": "720p",
+          "type": "WEB",
+          "year": 2024,
+          "genre": [
+            "Action"
+          ],
+          "rating": 4.2,
+          "runtime": "1 hr 21 min",
+          "description": "After Matt Hollis wife is attacked and his daughter is kidnapped, he recruits his ex-special forces buddy in a violent rescue mission."
+        }
+      },
+      {
+        "name": "The Toxic Avenger (2023) [720p] [BluRay] [YTS]",
+        "site": "yts",
+        "url": "https://yts.pw/movies/the-toxic-avenger-2023",
+        "magnet": "magnet:?xt=urn:btih:53487C40B0344EB7F6D9CFB07D66236D20582A8F&dn=The+Toxic+Avenger+%282023%29+%5B720p%5D+%5BBluRay%5D+%5BYTS%5D&tr=udp%3A%2F%2Fopen.demonii.com%3A1337%2Fannounce&tr=udp%3A%2F%2Ftracker.openbittorrent.com%3A80&tr=udp%3A%2F%2Ftracker.coppersurfer.tk%3A6969&tr=udp%3A%2F%2Fglotorrents.pw%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&tr=udp%3A%2F%2Ftorrent.gresille.org%3A80%2Fannounce&tr=udp%3A%2F%2Fp4p.arenabg.com%3A1337&tr=udp%3A%2F%2Ftracker.leechers-paradise.org%3A6969",
+        "torrent": "https://yts.pw/torrent/download/53487C40B0344EB7F6D9CFB07D66236D20582A8F",
+        "hash": "53487C40B0344EB7F6D9CFB07D66236D20582A8F",
+        "size": "940.21 MB",
+        "size_bytes": 985881640,
+        "seeders": 4,
+        "leechers": 2,
+        "downloads": null,
+        "date": "2026-01-24 16:29:23",
+        "published": "2026-01-24T15:29:23+00:00",
+        "category": "Movies",
+        "uploader": null,
+        "imdb": "tt1633359",
+        "languages": [],
+        "files": null,
+        "poster": "https://yts.pw/assets/images/movies/the_toxic_avenger_2023/large-cover.jpg",
+        "screenshot": null,
+        "found_on": [
+          "yts"
+        ],
+        "extra": {
+          "quality": "720p",
+          "type": "BluRay",
+          "year": 2023,
+          "genre": [
+            "Action",
+            "Comedy",
+            "Horror",
+            "Sci-Fi"
+          ],
+          "rating": 5.8,
+          "runtime": "1 hr 42 min",
+          "description": "A horrible toxic accident transforms downtrodden janitor Winston Gooze into a new evolution of hero: the Toxic Avenger."
+        }
+      },
+      {
+        "name": "The Toxic Avenger (2023) [1080p] [BluRay] [YTS]",
+        "site": "yts",
+        "url": "https://yts.pw/movies/the-toxic-avenger-2023",
+        "magnet": "magnet:?xt=urn:btih:FAC58C43AE81004DE4475EC51B15D9A9EB8ED6C2&dn=The+Toxic+Avenger+%282023%29+%5B1080p%5D+%5BBluRay%5D+%5BYTS%5D&tr=udp%3A%2F%2Fopen.demonii.com%3A1337%2Fannounce&tr=udp%3A%2F%2Ftracker.openbittorrent.com%3A80&tr=udp%3A%2F%2Ftracker.coppersurfer.tk%3A6969&tr=udp%3A%2F%2Fglotorrents.pw%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&tr=udp%3A%2F%2Ftorrent.gresille.org%3A80%2Fannounce&tr=udp%3A%2F%2Fp4p.arenabg.com%3A1337&tr=udp%3A%2F%2Ftracker.leechers-paradise.org%3A6969",
+        "torrent": "https://yts.pw/torrent/download/FAC58C43AE81004DE4475EC51B15D9A9EB8ED6C2",
+        "hash": "FAC58C43AE81004DE4475EC51B15D9A9EB8ED6C2",
+        "size": "1.88 GB",
+        "size_bytes": 2018634629,
+        "seeders": 1,
+        "leechers": 4,
+        "downloads": null,
+        "date": "2026-01-24 17:47:41",
+        "published": "2026-01-24T16:47:41+00:00",
+        "category": "Movies",
+        "uploader": null,
+        "imdb": "tt1633359",
+        "languages": [],
+        "files": null,
+        "poster": "https://yts.pw/assets/images/movies/the_toxic_avenger_2023/large-cover.jpg",
+        "screenshot": null,
+        "found_on": [
+          "yts"
+        ],
+        "extra": {
+          "quality": "1080p",
+          "type": "BluRay",
+          "year": 2023,
+          "genre": [
+            "Action",
+            "Comedy",
+            "Horror",
+            "Sci-Fi"
+          ],
+          "rating": 5.8,
+          "runtime": "1 hr 42 min",
+          "description": "A horrible toxic accident transforms downtrodden janitor Winston Gooze into a new evolution of hero: the Toxic Avenger."
+        }
+      },
+      {
+        "name": "The Toxic Avenger (2023) [720p] [WEB] [YTS]",
+        "site": "yts",
+        "url": "https://yts.pw/movies/the-toxic-avenger-2023",
+        "magnet": "magnet:?xt=urn:btih:E4CC53AA0CDBD84D5AFADB55C514A6565B17F4FD&dn=The+Toxic+Avenger+%282023%29+%5B720p%5D+%5BWEB%5D+%5BYTS%5D&tr=udp%3A%2F%2Fopen.demonii.com%3A1337%2Fannounce&tr=udp%3A%2F%2Ftracker.openbittorrent.com%3A80&tr=udp%3A%2F%2Ftracker.coppersurfer.tk%3A6969&tr=udp%3A%2F%2Fglotorrents.pw%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&tr=udp%3A%2F%2Ftorrent.gresille.org%3A80%2Fannounce&tr=udp%3A%2F%2Fp4p.arenabg.com%3A1337&tr=udp%3A%2F%2Ftracker.leechers-paradise.org%3A6969",
+        "torrent": "https://yts.pw/torrent/download/E4CC53AA0CDBD84D5AFADB55C514A6565B17F4FD",
+        "hash": "E4CC53AA0CDBD84D5AFADB55C514A6565B17F4FD",
+        "size": "942.62 MB",
+        "size_bytes": 988408709,
+        "seeders": 31,
+        "leechers": 5,
+        "downloads": null,
+        "date": "2025-09-30 06:45:29",
+        "published": "2025-09-30T04:45:29+00:00",
+        "category": "Movies",
+        "uploader": null,
+        "imdb": "tt1633359",
+        "languages": [],
+        "files": null,
+        "poster": "https://yts.pw/assets/images/movies/the_toxic_avenger_2023/large-cover.jpg",
+        "screenshot": null,
+        "found_on": [
+          "yts"
+        ],
+        "extra": {
+          "quality": "720p",
+          "type": "WEB",
+          "year": 2023,
+          "genre": [
+            "Action",
+            "Comedy",
+            "Horror",
+            "Sci-Fi"
+          ],
+          "rating": 5.8,
+          "runtime": "1 hr 42 min",
+          "description": "A horrible toxic accident transforms downtrodden janitor Winston Gooze into a new evolution of hero: the Toxic Avenger."
+        }
+      },
+      {
+        "name": "The Toxic Avenger (2023) [1080p] [WEB] [YTS]",
+        "site": "yts",
+        "url": "https://yts.pw/movies/the-toxic-avenger-2023",
+        "magnet": "magnet:?xt=urn:btih:73789D7178E67F4382773C28CC0D7B5ECB49B7C7&dn=The+Toxic+Avenger+%282023%29+%5B1080p%5D+%5BWEB%5D+%5BYTS%5D&tr=udp%3A%2F%2Fopen.demonii.com%3A1337%2Fannounce&tr=udp%3A%2F%2Ftracker.openbittorrent.com%3A80&tr=udp%3A%2F%2Ftracker.coppersurfer.tk%3A6969&tr=udp%3A%2F%2Fglotorrents.pw%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&tr=udp%3A%2F%2Ftorrent.gresille.org%3A80%2Fannounce&tr=udp%3A%2F%2Fp4p.arenabg.com%3A1337&tr=udp%3A%2F%2Ftracker.leechers-paradise.org%3A6969",
+        "torrent": "https://yts.pw/torrent/download/73789D7178E67F4382773C28CC0D7B5ECB49B7C7",
+        "hash": "73789D7178E67F4382773C28CC0D7B5ECB49B7C7",
+        "size": "1.71 GB",
+        "size_bytes": 1836098519,
+        "seeders": 62,
+        "leechers": 6,
+        "downloads": null,
+        "date": "2025-09-30 07:58:12",
+        "published": "2025-09-30T05:58:12+00:00",
+        "category": "Movies",
+        "uploader": null,
+        "imdb": "tt1633359",
+        "languages": [],
+        "files": null,
+        "poster": "https://yts.pw/assets/images/movies/the_toxic_avenger_2023/large-cover.jpg",
+        "screenshot": null,
+        "found_on": [
+          "yts"
+        ],
+        "extra": {
+          "quality": "1080p",
+          "type": "WEB",
+          "year": 2023,
+          "genre": [
+            "Action",
+            "Comedy",
+            "Horror",
+            "Sci-Fi"
+          ],
+          "rating": 5.8,
+          "runtime": "1 hr 42 min",
+          "description": "A horrible toxic accident transforms downtrodden janitor Winston Gooze into a new evolution of hero: the Toxic Avenger."
+        }
+      },
+      {
+        "name": "The Toxic Avenger (2023) [1080p] [WEB] [YTS]",
+        "site": "yts",
+        "url": "https://yts.pw/movies/the-toxic-avenger-2023",
+        "magnet": "magnet:?xt=urn:btih:C7DDDF4C24B6200470A7A73D0468B3FE14785641&dn=The+Toxic+Avenger+%282023%29+%5B1080p%5D+%5BWEB%5D+%5BYTS%5D&tr=udp%3A%2F%2Fopen.demonii.com%3A1337%2Fannounce&tr=udp%3A%2F%2Ftracker.openbittorrent.com%3A80&tr=udp%3A%2F%2Ftracker.coppersurfer.tk%3A6969&tr=udp%3A%2F%2Fglotorrents.pw%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&tr=udp%3A%2F%2Ftorrent.gresille.org%3A80%2Fannounce&tr=udp%3A%2F%2Fp4p.arenabg.com%3A1337&tr=udp%3A%2F%2Ftracker.leechers-paradise.org%3A6969",
+        "torrent": "https://yts.pw/torrent/download/C7DDDF4C24B6200470A7A73D0468B3FE14785641",
+        "hash": "C7DDDF4C24B6200470A7A73D0468B3FE14785641",
+        "size": "1.71 GB",
+        "size_bytes": 1836098519,
+        "seeders": 54,
+        "leechers": 6,
+        "downloads": null,
+        "date": "2025-10-01 20:17:55",
+        "published": "2025-10-01T18:17:55+00:00",
+        "category": "Movies",
+        "uploader": null,
+        "imdb": "tt1633359",
+        "languages": [],
+        "files": null,
+        "poster": "https://yts.pw/assets/images/movies/the_toxic_avenger_2023/large-cover.jpg",
+        "screenshot": null,
+        "found_on": [
+          "yts"
+        ],
+        "extra": {
+          "quality": "1080p",
+          "type": "WEB",
+          "year": 2023,
+          "genre": [
+            "Action",
+            "Comedy",
+            "Horror",
+            "Sci-Fi"
+          ],
+          "rating": 5.8,
+          "runtime": "1 hr 42 min",
+          "description": "A horrible toxic accident transforms downtrodden janitor Winston Gooze into a new evolution of hero: the Toxic Avenger."
+        }
+      },
+      {
+        "name": "The Toxic Avenger (2023) [2160p] [WEB] [YTS]",
+        "site": "yts",
+        "url": "https://yts.pw/movies/the-toxic-avenger-2023",
+        "magnet": "magnet:?xt=urn:btih:F91B86CDE160C74C2498AA06D12BD3E57E25A83B&dn=The+Toxic+Avenger+%282023%29+%5B2160p%5D+%5BWEB%5D+%5BYTS%5D&tr=udp%3A%2F%2Fopen.demonii.com%3A1337%2Fannounce&tr=udp%3A%2F%2Ftracker.openbittorrent.com%3A80&tr=udp%3A%2F%2Ftracker.coppersurfer.tk%3A6969&tr=udp%3A%2F%2Fglotorrents.pw%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&tr=udp%3A%2F%2Ftorrent.gresille.org%3A80%2Fannounce&tr=udp%3A%2F%2Fp4p.arenabg.com%3A1337&tr=udp%3A%2F%2Ftracker.leechers-paradise.org%3A6969",
+        "torrent": "https://yts.pw/torrent/download/F91B86CDE160C74C2498AA06D12BD3E57E25A83B",
+        "hash": "F91B86CDE160C74C2498AA06D12BD3E57E25A83B",
+        "size": "4.56 GB",
+        "size_bytes": 4896262717,
+        "seeders": 20,
+        "leechers": 2,
+        "downloads": null,
+        "date": "2025-10-02 17:18:47",
+        "published": "2025-10-02T15:18:47+00:00",
+        "category": "Movies",
+        "uploader": null,
+        "imdb": "tt1633359",
+        "languages": [],
+        "files": null,
+        "poster": "https://yts.pw/assets/images/movies/the_toxic_avenger_2023/large-cover.jpg",
+        "screenshot": null,
+        "found_on": [
+          "yts"
+        ],
+        "extra": {
+          "quality": "2160p",
+          "type": "WEB",
+          "year": 2023,
+          "genre": [
+            "Action",
+            "Comedy",
+            "Horror",
+            "Sci-Fi"
+          ],
+          "rating": 5.8,
+          "runtime": "1 hr 42 min",
+          "description": "A horrible toxic accident transforms downtrodden janitor Winston Gooze into a new evolution of hero: the Toxic Avenger."
+        }
+      },
+      {
+        "name": "Samurai Avenger: The Blind Wolf (2009) [720p] [BluRay] [YTS]",
+        "site": "yts",
+        "url": "https://yts.pw/movies/samurai-avenger-the-blind-wolf-2009",
+        "magnet": "magnet:?xt=urn:btih:7800A5C7093F4CD66A5AF019018A50CA5F449D41&dn=Samurai+Avenger%3A+The+Blind+Wolf+%282009%29+%5B720p%5D+%5BBluRay%5D+%5BYTS%5D&tr=udp%3A%2F%2Fopen.demonii.com%3A1337%2Fannounce&tr=udp%3A%2F%2Ftracker.openbittorrent.com%3A80&tr=udp%3A%2F%2Ftracker.coppersurfer.tk%3A6969&tr=udp%3A%2F%2Fglotorrents.pw%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&tr=udp%3A%2F%2Ftorrent.gresille.org%3A80%2Fannounce&tr=udp%3A%2F%2Fp4p.arenabg.com%3A1337&tr=udp%3A%2F%2Ftracker.leechers-paradise.org%3A6969",
+        "torrent": "https://yts.pw/torrent/download/7800A5C7093F4CD66A5AF019018A50CA5F449D41",
+        "hash": "7800A5C7093F4CD66A5AF019018A50CA5F449D41",
+        "size": "842.22 MB",
+        "size_bytes": 883131678,
+        "seeders": 2,
+        "leechers": 0,
+        "downloads": null,
+        "date": "2025-08-31 20:07:25",
+        "published": "2025-08-31T18:07:25+00:00",
+        "category": "Movies",
+        "uploader": null,
+        "imdb": "tt1243972",
+        "languages": [],
+        "files": null,
+        "poster": "https://yts.pw/assets/images/movies/samurai_avenger_the_blind_wolf_2009/large-cover.jpg",
+        "screenshot": null,
+        "found_on": [
+          "yts"
+        ],
+        "extra": {
+          "quality": "720p",
+          "type": "BluRay",
+          "year": 2009,
+          "genre": [
+            "Action",
+            "Drama",
+            "Western"
+          ],
+          "rating": 4.7,
+          "runtime": "1 hr 32 min",
+          "description": "Blind Swordsman vs. Seven Assassins. A classic tale of revenge."
+        }
+      },
+      {
+        "name": "Samurai Avenger: The Blind Wolf (2009) [1080p] [BluRay] [YTS]",
+        "site": "yts",
+        "url": "https://yts.pw/movies/samurai-avenger-the-blind-wolf-2009",
+        "magnet": "magnet:?xt=urn:btih:C5840F48705ABF9A2B338610A567EFBC41947CB7&dn=Samurai+Avenger%3A+The+Blind+Wolf+%282009%29+%5B1080p%5D+%5BBluRay%5D+%5BYTS%5D&tr=udp%3A%2F%2Fopen.demonii.com%3A1337%2Fannounce&tr=udp%3A%2F%2Ftracker.openbittorrent.com%3A80&tr=udp%3A%2F%2Ftracker.coppersurfer.tk%3A6969&tr=udp%3A%2F%2Fglotorrents.pw%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&tr=udp%3A%2F%2Ftorrent.gresille.org%3A80%2Fannounce&tr=udp%3A%2F%2Fp4p.arenabg.com%3A1337&tr=udp%3A%2F%2Ftracker.leechers-paradise.org%3A6969",
+        "torrent": "https://yts.pw/torrent/download/C5840F48705ABF9A2B338610A567EFBC41947CB7",
+        "hash": "C5840F48705ABF9A2B338610A567EFBC41947CB7",
+        "size": "1.69 GB",
+        "size_bytes": 1814623682,
+        "seeders": 2,
+        "leechers": 1,
+        "downloads": null,
+        "date": "2025-08-31 20:45:17",
+        "published": "2025-08-31T18:45:17+00:00",
+        "category": "Movies",
+        "uploader": null,
+        "imdb": "tt1243972",
+        "languages": [],
+        "files": null,
+        "poster": "https://yts.pw/assets/images/movies/samurai_avenger_the_blind_wolf_2009/large-cover.jpg",
+        "screenshot": null,
+        "found_on": [
+          "yts"
+        ],
+        "extra": {
+          "quality": "1080p",
+          "type": "BluRay",
+          "year": 2009,
+          "genre": [
+            "Action",
+            "Drama",
+            "Western"
+          ],
+          "rating": 4.7,
+          "runtime": "1 hr 32 min",
+          "description": "Blind Swordsman vs. Seven Assassins. A classic tale of revenge."
+        }
+      },
+      {
+        "name": "Xiao du long (1972) [720p] [BluRay] [YTS]",
+        "site": "yts",
+        "url": "https://yts.pw/movies/xiao-du-long-1972",
+        "magnet": "magnet:?xt=urn:btih:54162A22122E9A2DF3691B6C55FEE00BCF8A2CA9&dn=Xiao+du+long+%281972%29+%5B720p%5D+%5BBluRay%5D+%5BYTS%5D&tr=udp%3A%2F%2Fopen.demonii.com%3A1337%2Fannounce&tr=udp%3A%2F%2Ftracker.openbittorrent.com%3A80&tr=udp%3A%2F%2Ftracker.coppersurfer.tk%3A6969&tr=udp%3A%2F%2Fglotorrents.pw%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&tr=udp%3A%2F%2Ftorrent.gresille.org%3A80%2Fannounce&tr=udp%3A%2F%2Fp4p.arenabg.com%3A1337&tr=udp%3A%2F%2Ftracker.leechers-paradise.org%3A6969",
+        "torrent": "https://yts.pw/torrent/download/54162A22122E9A2DF3691B6C55FEE00BCF8A2CA9",
+        "hash": "54162A22122E9A2DF3691B6C55FEE00BCF8A2CA9",
+        "size": "789.28 MB",
+        "size_bytes": 827620065,
+        "seeders": 2,
+        "leechers": 0,
+        "downloads": null,
+        "date": "2025-03-26 06:06:36",
+        "published": "2025-03-26T05:06:36+00:00",
+        "category": "Movies",
+        "uploader": null,
+        "imdb": "tt0194558",
+        "languages": [],
+        "files": null,
+        "poster": "https://yts.pw/assets/images/movies/the_young_avenger_1972/large-cover.jpg",
+        "screenshot": null,
+        "found_on": [
+          "yts"
+        ],
+        "extra": {
+          "quality": "720p",
+          "type": "BluRay",
+          "year": 1972,
+          "genre": [
+            "Action",
+            "Adventure"
+          ],
+          "rating": 6.2,
+          "runtime": "1 hr 22 min",
+          "description": "A hunchback swordsman kills a swords master, and vows to come back in 10 years to kill the rest of his family. The slain swordsman's daughter is sent away to learn advanced martial arts to avenge her father when the time comes."
+        }
+      },
+      {
+        "name": "Xiao du long (1972) [1080p] [BluRay] [YTS]",
+        "site": "yts",
+        "url": "https://yts.pw/movies/xiao-du-long-1972",
+        "magnet": "magnet:?xt=urn:btih:9C01E1D4BB5FE20FEA0C8FFDC30AF50AD2092E67&dn=Xiao+du+long+%281972%29+%5B1080p%5D+%5BBluRay%5D+%5BYTS%5D&tr=udp%3A%2F%2Fopen.demonii.com%3A1337%2Fannounce&tr=udp%3A%2F%2Ftracker.openbittorrent.com%3A80&tr=udp%3A%2F%2Ftracker.coppersurfer.tk%3A6969&tr=udp%3A%2F%2Fglotorrents.pw%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&tr=udp%3A%2F%2Ftorrent.gresille.org%3A80%2Fannounce&tr=udp%3A%2F%2Fp4p.arenabg.com%3A1337&tr=udp%3A%2F%2Ftracker.leechers-paradise.org%3A6969",
+        "torrent": "https://yts.pw/torrent/download/9C01E1D4BB5FE20FEA0C8FFDC30AF50AD2092E67",
+        "hash": "9C01E1D4BB5FE20FEA0C8FFDC30AF50AD2092E67",
+        "size": "1.43 GB",
+        "size_bytes": 1535450808,
+        "seeders": 4,
+        "leechers": 1,
+        "downloads": null,
+        "date": "2025-03-26 07:06:21",
+        "published": "2025-03-26T06:06:21+00:00",
+        "category": "Movies",
+        "uploader": null,
+        "imdb": "tt0194558",
+        "languages": [],
+        "files": null,
+        "poster": "https://yts.pw/assets/images/movies/the_young_avenger_1972/large-cover.jpg",
+        "screenshot": null,
+        "found_on": [
+          "yts"
+        ],
+        "extra": {
+          "quality": "1080p",
+          "type": "BluRay",
+          "year": 1972,
+          "genre": [
+            "Action",
+            "Adventure"
+          ],
+          "rating": 6.2,
+          "runtime": "1 hr 22 min",
+          "description": "A hunchback swordsman kills a swords master, and vows to come back in 10 years to kill the rest of his family. The slain swordsman's daughter is sent away to learn advanced martial arts to avenge her father when the time comes."
+        }
+      },
+      {
+        "name": "LEGO Marvel Avengers: Loki in Training (2021) [720p] [WEB] [YTS]",
+        "site": "yts",
+        "url": "https://yts.pw/movies/lego-marvel-avengers-loki-in-training-2021",
+        "magnet": "magnet:?xt=urn:btih:AA34BAA71569E05DEC0665073879B7A06F6305C3&dn=LEGO+Marvel+Avengers%3A+Loki+in+Training+%282021%29+%5B720p%5D+%5BWEB%5D+%5BYTS%5D&tr=udp%3A%2F%2Fopen.demonii.com%3A1337%2Fannounce&tr=udp%3A%2F%2Ftracker.openbittorrent.com%3A80&tr=udp%3A%2F%2Ftracker.coppersurfer.tk%3A6969&tr=udp%3A%2F%2Fglotorrents.pw%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&tr=udp%3A%2F%2Ftorrent.gresille.org%3A80%2Fannounce&tr=udp%3A%2F%2Fp4p.arenabg.com%3A1337&tr=udp%3A%2F%2Ftracker.leechers-paradise.org%3A6969",
+        "torrent": "https://yts.pw/torrent/download/AA34BAA71569E05DEC0665073879B7A06F6305C3",
+        "hash": "AA34BAA71569E05DEC0665073879B7A06F6305C3",
+        "size": "204.53 MB",
+        "size_bytes": 214465249,
+        "seeders": 4,
+        "leechers": 0,
+        "downloads": null,
+        "date": "2025-02-22 18:25:20",
+        "published": "2025-02-22T17:25:20+00:00",
+        "category": "Movies",
+        "uploader": null,
+        "imdb": "tt21072140",
+        "languages": [],
+        "files": null,
+        "poster": "https://yts.pw/assets/images/movies/lego_marvel_avengers_loki_in_training_2021/large-cover.jpg",
+        "screenshot": null,
+        "found_on": [
+          "yts"
+        ],
+        "extra": {
+          "quality": "720p",
+          "type": "WEB",
+          "year": 2021,
+          "genre": [
+            "Action",
+            "Animation",
+            "Comedy",
+            "Sci-Fi"
+          ],
+          "rating": 6,
+          "runtime": "22 min",
+          "description": "Loki declares he wants to be an Avenger, so Iron Man decides to make Loki an \"Avenger In Training.\" It's a great plan until Thanos arrives on Earth looking for Loki."
+        }
+      },
+      {
+        "name": "LEGO Marvel Avengers: Loki in Training (2021) [1080p] [WEB] [YTS]",
+        "site": "yts",
+        "url": "https://yts.pw/movies/lego-marvel-avengers-loki-in-training-2021",
+        "magnet": "magnet:?xt=urn:btih:5ABEB31188C73DC1FF6A78AC0799741DF01DA1E7&dn=LEGO+Marvel+Avengers%3A+Loki+in+Training+%282021%29+%5B1080p%5D+%5BWEB%5D+%5BYTS%5D&tr=udp%3A%2F%2Fopen.demonii.com%3A1337%2Fannounce&tr=udp%3A%2F%2Ftracker.openbittorrent.com%3A80&tr=udp%3A%2F%2Ftracker.coppersurfer.tk%3A6969&tr=udp%3A%2F%2Fglotorrents.pw%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&tr=udp%3A%2F%2Ftorrent.gresille.org%3A80%2Fannounce&tr=udp%3A%2F%2Fp4p.arenabg.com%3A1337&tr=udp%3A%2F%2Ftracker.leechers-paradise.org%3A6969",
+        "torrent": "https://yts.pw/torrent/download/5ABEB31188C73DC1FF6A78AC0799741DF01DA1E7",
+        "hash": "5ABEB31188C73DC1FF6A78AC0799741DF01DA1E7",
+        "size": "420.14 MB",
+        "size_bytes": 440548720,
+        "seeders": 9,
+        "leechers": 5,
+        "downloads": null,
+        "date": "2025-02-22 18:42:45",
+        "published": "2025-02-22T17:42:45+00:00",
+        "category": "Movies",
+        "uploader": null,
+        "imdb": "tt21072140",
+        "languages": [],
+        "files": null,
+        "poster": "https://yts.pw/assets/images/movies/lego_marvel_avengers_loki_in_training_2021/large-cover.jpg",
+        "screenshot": null,
+        "found_on": [
+          "yts"
+        ],
+        "extra": {
+          "quality": "1080p",
+          "type": "WEB",
+          "year": 2021,
+          "genre": [
+            "Action",
+            "Animation",
+            "Comedy",
+            "Sci-Fi"
+          ],
+          "rating": 6,
+          "runtime": "22 min",
+          "description": "Loki declares he wants to be an Avenger, so Iron Man decides to make Loki an \"Avenger In Training.\" It's a great plan until Thanos arrives on Earth looking for Loki."
+        }
+      },
+      {
+        "name": "Lego Marvel Avengers: Time Twisted (2022) [720p] [WEB] [YTS]",
+        "site": "yts",
+        "url": "https://yts.pw/movies/lego-marvel-avengers-time-twisted-2022",
+        "magnet": "magnet:?xt=urn:btih:D74188359E6F9BFC0F9F80713E83B059CECA35C1&dn=Lego+Marvel+Avengers%3A+Time+Twisted+%282022%29+%5B720p%5D+%5BWEB%5D+%5BYTS%5D&tr=udp%3A%2F%2Fopen.demonii.com%3A1337%2Fannounce&tr=udp%3A%2F%2Ftracker.openbittorrent.com%3A80&tr=udp%3A%2F%2Ftracker.coppersurfer.tk%3A6969&tr=udp%3A%2F%2Fglotorrents.pw%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&tr=udp%3A%2F%2Ftorrent.gresille.org%3A80%2Fannounce&tr=udp%3A%2F%2Fp4p.arenabg.com%3A1337&tr=udp%3A%2F%2Ftracker.leechers-paradise.org%3A6969",
+        "torrent": "https://yts.pw/torrent/download/D74188359E6F9BFC0F9F80713E83B059CECA35C1",
+        "hash": "D74188359E6F9BFC0F9F80713E83B059CECA35C1",
+        "size": "204.17 MB",
+        "size_bytes": 214087761,
+        "seeders": 4,
+        "leechers": 0,
+        "downloads": null,
+        "date": "2025-02-22 17:58:14",
+        "published": "2025-02-22T16:58:14+00:00",
+        "category": "Movies",
+        "uploader": null,
+        "imdb": "tt16531868",
+        "languages": [],
+        "files": null,
+        "poster": "https://yts.pw/assets/images/movies/lego_marvel_avengers_time_twisted_2022/large-cover.jpg",
+        "screenshot": null,
+        "found_on": [
+          "yts"
+        ],
+        "extra": {
+          "quality": "720p",
+          "type": "WEB",
+          "year": 2022,
+          "genre": [
+            "Action",
+            "Adventure",
+            "Animation",
+            "Family"
+          ],
+          "rating": 6.1,
+          "runtime": "23 min",
+          "description": "When Thanos steals the quantum tunnel, the Avengers embark on a mission to stop him from changing history."
+        }
+      },
+      {
+        "name": "Lego Marvel Avengers: Time Twisted (2022) [1080p] [WEB] [YTS]",
+        "site": "yts",
+        "url": "https://yts.pw/movies/lego-marvel-avengers-time-twisted-2022",
+        "magnet": "magnet:?xt=urn:btih:8F941C13DF7BA2F93B738594E563DD3860CFB626&dn=Lego+Marvel+Avengers%3A+Time+Twisted+%282022%29+%5B1080p%5D+%5BWEB%5D+%5BYTS%5D&tr=udp%3A%2F%2Fopen.demonii.com%3A1337%2Fannounce&tr=udp%3A%2F%2Ftracker.openbittorrent.com%3A80&tr=udp%3A%2F%2Ftracker.coppersurfer.tk%3A6969&tr=udp%3A%2F%2Fglotorrents.pw%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&tr=udp%3A%2F%2Ftorrent.gresille.org%3A80%2Fannounce&tr=udp%3A%2F%2Fp4p.arenabg.com%3A1337&tr=udp%3A%2F%2Ftracker.leechers-paradise.org%3A6969",
+        "torrent": "https://yts.pw/torrent/download/8F941C13DF7BA2F93B738594E563DD3860CFB626",
+        "hash": "8F941C13DF7BA2F93B738594E563DD3860CFB626",
+        "size": "418.92 MB",
+        "size_bytes": 439269457,
+        "seeders": 9,
+        "leechers": 4,
+        "downloads": null,
+        "date": "2025-02-22 18:15:47",
+        "published": "2025-02-22T17:15:47+00:00",
+        "category": "Movies",
+        "uploader": null,
+        "imdb": "tt16531868",
+        "languages": [],
+        "files": null,
+        "poster": "https://yts.pw/assets/images/movies/lego_marvel_avengers_time_twisted_2022/large-cover.jpg",
+        "screenshot": null,
+        "found_on": [
+          "yts"
+        ],
+        "extra": {
+          "quality": "1080p",
+          "type": "WEB",
+          "year": 2022,
+          "genre": [
+            "Action",
+            "Adventure",
+            "Animation",
+            "Family"
+          ],
+          "rating": 6.1,
+          "runtime": "23 min",
+          "description": "When Thanos steals the quantum tunnel, the Avengers embark on a mission to stop him from changing history."
+        }
+      },
+      {
+        "name": "Lego Marvel Super Heroes: Avengers Reassembled! (2015) [720p] [WEB] [YTS]",
+        "site": "yts",
+        "url": "https://yts.pw/movies/lego-marvel-super-heroes-avengers-reassembled-2015",
+        "magnet": "magnet:?xt=urn:btih:C26E7D7FC720555EE8A61BE1F0473BA432AFE11A&dn=Lego+Marvel+Super+Heroes%3A+Avengers+Reassembled%21+%282015%29+%5B720p%5D+%5BWEB%5D+%5BYTS%5D&tr=udp%3A%2F%2Fopen.demonii.com%3A1337%2Fannounce&tr=udp%3A%2F%2Ftracker.openbittorrent.com%3A80&tr=udp%3A%2F%2Ftracker.coppersurfer.tk%3A6969&tr=udp%3A%2F%2Fglotorrents.pw%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&tr=udp%3A%2F%2Ftorrent.gresille.org%3A80%2Fannounce&tr=udp%3A%2F%2Fp4p.arenabg.com%3A1337&tr=udp%3A%2F%2Ftracker.leechers-paradise.org%3A6969",
+        "torrent": "https://yts.pw/torrent/download/C26E7D7FC720555EE8A61BE1F0473BA432AFE11A",
+        "hash": "C26E7D7FC720555EE8A61BE1F0473BA432AFE11A",
+        "size": "204.15 MB",
+        "size_bytes": 214066790,
+        "seeders": 4,
+        "leechers": 1,
+        "downloads": null,
+        "date": "2025-02-22 19:01:09",
+        "published": "2025-02-22T18:01:09+00:00",
+        "category": "Movies",
+        "uploader": null,
+        "imdb": "tt5371572",
+        "languages": [],
+        "files": null,
+        "poster": "https://yts.pw/assets/images/movies/lego_marvel_super_heroes_avengers_reassembled_2015/large-cover.jpg",
+        "screenshot": null,
+        "found_on": [
+          "yts"
+        ],
+        "extra": {
+          "quality": "720p",
+          "type": "WEB",
+          "year": 2015,
+          "genre": [
+            "Action",
+            "Adventure",
+            "Animation",
+            "Comedy",
+            "Sci-Fi"
+          ],
+          "rating": 6.1,
+          "runtime": "22 min",
+          "description": "The Avengers are forced to \"party\" with Ultron when he seeks to disassemble the team by taking control of Iron Man's armor and enact a nefarious scheme to take over the world."
+        }
+      },
+      {
+        "name": "Lego Marvel Super Heroes: Avengers Reassembled! (2015) [1080p] [WEB] [YTS]",
+        "site": "yts",
+        "url": "https://yts.pw/movies/lego-marvel-super-heroes-avengers-reassembled-2015",
+        "magnet": "magnet:?xt=urn:btih:A22488BC95E560DD066F1291021FC34F284D4241&dn=Lego+Marvel+Super+Heroes%3A+Avengers+Reassembled%21+%282015%29+%5B1080p%5D+%5BWEB%5D+%5BYTS%5D&tr=udp%3A%2F%2Fopen.demonii.com%3A1337%2Fannounce&tr=udp%3A%2F%2Ftracker.openbittorrent.com%3A80&tr=udp%3A%2F%2Ftracker.coppersurfer.tk%3A6969&tr=udp%3A%2F%2Fglotorrents.pw%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&tr=udp%3A%2F%2Ftorrent.gresille.org%3A80%2Fannounce&tr=udp%3A%2F%2Fp4p.arenabg.com%3A1337&tr=udp%3A%2F%2Ftracker.leechers-paradise.org%3A6969",
+        "torrent": "https://yts.pw/torrent/download/A22488BC95E560DD066F1291021FC34F284D4241",
+        "hash": "A22488BC95E560DD066F1291021FC34F284D4241",
+        "size": "419.52 MB",
+        "size_bytes": 439898603,
+        "seeders": 14,
+        "leechers": 1,
+        "downloads": null,
+        "date": "2025-02-22 19:33:51",
+        "published": "2025-02-22T18:33:51+00:00",
+        "category": "Movies",
+        "uploader": null,
+        "imdb": "tt5371572",
+        "languages": [],
+        "files": null,
+        "poster": "https://yts.pw/assets/images/movies/lego_marvel_super_heroes_avengers_reassembled_2015/large-cover.jpg",
+        "screenshot": null,
+        "found_on": [
+          "yts"
+        ],
+        "extra": {
+          "quality": "1080p",
+          "type": "WEB",
+          "year": 2015,
+          "genre": [
+            "Action",
+            "Adventure",
+            "Animation",
+            "Comedy",
+            "Sci-Fi"
+          ],
+          "rating": 6.1,
+          "runtime": "22 min",
+          "description": "The Avengers are forced to \"party\" with Ultron when he seeks to disassemble the team by taking control of Iron Man's armor and enact a nefarious scheme to take over the world."
+        }
+      },
+      {
+        "name": "LEGO Marvel Avengers: Mission Demolition (2024) [720p] [WEB] [YTS]",
+        "site": "yts",
+        "url": "https://yts.pw/movies/lego-marvel-avengers-mission-demolition-2024",
+        "magnet": "magnet:?xt=urn:btih:11846853FD60E4B370D372B85BE2CB7C0CA0326B&dn=LEGO+Marvel+Avengers%3A+Mission+Demolition+%282024%29+%5B720p%5D+%5BWEB%5D+%5BYTS%5D&tr=udp%3A%2F%2Fopen.demonii.com%3A1337%2Fannounce&tr=udp%3A%2F%2Ftracker.openbittorrent.com%3A80&tr=udp%3A%2F%2Ftracker.coppersurfer.tk%3A6969&tr=udp%3A%2F%2Fglotorrents.pw%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&tr=udp%3A%2F%2Ftorrent.gresille.org%3A80%2Fannounce&tr=udp%3A%2F%2Fp4p.arenabg.com%3A1337&tr=udp%3A%2F%2Ftracker.leechers-paradise.org%3A6969",
+        "torrent": "https://yts.pw/torrent/download/11846853FD60E4B370D372B85BE2CB7C0CA0326B",
+        "hash": "11846853FD60E4B370D372B85BE2CB7C0CA0326B",
+        "size": "369.74 MB",
+        "size_bytes": 387700490,
+        "seeders": 6,
+        "leechers": 3,
+        "downloads": null,
+        "date": "2025-02-04 19:52:40",
+        "published": "2025-02-04T18:52:40+00:00",
+        "category": "Movies",
+        "uploader": null,
+        "imdb": "tt33653255",
+        "languages": [],
+        "files": null,
+        "poster": "https://yts.pw/assets/images/movies/lego_marvel_avengers_mission_demolition_2024/large-cover.jpg",
+        "screenshot": null,
+        "found_on": [
+          "yts"
+        ],
+        "extra": {
+          "quality": "720p",
+          "type": "WEB",
+          "year": 2024,
+          "genre": [
+            "Action",
+            "Adventure",
+            "Animation",
+            "Comedy",
+            "Family",
+            "Sci-Fi"
+          ],
+          "rating": 6.2,
+          "runtime": "44 min",
+          "description": "After battles, Damage Control cleans up messes. But when a villain targets the Avengers, an unlikely hero - a clumsy worker who breaks everything - might be Earth's only hope to become the hero he dreams of and save Earth's Heroes."
+        }
+      },
+      {
+        "name": "LEGO Marvel Avengers: Mission Demolition (2024) [1080p] [WEB] [YTS]",
+        "site": "yts",
+        "url": "https://yts.pw/movies/lego-marvel-avengers-mission-demolition-2024",
+        "magnet": "magnet:?xt=urn:btih:50F3779F9F97CA6FCF1F22F75E5163663D27A630&dn=LEGO+Marvel+Avengers%3A+Mission+Demolition+%282024%29+%5B1080p%5D+%5BWEB%5D+%5BYTS%5D&tr=udp%3A%2F%2Fopen.demonii.com%3A1337%2Fannounce&tr=udp%3A%2F%2Ftracker.openbittorrent.com%3A80&tr=udp%3A%2F%2Ftracker.coppersurfer.tk%3A6969&tr=udp%3A%2F%2Fglotorrents.pw%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&tr=udp%3A%2F%2Ftorrent.gresille.org%3A80%2Fannounce&tr=udp%3A%2F%2Fp4p.arenabg.com%3A1337&tr=udp%3A%2F%2Ftracker.leechers-paradise.org%3A6969",
+        "torrent": "https://yts.pw/torrent/download/50F3779F9F97CA6FCF1F22F75E5163663D27A630",
+        "hash": "50F3779F9F97CA6FCF1F22F75E5163663D27A630",
+        "size": "758.88 MB",
+        "size_bytes": 795743354,
+        "seeders": 6,
+        "leechers": 4,
+        "downloads": null,
+        "date": "2025-02-04 20:21:06",
+        "published": "2025-02-04T19:21:06+00:00",
+        "category": "Movies",
+        "uploader": null,
+        "imdb": "tt33653255",
+        "languages": [],
+        "files": null,
+        "poster": "https://yts.pw/assets/images/movies/lego_marvel_avengers_mission_demolition_2024/large-cover.jpg",
+        "screenshot": null,
+        "found_on": [
+          "yts"
+        ],
+        "extra": {
+          "quality": "1080p",
+          "type": "WEB",
+          "year": 2024,
+          "genre": [
+            "Action",
+            "Adventure",
+            "Animation",
+            "Comedy",
+            "Family",
+            "Sci-Fi"
+          ],
+          "rating": 6.2,
+          "runtime": "44 min",
+          "description": "After battles, Damage Control cleans up messes. But when a villain targets the Avengers, an unlikely hero - a clumsy worker who breaks everything - might be Earth's only hope to become the hero he dreams of and save Earth's Heroes."
+        }
+      },
+      {
+        "name": "LEGO Marvel Avengers: Mission Demolition (2024) [1080p] [WEB] [YTS]",
+        "site": "yts",
+        "url": "https://yts.pw/movies/lego-marvel-avengers-mission-demolition-2024",
+        "magnet": "magnet:?xt=urn:btih:C6F5A722FEE6AD9C72D1857B332DF80E5086E525&dn=LEGO+Marvel+Avengers%3A+Mission+Demolition+%282024%29+%5B1080p%5D+%5BWEB%5D+%5BYTS%5D&tr=udp%3A%2F%2Fopen.demonii.com%3A1337%2Fannounce&tr=udp%3A%2F%2Ftracker.openbittorrent.com%3A80&tr=udp%3A%2F%2Ftracker.coppersurfer.tk%3A6969&tr=udp%3A%2F%2Fglotorrents.pw%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&tr=udp%3A%2F%2Ftorrent.gresille.org%3A80%2Fannounce&tr=udp%3A%2F%2Fp4p.arenabg.com%3A1337&tr=udp%3A%2F%2Ftracker.leechers-paradise.org%3A6969",
+        "torrent": "https://yts.pw/torrent/download/C6F5A722FEE6AD9C72D1857B332DF80E5086E525",
+        "hash": "C6F5A722FEE6AD9C72D1857B332DF80E5086E525",
+        "size": "687.49 MB",
+        "size_bytes": 720885514,
+        "seeders": 5,
+        "leechers": 1,
+        "downloads": null,
+        "date": "2025-02-08 21:30:29",
+        "published": "2025-02-08T20:30:29+00:00",
+        "category": "Movies",
+        "uploader": null,
+        "imdb": "tt33653255",
+        "languages": [],
+        "files": null,
+        "poster": "https://yts.pw/assets/images/movies/lego_marvel_avengers_mission_demolition_2024/large-cover.jpg",
+        "screenshot": null,
+        "found_on": [
+          "yts"
+        ],
+        "extra": {
+          "quality": "1080p",
+          "type": "WEB",
+          "year": 2024,
+          "genre": [
+            "Action",
+            "Adventure",
+            "Animation",
+            "Comedy",
+            "Family",
+            "Sci-Fi"
+          ],
+          "rating": 6.2,
+          "runtime": "44 min",
+          "description": "After battles, Damage Control cleans up messes. But when a villain targets the Avengers, an unlikely hero - a clumsy worker who breaks everything - might be Earth's only hope to become the hero he dreams of and save Earth's Heroes."
+        }
+      }
+    ],
+    "total": 20,
+    "current_page": 1,
+    "total_pages": 2,
+    "dropped_without_link": 0,
+    "time": 0.48807287216186523
+  }
+}

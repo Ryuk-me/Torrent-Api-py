@@ -1,0 +1,1463 @@
+{
+  "request": "/api/v1/search?site=ext&query=avengers",
+  "status": 200,
+  "response": {
+    "data": [
+      {
+        "name": "Avengers Endgame Encore 2026 1080p WEB-DL HEVC x265 5.1 BONE",
+        "site": "ext",
+        "url": "https://ext.to/avengers-endgame-encore-2026-1080p-web-dl-hevc-x265-5-1-bone-23726920/",
+        "magnet": "magnet:?xt=urn:btih:A8D59A141A0C1505A3EBCFE1217E9CC183A44C8B&dn=Avengers%20Endgame%20Encore%202026%201080p%20WEB-DL%20HEVC%20x265%205.1%20BONE%20%5Bext.to%5D&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337&tr=udp%3A%2F%2Ftracker.leechers-paradise.org%3A6969&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337&tr=udp%3A%2F%2Fexplodie.org%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce&tr=udp%3A%2F%2Fp4p.arenabg.com%3A1337%2Fannounce&tr=udp%3A%2F%2Fopen.demonii.com%3A1337%2Fannounce&tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&tr=udp%3A%2F%2Ftracker.t-1.org%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker.plx.im%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker2.dler.org%3A80%2Fannounce&tr=udp%3A%2F%2Fopen.demonoid.ch%3A6969%2Fannounce",
+        "torrent": null,
+        "hash": "A8D59A141A0C1505A3EBCFE1217E9CC183A44C8B",
+        "size": "2.96 GB",
+        "size_bytes": 3178275799,
+        "seeders": 1423,
+        "leechers": 246,
+        "downloads": null,
+        "date": "13 November 2026",
+        "published": "2026-11-13T00:00:00+00:00",
+        "category": "Highres Movies",
+        "uploader": null,
+        "imdb": null,
+        "languages": [],
+        "files": null,
+        "poster": null,
+        "screenshot": null,
+        "found_on": [
+          "ext"
+        ],
+        "extra": {
+          "file_count": 1
+        }
+      },
+      {
+        "name": "Avengers: Endgame (2019) [BluRay] [1080p] [YTS] [YIFY]",
+        "site": "ext",
+        "url": "https://ext.to/avengers-endgame-2019-1080p-bluray-yts-yify-1032229/",
+        "magnet": "magnet:?xt=urn:btih:223F7484D326AD8EFD3CF1E548DED524833CB77E&dn=Avengers%3A%20Endgame%20%282019%29%20%5BBluRay%5D%20%5B1080p%5D%20%5BYTS%5D%20%5BYIFY%5D%20%5Bext.to%5D&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337&tr=udp%3A%2F%2Ftracker.leechers-paradise.org%3A6969&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337&tr=udp%3A%2F%2Fexplodie.org%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce&tr=udp%3A%2F%2Fp4p.arenabg.com%3A1337%2Fannounce&tr=udp%3A%2F%2Fopen.demonii.com%3A1337%2Fannounce&tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&tr=udp%3A%2F%2Ftracker.t-1.org%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker.plx.im%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker2.dler.org%3A80%2Fannounce&tr=udp%3A%2F%2Fopen.demonoid.ch%3A6969%2Fannounce",
+        "torrent": null,
+        "hash": "223F7484D326AD8EFD3CF1E548DED524833CB77E",
+        "size": "3.01 GB",
+        "size_bytes": 3231962890,
+        "seeders": 1189,
+        "leechers": 161,
+        "downloads": null,
+        "date": "01 August 2019",
+        "published": "2019-08-01T00:00:00+00:00",
+        "category": "Highres Movies",
+        "uploader": "YTSAGx",
+        "imdb": null,
+        "languages": [],
+        "files": null,
+        "poster": null,
+        "screenshot": null,
+        "found_on": [
+          "ext"
+        ],
+        "extra": {
+          "file_count": 2
+        }
+      },
+      {
+        "name": "Avengers: Infinity War (2018) [BluRay] [1080p] [YTS] [YIFY]",
+        "site": "ext",
+        "url": "https://ext.to/avengers-infinity-war-2018-1080p-bluray-yts-yify-1028061/",
+        "magnet": "magnet:?xt=urn:btih:866BDCFA006930A718ADBC21D8CAE1F2C7F9D8B3&dn=Avengers%3A%20Infinity%20War%20%282018%29%20%5BBluRay%5D%20%5B1080p%5D%20%5BYTS%5D%20%5BYIFY%5D%20%5Bext.to%5D&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337&tr=udp%3A%2F%2Ftracker.leechers-paradise.org%3A6969&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337&tr=udp%3A%2F%2Fexplodie.org%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce&tr=udp%3A%2F%2Fp4p.arenabg.com%3A1337%2Fannounce&tr=udp%3A%2F%2Fopen.demonii.com%3A1337%2Fannounce&tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&tr=udp%3A%2F%2Ftracker.t-1.org%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker.plx.im%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker2.dler.org%3A80%2Fannounce&tr=udp%3A%2F%2Fopen.demonoid.ch%3A6969%2Fannounce",
+        "torrent": null,
+        "hash": "866BDCFA006930A718ADBC21D8CAE1F2C7F9D8B3",
+        "size": "2.39 GB",
+        "size_bytes": 2566242959,
+        "seeders": 918,
+        "leechers": 199,
+        "downloads": null,
+        "date": "01 August 2018",
+        "published": "2018-08-01T00:00:00+00:00",
+        "category": "Highres Movies",
+        "uploader": "YTSAGx",
+        "imdb": null,
+        "languages": [],
+        "files": null,
+        "poster": null,
+        "screenshot": null,
+        "found_on": [
+          "ext"
+        ],
+        "extra": {
+          "file_count": 2
+        }
+      },
+      {
+        "name": "Avengers: Age of Ultron (2015) 1080p BrRip x264 - YIFY",
+        "site": "ext",
+        "url": "https://ext.to/avengers-age-of-ultron-2015-1080p-bluray-yts-yify-2144011/",
+        "magnet": "magnet:?xt=urn:btih:92B4D5EA2D21BC2692A2CB1E5B9FBECD489863EC&dn=Avengers%3A%20Age%20of%20Ultron%20%282015%29%201080p%20BrRip%20x264%20-%20YIFY%20%5Bext.to%5D&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337&tr=udp%3A%2F%2Ftracker.leechers-paradise.org%3A6969&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337&tr=udp%3A%2F%2Fexplodie.org%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce&tr=udp%3A%2F%2Fp4p.arenabg.com%3A1337%2Fannounce&tr=udp%3A%2F%2Fopen.demonii.com%3A1337%2Fannounce&tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&tr=udp%3A%2F%2Ftracker.t-1.org%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker.plx.im%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker2.dler.org%3A80%2Fannounce&tr=udp%3A%2F%2Fopen.demonoid.ch%3A6969%2Fannounce",
+        "torrent": null,
+        "hash": "92B4D5EA2D21BC2692A2CB1E5B9FBECD489863EC",
+        "size": "2.05 GB",
+        "size_bytes": 2201170739,
+        "seeders": 535,
+        "leechers": 24,
+        "downloads": null,
+        "date": "12 November 2015",
+        "published": "2015-11-12T00:00:00+00:00",
+        "category": "Highres Movies",
+        "uploader": "YIFY",
+        "imdb": null,
+        "languages": [],
+        "files": null,
+        "poster": null,
+        "screenshot": null,
+        "found_on": [
+          "ext"
+        ],
+        "extra": {
+          "file_count": 2
+        }
+      },
+      {
+        "name": "Avengers: Endgame Encore (2026)(CZ)[1080p]",
+        "site": "ext",
+        "url": "https://ext.to/avengers-endgame-encore-2026-cz-1080p-23734828/",
+        "magnet": "magnet:?xt=urn:btih:E2BE14BE2A1284708C3F4B68168A329C05E794CF&dn=Avengers%3A%20Endgame%20Encore%20%282026%29%28CZ%29%5B1080p%5D%20%5Bext.to%5D&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337&tr=udp%3A%2F%2Ftracker.leechers-paradise.org%3A6969&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337&tr=udp%3A%2F%2Fexplodie.org%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce&tr=udp%3A%2F%2Fp4p.arenabg.com%3A1337%2Fannounce&tr=udp%3A%2F%2Fopen.demonii.com%3A1337%2Fannounce&tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&tr=udp%3A%2F%2Ftracker.t-1.org%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker.plx.im%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker2.dler.org%3A80%2Fannounce&tr=udp%3A%2F%2Fopen.demonoid.ch%3A6969%2Fannounce",
+        "torrent": null,
+        "hash": "E2BE14BE2A1284708C3F4B68168A329C05E794CF",
+        "size": "3.69 GB",
+        "size_bytes": 3962107330,
+        "seeders": 419,
+        "leechers": 13,
+        "downloads": null,
+        "date": "14 November 2026",
+        "published": "2026-11-14T00:00:00+00:00",
+        "category": "Dubbed Movies",
+        "uploader": "SkTorrent",
+        "imdb": null,
+        "languages": [],
+        "files": null,
+        "poster": null,
+        "screenshot": null,
+        "found_on": [
+          "ext"
+        ],
+        "extra": {
+          "file_count": 1
+        }
+      },
+      {
+        "name": "Avengers: Endgame (2019) [2160p] [4K] [BluRay] [5 1] [YTS] [YIFY]",
+        "site": "ext",
+        "url": "https://ext.to/avengers-endgame-2019-2160p-4k-bluray-5-1-yts-yify-614305/",
+        "magnet": "magnet:?xt=urn:btih:709FBD48374D2AE13C11B07A26B5E7DDC727D720&dn=Avengers%3A%20Endgame%20%282019%29%20%5B2160p%5D%20%5B4K%5D%20%5BBluRay%5D%20%5B5%201%5D%20%5BYTS%5D%20%5BYIFY%5D%20%5Bext.to%5D&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337&tr=udp%3A%2F%2Ftracker.leechers-paradise.org%3A6969&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337&tr=udp%3A%2F%2Fexplodie.org%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce&tr=udp%3A%2F%2Fp4p.arenabg.com%3A1337%2Fannounce&tr=udp%3A%2F%2Fopen.demonii.com%3A1337%2Fannounce&tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&tr=udp%3A%2F%2Ftracker.t-1.org%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker.plx.im%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker2.dler.org%3A80%2Fannounce&tr=udp%3A%2F%2Fopen.demonoid.ch%3A6969%2Fannounce",
+        "torrent": null,
+        "hash": "709FBD48374D2AE13C11B07A26B5E7DDC727D720",
+        "size": "5.3 GB",
+        "size_bytes": 5690831667,
+        "seeders": 397,
+        "leechers": 100,
+        "downloads": null,
+        "date": "09 February 2020",
+        "published": "2020-02-09T00:00:00+00:00",
+        "category": "UltraHD",
+        "uploader": "YTSAGx",
+        "imdb": null,
+        "languages": [],
+        "files": null,
+        "poster": null,
+        "screenshot": null,
+        "found_on": [
+          "ext"
+        ],
+        "extra": {
+          "file_count": 3
+        }
+      },
+      {
+        "name": "Avengers.Endgame.Encore.2026.2160p.IMAX.WEB-DL.DV.HDR10+.MULTi.Atmos.H265-BTM",
+        "site": "ext",
+        "url": "https://ext.to/avengers-endgame-encore-2026-2160p-imax-web-dl-dv-hdr10-multi-atmos-h265-btm-23727626/",
+        "magnet": "magnet:?xt=urn:btih:F598AE87B6622DCB4FA1E0ED073359DD54A0B6D3&dn=Avengers.Endgame.Encore.2026.2160p.IMAX.WEB-DL.DV.HDR10%2B.MULTi.Atmos.H265-BTM%20%5Bext.to%5D&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337&tr=udp%3A%2F%2Ftracker.leechers-paradise.org%3A6969&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337&tr=udp%3A%2F%2Fexplodie.org%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce&tr=udp%3A%2F%2Fp4p.arenabg.com%3A1337%2Fannounce&tr=udp%3A%2F%2Fopen.demonii.com%3A1337%2Fannounce&tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&tr=udp%3A%2F%2Ftracker.t-1.org%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker.plx.im%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker2.dler.org%3A80%2Fannounce&tr=udp%3A%2F%2Fopen.demonoid.ch%3A6969%2Fannounce",
+        "torrent": null,
+        "hash": "F598AE87B6622DCB4FA1E0ED073359DD54A0B6D3",
+        "size": "32.27 GB",
+        "size_bytes": 34649648660,
+        "seeders": 386,
+        "leechers": 268,
+        "downloads": null,
+        "date": "13 November 2026",
+        "published": "2026-11-13T00:00:00+00:00",
+        "category": "UltraHD",
+        "uploader": null,
+        "imdb": null,
+        "languages": [
+          "multi"
+        ],
+        "files": null,
+        "poster": null,
+        "screenshot": null,
+        "found_on": [
+          "ext"
+        ],
+        "extra": {
+          "file_count": 2
+        }
+      },
+      {
+        "name": "Avengers: Infinity War (2018) [2160p] [4K] [BluRay] [5 1] [YTS] [YIFY]",
+        "site": "ext",
+        "url": "https://ext.to/avengers-infinity-war-2018-2160p-4k-bluray-5-1-yts-yify-617827/",
+        "magnet": "magnet:?xt=urn:btih:F99044B231A20F0825E4163B31AF3BA7A7AD3464&dn=Avengers%3A%20Infinity%20War%20%282018%29%20%5B2160p%5D%20%5B4K%5D%20%5BBluRay%5D%20%5B5%201%5D%20%5BYTS%5D%20%5BYIFY%5D%20%5Bext.to%5D&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337&tr=udp%3A%2F%2Ftracker.leechers-paradise.org%3A6969&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337&tr=udp%3A%2F%2Fexplodie.org%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce&tr=udp%3A%2F%2Fp4p.arenabg.com%3A1337%2Fannounce&tr=udp%3A%2F%2Fopen.demonii.com%3A1337%2Fannounce&tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&tr=udp%3A%2F%2Ftracker.t-1.org%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker.plx.im%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker2.dler.org%3A80%2Fannounce&tr=udp%3A%2F%2Fopen.demonoid.ch%3A6969%2Fannounce",
+        "torrent": null,
+        "hash": "F99044B231A20F0825E4163B31AF3BA7A7AD3464",
+        "size": "7.3 GB",
+        "size_bytes": 7838315315,
+        "seeders": 368,
+        "leechers": 112,
+        "downloads": null,
+        "date": "10 February 2020",
+        "published": "2020-02-10T00:00:00+00:00",
+        "category": "UltraHD",
+        "uploader": "YTSAGx",
+        "imdb": null,
+        "languages": [],
+        "files": null,
+        "poster": null,
+        "screenshot": null,
+        "found_on": [
+          "ext"
+        ],
+        "extra": {
+          "file_count": 3
+        }
+      },
+      {
+        "name": "Avengers.Engdame.Encore.2026.Multi.Vf2.WEBRIP",
+        "site": "ext",
+        "url": "https://ext.to/avengers-engdame-encore-2026-multi-vf2-webrip-23873344/",
+        "magnet": "magnet:?xt=urn:btih:98E8CC5F7C483D2B967E1DE238FD7E732F32D5F0&dn=Avengers.Engdame.Encore.2026.Multi.Vf2.WEBRIP%20%5Bext.to%5D&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337&tr=udp%3A%2F%2Ftracker.leechers-paradise.org%3A6969&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337&tr=udp%3A%2F%2Fexplodie.org%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce&tr=udp%3A%2F%2Fp4p.arenabg.com%3A1337%2Fannounce&tr=udp%3A%2F%2Fopen.demonii.com%3A1337%2Fannounce&tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&tr=udp%3A%2F%2Ftracker.t-1.org%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker.plx.im%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker2.dler.org%3A80%2Fannounce&tr=udp%3A%2F%2Fopen.demonoid.ch%3A6969%2Fannounce",
+        "torrent": null,
+        "hash": "98E8CC5F7C483D2B967E1DE238FD7E732F32D5F0",
+        "size": "2.2 GB",
+        "size_bytes": 2362232012,
+        "seeders": 362,
+        "leechers": 45,
+        "downloads": null,
+        "date": "26 November 2026",
+        "published": "2026-11-26T00:00:00+00:00",
+        "category": "Other Movies",
+        "uploader": "OxTorrent",
+        "imdb": null,
+        "languages": [
+          "multi"
+        ],
+        "files": null,
+        "poster": null,
+        "screenshot": null,
+        "found_on": [
+          "ext"
+        ],
+        "extra": {
+          "file_count": 1
+        }
+      },
+      {
+        "name": "Avengers.Endgame.Encore.2026.1080p.IMAX.DSNP.WEB-DL.DDP5.1.Atmos.H264.MP4-BTM",
+        "site": "ext",
+        "url": "https://ext.to/avengers-endgame-encore-2026-1080p-imax-dsnp-web-dl-ddp5-1-atmos-h264-mp4-btm-23724926/",
+        "magnet": "magnet:?xt=urn:btih:2D4C745ED185315C93C26A9E6259266626B8CCD6&dn=Avengers.Endgame.Encore.2026.1080p.IMAX.DSNP.WEB-DL.DDP5.1.Atmos.H264.MP4-BTM%20%5Bext.to%5D&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337&tr=udp%3A%2F%2Ftracker.leechers-paradise.org%3A6969&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337&tr=udp%3A%2F%2Fexplodie.org%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce&tr=udp%3A%2F%2Fp4p.arenabg.com%3A1337%2Fannounce&tr=udp%3A%2F%2Fopen.demonii.com%3A1337%2Fannounce&tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&tr=udp%3A%2F%2Ftracker.t-1.org%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker.plx.im%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker2.dler.org%3A80%2Fannounce&tr=udp%3A%2F%2Fopen.demonoid.ch%3A6969%2Fannounce",
+        "torrent": null,
+        "hash": "2D4C745ED185315C93C26A9E6259266626B8CCD6",
+        "size": "9.47 GB",
+        "size_bytes": 10168335073,
+        "seeders": 291,
+        "leechers": 48,
+        "downloads": null,
+        "date": "13 November 2026",
+        "published": "2026-11-13T00:00:00+00:00",
+        "category": "Highres Movies",
+        "uploader": null,
+        "imdb": null,
+        "languages": [],
+        "files": null,
+        "poster": null,
+        "screenshot": null,
+        "found_on": [
+          "ext"
+        ],
+        "extra": {
+          "file_count": 1
+        }
+      },
+      {
+        "name": "Avengers.Endgame.Encore.2026.1080p.IMAX.DSNP.WEBRip.AAC5.1.10bits.x265-Rapta",
+        "site": "ext",
+        "url": "https://ext.to/avengers-endgame-encore-2026-1080p-imax-dsnp-webrip-aac5-1-10bits-x265-rapta-23734164/",
+        "magnet": "magnet:?xt=urn:btih:54E4005FE4008CFF6247FC16E57B061E842CB632&dn=Avengers.Endgame.Encore.2026.1080p.IMAX.DSNP.WEBRip.AAC5.1.10bits.x265-Rapta%20%5Bext.to%5D&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337&tr=udp%3A%2F%2Ftracker.leechers-paradise.org%3A6969&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337&tr=udp%3A%2F%2Fexplodie.org%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce&tr=udp%3A%2F%2Fp4p.arenabg.com%3A1337%2Fannounce&tr=udp%3A%2F%2Fopen.demonii.com%3A1337%2Fannounce&tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&tr=udp%3A%2F%2Ftracker.t-1.org%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker.plx.im%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker2.dler.org%3A80%2Fannounce&tr=udp%3A%2F%2Fopen.demonoid.ch%3A6969%2Fannounce",
+        "torrent": null,
+        "hash": "54E4005FE4008CFF6247FC16E57B061E842CB632",
+        "size": "2.45 GB",
+        "size_bytes": 2630667468,
+        "seeders": 290,
+        "leechers": 72,
+        "downloads": null,
+        "date": "14 November 2026",
+        "published": "2026-11-14T00:00:00+00:00",
+        "category": "Highres Movies",
+        "uploader": "RaptaGzus",
+        "imdb": null,
+        "languages": [],
+        "files": null,
+        "poster": null,
+        "screenshot": null,
+        "found_on": [
+          "ext"
+        ],
+        "extra": {
+          "file_count": 1
+        }
+      },
+      {
+        "name": "Avengers: Infinity War (2018) [WEBRip] [1080p] [YTS] [YIFY]",
+        "site": "ext",
+        "url": "https://ext.to/avengers-infinity-war-2018-1080p-webrip-yts-yify-1028063/",
+        "magnet": "magnet:?xt=urn:btih:7643D0625DED0A5FC967B37A9D6AF6990236C180&dn=Avengers%3A%20Infinity%20War%20%282018%29%20%5BWEBRip%5D%20%5B1080p%5D%20%5BYTS%5D%20%5BYIFY%5D%20%5Bext.to%5D&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337&tr=udp%3A%2F%2Ftracker.leechers-paradise.org%3A6969&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337&tr=udp%3A%2F%2Fexplodie.org%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce&tr=udp%3A%2F%2Fp4p.arenabg.com%3A1337%2Fannounce&tr=udp%3A%2F%2Fopen.demonii.com%3A1337%2Fannounce&tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&tr=udp%3A%2F%2Ftracker.t-1.org%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker.plx.im%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker2.dler.org%3A80%2Fannounce&tr=udp%3A%2F%2Fopen.demonoid.ch%3A6969%2Fannounce",
+        "torrent": null,
+        "hash": "7643D0625DED0A5FC967B37A9D6AF6990236C180",
+        "size": "2.39 GB",
+        "size_bytes": 2566242959,
+        "seeders": 259,
+        "leechers": 80,
+        "downloads": null,
+        "date": "31 July 2018",
+        "published": "2018-07-31T00:00:00+00:00",
+        "category": "Highres Movies",
+        "uploader": "YTSAGx",
+        "imdb": null,
+        "languages": [],
+        "files": null,
+        "poster": null,
+        "screenshot": null,
+        "found_on": [
+          "ext"
+        ],
+        "extra": {
+          "file_count": 2
+        }
+      },
+      {
+        "name": "The.Avengers.2012.1080p.BluRay.DDP5.1.x265.10bit-GalaxyRG265",
+        "site": "ext",
+        "url": "https://ext.to/the-avengers-2012-1080p-bluray-ddp5-1-x265-10bit-galaxyrg265-14868012/",
+        "magnet": "magnet:?xt=urn:btih:DD3753312F428B1E282000CCB684F462F62A5F54&dn=The.Avengers.2012.1080p.BluRay.DDP5.1.x265.10bit-GalaxyRG265%20%5Bext.to%5D&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337&tr=udp%3A%2F%2Ftracker.leechers-paradise.org%3A6969&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337&tr=udp%3A%2F%2Fexplodie.org%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce&tr=udp%3A%2F%2Fp4p.arenabg.com%3A1337%2Fannounce&tr=udp%3A%2F%2Fopen.demonii.com%3A1337%2Fannounce&tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&tr=udp%3A%2F%2Ftracker.t-1.org%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker.plx.im%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker2.dler.org%3A80%2Fannounce&tr=udp%3A%2F%2Fopen.demonoid.ch%3A6969%2Fannounce",
+        "torrent": null,
+        "hash": "DD3753312F428B1E282000CCB684F462F62A5F54",
+        "size": "3 GB",
+        "size_bytes": 3221225472,
+        "seeders": 254,
+        "leechers": 133,
+        "downloads": null,
+        "date": "20 March 2024",
+        "published": "2024-03-20T00:00:00+00:00",
+        "category": "Highres Movies",
+        "uploader": "TGxGoodies",
+        "imdb": null,
+        "languages": [],
+        "files": null,
+        "poster": null,
+        "screenshot": null,
+        "found_on": [
+          "ext"
+        ],
+        "extra": {
+          "file_count": 4
+        }
+      },
+      {
+        "name": "Avengers Endgame Encore (2026) HQ HDRip - x264 - [Tel + Tam]",
+        "site": "ext",
+        "url": "https://ext.to/avengers-endgame-encore-2026-hq-hdrip-x264-tel-tam-23721988/",
+        "magnet": "magnet:?xt=urn:btih:4C51AB6D69226952F4B0650808E06F1FE7568029&dn=Avengers%20Endgame%20Encore%20%282026%29%20HQ%20HDRip%20-%20x264%20-%20%5BTel%20%2B%20Tam%5D%20%5Bext.to%5D&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337&tr=udp%3A%2F%2Ftracker.leechers-paradise.org%3A6969&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337&tr=udp%3A%2F%2Fexplodie.org%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce&tr=udp%3A%2F%2Fp4p.arenabg.com%3A1337%2Fannounce&tr=udp%3A%2F%2Fopen.demonii.com%3A1337%2Fannounce&tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&tr=udp%3A%2F%2Ftracker.t-1.org%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker.plx.im%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker2.dler.org%3A80%2Fannounce&tr=udp%3A%2F%2Fopen.demonoid.ch%3A6969%2Fannounce",
+        "torrent": null,
+        "hash": "4C51AB6D69226952F4B0650808E06F1FE7568029",
+        "size": "573.47 MB",
+        "size_bytes": 601326878,
+        "seeders": 250,
+        "leechers": 32,
+        "downloads": null,
+        "date": "13 November 2026",
+        "published": "2026-11-13T00:00:00+00:00",
+        "category": "Dubbed Movies",
+        "uploader": "DHT",
+        "imdb": null,
+        "languages": [
+          "tamil",
+          "telugu"
+        ],
+        "files": null,
+        "poster": null,
+        "screenshot": null,
+        "found_on": [
+          "ext"
+        ],
+        "extra": {
+          "file_count": 1
+        }
+      },
+      {
+        "name": "Avengers: Endgame (2019) [BluRay] [720p] [YTS] [YIFY]",
+        "site": "ext",
+        "url": "https://ext.to/avengers-endgame-2019-720p-bluray-yts-yify-1032228/",
+        "magnet": "magnet:?xt=urn:btih:5A4140BD59D66BCAC57CF05AF4A8FAB4EBCAE1C1&dn=Avengers%3A%20Endgame%20%282019%29%20%5BBluRay%5D%20%5B720p%5D%20%5BYTS%5D%20%5BYIFY%5D%20%5Bext.to%5D&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337&tr=udp%3A%2F%2Ftracker.leechers-paradise.org%3A6969&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337&tr=udp%3A%2F%2Fexplodie.org%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce&tr=udp%3A%2F%2Fp4p.arenabg.com%3A1337%2Fannounce&tr=udp%3A%2F%2Fopen.demonii.com%3A1337%2Fannounce&tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&tr=udp%3A%2F%2Ftracker.t-1.org%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker.plx.im%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker2.dler.org%3A80%2Fannounce&tr=udp%3A%2F%2Fopen.demonoid.ch%3A6969%2Fannounce",
+        "torrent": null,
+        "hash": "5A4140BD59D66BCAC57CF05AF4A8FAB4EBCAE1C1",
+        "size": "1.43 GB",
+        "size_bytes": 1535450808,
+        "seeders": 233,
+        "leechers": 49,
+        "downloads": null,
+        "date": "01 August 2019",
+        "published": "2019-08-01T00:00:00+00:00",
+        "category": "Highres Movies",
+        "uploader": "YTSAGx",
+        "imdb": null,
+        "languages": [],
+        "files": null,
+        "poster": null,
+        "screenshot": null,
+        "found_on": [
+          "ext"
+        ],
+        "extra": {
+          "file_count": 2
+        }
+      },
+      {
+        "name": "Avengers Endgame Encore (2026) 720p HQ HDRip - x264 - (DD+5.1 - 192Kbps) [Tel + Tam + Hin + Eng]",
+        "site": "ext",
+        "url": "https://ext.to/avengers-endgame-encore-2026-720p-hq-hdrip-x264-dd-5-1-192kbps-tel-tam-hin-eng-23722447/",
+        "magnet": "magnet:?xt=urn:btih:3F8701BD1681F2C8CCC43CF6741C1E4799B35670&dn=Avengers%20Endgame%20Encore%20%282026%29%20720p%20HQ%20HDRip%20-%20x264%20-%20%28DD%2B5.1%20-%20192Kbps%29%20%5BTel%20%2B%20Tam%20%2B%20Hin%20%2B%20Eng%5D%20%5Bext.to%5D&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337&tr=udp%3A%2F%2Ftracker.leechers-paradise.org%3A6969&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337&tr=udp%3A%2F%2Fexplodie.org%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce&tr=udp%3A%2F%2Fp4p.arenabg.com%3A1337%2Fannounce&tr=udp%3A%2F%2Fopen.demonii.com%3A1337%2Fannounce&tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&tr=udp%3A%2F%2Ftracker.t-1.org%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker.plx.im%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker2.dler.org%3A80%2Fannounce&tr=udp%3A%2F%2Fopen.demonoid.ch%3A6969%2Fannounce",
+        "torrent": null,
+        "hash": "3F8701BD1681F2C8CCC43CF6741C1E4799B35670",
+        "size": "2.27 GB",
+        "size_bytes": 2437393940,
+        "seeders": 225,
+        "leechers": 66,
+        "downloads": null,
+        "date": "13 November 2026",
+        "published": "2026-11-13T00:00:00+00:00",
+        "category": "Highres Movies",
+        "uploader": "DHT",
+        "imdb": null,
+        "languages": [
+          "english",
+          "hindi",
+          "tamil",
+          "telugu"
+        ],
+        "files": null,
+        "poster": null,
+        "screenshot": null,
+        "found_on": [
+          "ext"
+        ],
+        "extra": {
+          "file_count": 1
+        }
+      },
+      {
+        "name": "Avengers Endgame Encore (2026) iMAX 1080p H265 10Bit iTA EnG AC3 Sub iTA EnG-MIRCrew",
+        "site": "ext",
+        "url": "https://ext.to/avengers-endgame-encore-2026-imax-1080p-h265-10bit-ita-eng-ac3-sub-ita-eng-mircrew-23738545/",
+        "magnet": "magnet:?xt=urn:btih:E036A90CC9B8546E1C3D17D99D0F5D0A0E7FACBA&dn=Avengers%20Endgame%20Encore%20%282026%29%20iMAX%201080p%20H265%2010Bit%20iTA%20EnG%20AC3%20Sub%20iTA%20EnG-MIRCrew%20%5Bext.to%5D&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337&tr=udp%3A%2F%2Ftracker.leechers-paradise.org%3A6969&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337&tr=udp%3A%2F%2Fexplodie.org%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce&tr=udp%3A%2F%2Fp4p.arenabg.com%3A1337%2Fannounce&tr=udp%3A%2F%2Fopen.demonii.com%3A1337%2Fannounce&tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&tr=udp%3A%2F%2Ftracker.t-1.org%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker.plx.im%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker2.dler.org%3A80%2Fannounce&tr=udp%3A%2F%2Fopen.demonoid.ch%3A6969%2Fannounce",
+        "torrent": null,
+        "hash": "E036A90CC9B8546E1C3D17D99D0F5D0A0E7FACBA",
+        "size": "3.41 GB",
+        "size_bytes": 3661459619,
+        "seeders": 224,
+        "leechers": 30,
+        "downloads": null,
+        "date": "14 November 2026",
+        "published": "2026-11-14T00:00:00+00:00",
+        "category": "Highres Movies",
+        "uploader": null,
+        "imdb": null,
+        "languages": [
+          "english",
+          "italian"
+        ],
+        "files": null,
+        "poster": null,
+        "screenshot": null,
+        "found_on": [
+          "ext"
+        ],
+        "extra": {
+          "file_count": 1
+        }
+      },
+      {
+        "name": "Avengers Age of Ultron 2015 REPACK 1080p BluRay DDP 7 1 x265-edge2020",
+        "site": "ext",
+        "url": "https://ext.to/avengers-age-of-ultron-2015-repack-1080p-bluray-ddp-7-1-x265-edge2020-20532398/",
+        "magnet": "magnet:?xt=urn:btih:4572F004C6FB73F2055BD89CC91953D2A27B76B8&dn=Avengers%20Age%20of%20Ultron%202015%20REPACK%201080p%20BluRay%20DDP%207%201%20x265-edge2020%20%5Bext.to%5D&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337&tr=udp%3A%2F%2Ftracker.leechers-paradise.org%3A6969&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337&tr=udp%3A%2F%2Fexplodie.org%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce&tr=udp%3A%2F%2Fp4p.arenabg.com%3A1337%2Fannounce&tr=udp%3A%2F%2Fopen.demonii.com%3A1337%2Fannounce&tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&tr=udp%3A%2F%2Ftracker.t-1.org%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker.plx.im%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker2.dler.org%3A80%2Fannounce&tr=udp%3A%2F%2Fopen.demonoid.ch%3A6969%2Fannounce",
+        "torrent": null,
+        "hash": "4572F004C6FB73F2055BD89CC91953D2A27B76B8",
+        "size": "5.94 GB",
+        "size_bytes": 6378026434,
+        "seeders": 213,
+        "leechers": 75,
+        "downloads": null,
+        "date": "27 May 2026",
+        "published": "2026-05-27T00:00:00+00:00",
+        "category": "Highres Movies",
+        "uploader": "TvTeam",
+        "imdb": null,
+        "languages": [],
+        "files": null,
+        "poster": null,
+        "screenshot": null,
+        "found_on": [
+          "ext"
+        ],
+        "extra": {
+          "file_count": 3
+        }
+      },
+      {
+        "name": "Avengers.Endgame.Encore.2026.2160p.IMAX.DSNP.WEB-DL.DV.HDR10+.Atmos.H265.MP4-BTM",
+        "site": "ext",
+        "url": "https://ext.to/avengers-endgame-encore-2026-2160p-imax-dsnp-web-dl-dv-hdr10-atmos-h265-mp4-btm-23724734/",
+        "magnet": "magnet:?xt=urn:btih:2B2F3F0AE900C627B49785E05D644097B0E26EF2&dn=Avengers.Endgame.Encore.2026.2160p.IMAX.DSNP.WEB-DL.DV.HDR10%2B.Atmos.H265.MP4-BTM%20%5Bext.to%5D&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337&tr=udp%3A%2F%2Ftracker.leechers-paradise.org%3A6969&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337&tr=udp%3A%2F%2Fexplodie.org%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce&tr=udp%3A%2F%2Fp4p.arenabg.com%3A1337%2Fannounce&tr=udp%3A%2F%2Fopen.demonii.com%3A1337%2Fannounce&tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&tr=udp%3A%2F%2Ftracker.t-1.org%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker.plx.im%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker2.dler.org%3A80%2Fannounce&tr=udp%3A%2F%2Fopen.demonoid.ch%3A6969%2Fannounce",
+        "torrent": null,
+        "hash": "2B2F3F0AE900C627B49785E05D644097B0E26EF2",
+        "size": "19.83 GB",
+        "size_bytes": 21292300369,
+        "seeders": 159,
+        "leechers": 72,
+        "downloads": null,
+        "date": "13 November 2026",
+        "published": "2026-11-13T00:00:00+00:00",
+        "category": "UltraHD",
+        "uploader": null,
+        "imdb": null,
+        "languages": [],
+        "files": null,
+        "poster": null,
+        "screenshot": null,
+        "found_on": [
+          "ext"
+        ],
+        "extra": {
+          "file_count": 1
+        }
+      },
+      {
+        "name": "The Avengers (2012) 2160p 4k BluRay YTS YIFY",
+        "site": "ext",
+        "url": "https://ext.to/the-avengers-2012-2160p-4k-bluray-yts-yify-5183518/",
+        "magnet": "magnet:?xt=urn:btih:86F2F3368399E4262C18FDAFA15509270BA32333&dn=The%20Avengers%20%282012%29%202160p%204k%20BluRay%20YTS%20YIFY%20%5Bext.to%5D&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337&tr=udp%3A%2F%2Ftracker.leechers-paradise.org%3A6969&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337&tr=udp%3A%2F%2Fexplodie.org%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce&tr=udp%3A%2F%2Fp4p.arenabg.com%3A1337%2Fannounce&tr=udp%3A%2F%2Fopen.demonii.com%3A1337%2Fannounce&tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&tr=udp%3A%2F%2Ftracker.t-1.org%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker.plx.im%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker2.dler.org%3A80%2Fannounce&tr=udp%3A%2F%2Fopen.demonoid.ch%3A6969%2Fannounce",
+        "torrent": null,
+        "hash": "86F2F3368399E4262C18FDAFA15509270BA32333",
+        "size": "6.56 GB",
+        "size_bytes": 7043746365,
+        "seeders": 157,
+        "leechers": 57,
+        "downloads": null,
+        "date": "26 January 2021",
+        "published": "2021-01-26T00:00:00+00:00",
+        "category": "UltraHD",
+        "uploader": "YTS",
+        "imdb": null,
+        "languages": [],
+        "files": null,
+        "poster": null,
+        "screenshot": null,
+        "found_on": [
+          "ext"
+        ],
+        "extra": {
+          "file_count": 2
+        }
+      },
+      {
+        "name": "Avengers Infinity War (2018)  2160P.AIUP.Open Matte.Web.60FPS.H265.SDR.DTS5.1.EngSubs_Marjenbo",
+        "site": "ext",
+        "url": "https://ext.to/avengers-infinity-war-2018-2160p-aiup-open-matte-web-60fps-h265-sdr-dts5-1-engsubs-marjenbo-24026505/",
+        "magnet": "magnet:?xt=urn:btih:66BEDFD559AD9A17F232F319D837401FE8564BF7&dn=Avengers%20Infinity%20War%20%282018%29%C2%A0%202160P.AIUP.Open%20Matte.Web.60FPS.H265.SDR.DTS5.1.EngSubs_Marjenbo%20%5Bext.to%5D&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337&tr=udp%3A%2F%2Ftracker.leechers-paradise.org%3A6969&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337&tr=udp%3A%2F%2Fexplodie.org%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce&tr=udp%3A%2F%2Fp4p.arenabg.com%3A1337%2Fannounce&tr=udp%3A%2F%2Fopen.demonii.com%3A1337%2Fannounce&tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&tr=udp%3A%2F%2Ftracker.t-1.org%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker.plx.im%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker2.dler.org%3A80%2Fannounce&tr=udp%3A%2F%2Fopen.demonoid.ch%3A6969%2Fannounce",
+        "torrent": null,
+        "hash": "66BEDFD559AD9A17F232F319D837401FE8564BF7",
+        "size": "55.86 GB",
+        "size_bytes": 59979218288,
+        "seeders": 154,
+        "leechers": 132,
+        "downloads": null,
+        "date": "09 December 2026",
+        "published": "2026-12-09T00:00:00+00:00",
+        "category": "UltraHD",
+        "uploader": null,
+        "imdb": null,
+        "languages": [],
+        "files": null,
+        "poster": null,
+        "screenshot": null,
+        "found_on": [
+          "ext"
+        ],
+        "extra": {
+          "file_count": 1
+        }
+      },
+      {
+        "name": "Avengers.Endgame.Encore.2026.1080p.DSNP.WEB-DL.ITA.ENG.DDP5.1.H.264-THD.mkv",
+        "site": "ext",
+        "url": "https://ext.to/avengers-endgame-encore-2026-1080p-dsnp-web-dl-ita-eng-ddp5-1-h-264-thd-mkv-23722640/",
+        "magnet": "magnet:?xt=urn:btih:EDCF895603FA8375A4396A5FA4F5EA9D66BE37D6&dn=Avengers.Endgame.Encore.2026.1080p.DSNP.WEB-DL.ITA.ENG.DDP5.1.H.264-THD.mkv%20%5Bext.to%5D&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337&tr=udp%3A%2F%2Ftracker.leechers-paradise.org%3A6969&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337&tr=udp%3A%2F%2Fexplodie.org%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce&tr=udp%3A%2F%2Fp4p.arenabg.com%3A1337%2Fannounce&tr=udp%3A%2F%2Fopen.demonii.com%3A1337%2Fannounce&tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&tr=udp%3A%2F%2Ftracker.t-1.org%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker.plx.im%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker2.dler.org%3A80%2Fannounce&tr=udp%3A%2F%2Fopen.demonoid.ch%3A6969%2Fannounce",
+        "torrent": null,
+        "hash": "EDCF895603FA8375A4396A5FA4F5EA9D66BE37D6",
+        "size": "8.54 GB",
+        "size_bytes": 9169755176,
+        "seeders": 152,
+        "leechers": 22,
+        "downloads": null,
+        "date": "13 November 2026",
+        "published": "2026-11-13T00:00:00+00:00",
+        "category": "Highres Movies",
+        "uploader": "Dr4gon.",
+        "imdb": null,
+        "languages": [
+          "english",
+          "italian"
+        ],
+        "files": null,
+        "poster": null,
+        "screenshot": null,
+        "found_on": [
+          "ext"
+        ],
+        "extra": {
+          "file_count": 1
+        }
+      },
+      {
+        "name": "Avengers: Age of Ultron (2015) 2160p 4k BluRay YTS YIFY",
+        "site": "ext",
+        "url": "https://ext.to/avengers-age-of-ultron-2015-2160p-4k-bluray-yts-yify-9558426/",
+        "magnet": "magnet:?xt=urn:btih:528E5AF5BC4924B1261E6B354B974DF1728E6F60&dn=Avengers%3A%20Age%20of%20Ultron%20%282015%29%202160p%204k%20BluRay%20YTS%20YIFY%20%5Bext.to%5D&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337&tr=udp%3A%2F%2Ftracker.leechers-paradise.org%3A6969&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337&tr=udp%3A%2F%2Fexplodie.org%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce&tr=udp%3A%2F%2Fp4p.arenabg.com%3A1337%2Fannounce&tr=udp%3A%2F%2Fopen.demonii.com%3A1337%2Fannounce&tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&tr=udp%3A%2F%2Ftracker.t-1.org%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker.plx.im%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker2.dler.org%3A80%2Fannounce&tr=udp%3A%2F%2Fopen.demonoid.ch%3A6969%2Fannounce",
+        "torrent": null,
+        "hash": "528E5AF5BC4924B1261E6B354B974DF1728E6F60",
+        "size": "6.49 GB",
+        "size_bytes": 6968584437,
+        "seeders": 150,
+        "leechers": 59,
+        "downloads": null,
+        "date": "12 April 2022",
+        "published": "2022-04-12T00:00:00+00:00",
+        "category": "UltraHD",
+        "uploader": "YTS",
+        "imdb": null,
+        "languages": [],
+        "files": null,
+        "poster": null,
+        "screenshot": null,
+        "found_on": [
+          "ext"
+        ],
+        "extra": {
+          "file_count": 3
+        }
+      },
+      {
+        "name": "Avengers Endgame: Encore (2019) (1080p DSNP WEB-DL x265 10bit EAC3 Atmos 5.1 Silence)",
+        "site": "ext",
+        "url": "https://ext.to/avengers-endgame-encore-2019-1080p-dsnp-web-dl-x265-10bit-eac3-atmos-5-1-silence-23854436/",
+        "magnet": "magnet:?xt=urn:btih:986739814F616998AE38857284405846A8AAA6EF&dn=Avengers%20Endgame%3A%20Encore%20%282019%29%20%281080p%20DSNP%20WEB-DL%20x265%2010bit%20EAC3%20Atmos%205.1%20Silence%29%20%5Bext.to%5D&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337&tr=udp%3A%2F%2Ftracker.leechers-paradise.org%3A6969&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337&tr=udp%3A%2F%2Fexplodie.org%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce&tr=udp%3A%2F%2Fp4p.arenabg.com%3A1337%2Fannounce&tr=udp%3A%2F%2Fopen.demonii.com%3A1337%2Fannounce&tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&tr=udp%3A%2F%2Ftracker.t-1.org%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker.plx.im%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker2.dler.org%3A80%2Fannounce&tr=udp%3A%2F%2Fopen.demonoid.ch%3A6969%2Fannounce",
+        "torrent": null,
+        "hash": "986739814F616998AE38857284405846A8AAA6EF",
+        "size": "7.84 GB",
+        "size_bytes": 8418135900,
+        "seeders": 145,
+        "leechers": 15,
+        "downloads": null,
+        "date": "24 November 2026",
+        "published": "2026-11-24T00:00:00+00:00",
+        "category": "Highres Movies",
+        "uploader": null,
+        "imdb": null,
+        "languages": [],
+        "files": null,
+        "poster": null,
+        "screenshot": null,
+        "found_on": [
+          "ext"
+        ],
+        "extra": {
+          "file_count": 1
+        }
+      },
+      {
+        "name": "Avengers.Engdame.Encore.2026.MULTi.VF2.1080p.WEB.H264-SUPPLY",
+        "site": "ext",
+        "url": "https://ext.to/avengers-engdame-encore-2026-multi-vf2-1080p-web-h264-supply-23873343/",
+        "magnet": "magnet:?xt=urn:btih:34C5B5448CF4650EDCD448EA5E5315987C873E37&dn=Avengers.Engdame.Encore.2026.MULTi.VF2.1080p.WEB.H264-SUPPLY%20%5Bext.to%5D&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337&tr=udp%3A%2F%2Ftracker.leechers-paradise.org%3A6969&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337&tr=udp%3A%2F%2Fexplodie.org%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce&tr=udp%3A%2F%2Fp4p.arenabg.com%3A1337%2Fannounce&tr=udp%3A%2F%2Fopen.demonii.com%3A1337%2Fannounce&tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&tr=udp%3A%2F%2Ftracker.t-1.org%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker.plx.im%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker2.dler.org%3A80%2Fannounce&tr=udp%3A%2F%2Fopen.demonoid.ch%3A6969%2Fannounce",
+        "torrent": null,
+        "hash": "34C5B5448CF4650EDCD448EA5E5315987C873E37",
+        "size": "9.04 GB",
+        "size_bytes": 9706626088,
+        "seeders": 145,
+        "leechers": 25,
+        "downloads": null,
+        "date": "26 November 2026",
+        "published": "2026-11-26T00:00:00+00:00",
+        "category": "Highres Movies",
+        "uploader": "OxTorrent",
+        "imdb": null,
+        "languages": [
+          "multi"
+        ],
+        "files": null,
+        "poster": null,
+        "screenshot": null,
+        "found_on": [
+          "ext"
+        ],
+        "extra": {
+          "file_count": 1
+        }
+      },
+      {
+        "name": "The Avengers [2012, USA, sci-fi, fantasy, action, adventure, WEB-DL 1080p] [Localized video sequence] Dub + Original Eng + Sub (Rus, Eng)",
+        "site": "ext",
+        "url": "https://ext.to/the-avengers-2012-usa-sci-fi-fantasy-action-adventure-web-dl-1080p-localized-video-sequence-dub-orig-23020879/",
+        "magnet": "magnet:?xt=urn:btih:71B582CDDC2BC4C780FF7EAA6FA7EF4D71BB5F62&dn=The%20Avengers%20%5B2012%2C%20USA%2C%20sci-fi%2C%20fantasy%2C%20action%2C%20adventure%2C%20WEB-DL%201080p%5D%20%5BLocalized%20video%20sequence%5D%20Dub%20%2B%20Original%20Eng%20%2B%20Sub%20%28Rus%2C%20Eng%29%20%5Bext.to%5D&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337&tr=udp%3A%2F%2Ftracker.leechers-paradise.org%3A6969&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337&tr=udp%3A%2F%2Fexplodie.org%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce&tr=udp%3A%2F%2Fp4p.arenabg.com%3A1337%2Fannounce&tr=udp%3A%2F%2Fopen.demonii.com%3A1337%2Fannounce&tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&tr=udp%3A%2F%2Ftracker.t-1.org%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker.plx.im%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker2.dler.org%3A80%2Fannounce&tr=udp%3A%2F%2Fopen.demonoid.ch%3A6969%2Fannounce",
+        "torrent": null,
+        "hash": "71B582CDDC2BC4C780FF7EAA6FA7EF4D71BB5F62",
+        "size": "6.59 GB",
+        "size_bytes": 7075958620,
+        "seeders": 143,
+        "leechers": 8,
+        "downloads": null,
+        "date": "09 May 2023",
+        "published": "2023-05-09T00:00:00+00:00",
+        "category": "Highres Movies",
+        "uploader": "SOFCJ",
+        "imdb": null,
+        "languages": [
+          "english",
+          "russian"
+        ],
+        "files": null,
+        "poster": null,
+        "screenshot": null,
+        "found_on": [
+          "ext"
+        ],
+        "extra": {
+          "file_count": 1
+        }
+      },
+      {
+        "name": "Avengers.Infinity.War.2018.1080p.BluRay.DDP5.1.x265.10bit-GalaxyRG265",
+        "site": "ext",
+        "url": "https://ext.to/avengers-infinity-war-2018-1080p-bluray-ddp5-1-x265-10bit-galaxyrg265-14901691/",
+        "magnet": "magnet:?xt=urn:btih:286CFFDDCFC6238D871433B5F80C0F690DDDF694&dn=Avengers.Infinity.War.2018.1080p.BluRay.DDP5.1.x265.10bit-GalaxyRG265%20%5Bext.to%5D&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337&tr=udp%3A%2F%2Ftracker.leechers-paradise.org%3A6969&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337&tr=udp%3A%2F%2Fexplodie.org%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce&tr=udp%3A%2F%2Fp4p.arenabg.com%3A1337%2Fannounce&tr=udp%3A%2F%2Fopen.demonii.com%3A1337%2Fannounce&tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&tr=udp%3A%2F%2Ftracker.t-1.org%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker.plx.im%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker2.dler.org%3A80%2Fannounce&tr=udp%3A%2F%2Fopen.demonoid.ch%3A6969%2Fannounce",
+        "torrent": null,
+        "hash": "286CFFDDCFC6238D871433B5F80C0F690DDDF694",
+        "size": "3 GB",
+        "size_bytes": 3221225472,
+        "seeders": 139,
+        "leechers": 175,
+        "downloads": null,
+        "date": "05 April 2024",
+        "published": "2024-04-05T00:00:00+00:00",
+        "category": "Highres Movies",
+        "uploader": "TGxGoodies",
+        "imdb": null,
+        "languages": [],
+        "files": null,
+        "poster": null,
+        "screenshot": null,
+        "found_on": [
+          "ext"
+        ],
+        "extra": {
+          "file_count": 4
+        }
+      },
+      {
+        "name": "Avengers Endgame Encore (2026) 1080p WEBRip x265 Multi DDP 5.1 ESub",
+        "site": "ext",
+        "url": "https://ext.to/avengers-endgame-encore-2026-1080p-webrip-x265-multi-ddp-5-1-esub-23722930/",
+        "magnet": "magnet:?xt=urn:btih:F4E707B94325CC388884147113284D029E5F9E1B&dn=Avengers%20Endgame%20Encore%20%282026%29%201080p%20WEBRip%20x265%20Multi%20DDP%205.1%20ESub%20%5Bext.to%5D&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337&tr=udp%3A%2F%2Ftracker.leechers-paradise.org%3A6969&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337&tr=udp%3A%2F%2Fexplodie.org%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce&tr=udp%3A%2F%2Fp4p.arenabg.com%3A1337%2Fannounce&tr=udp%3A%2F%2Fopen.demonii.com%3A1337%2Fannounce&tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&tr=udp%3A%2F%2Ftracker.t-1.org%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker.plx.im%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker2.dler.org%3A80%2Fannounce&tr=udp%3A%2F%2Fopen.demonoid.ch%3A6969%2Fannounce",
+        "torrent": null,
+        "hash": "F4E707B94325CC388884147113284D029E5F9E1B",
+        "size": "3.4 GB",
+        "size_bytes": 3650722201,
+        "seeders": 134,
+        "leechers": 26,
+        "downloads": null,
+        "date": "13 November 2026",
+        "published": "2026-11-13T00:00:00+00:00",
+        "category": "Highres Movies",
+        "uploader": "krishh1337",
+        "imdb": null,
+        "languages": [
+          "multi"
+        ],
+        "files": null,
+        "poster": null,
+        "screenshot": null,
+        "found_on": [
+          "ext"
+        ],
+        "extra": {
+          "file_count": 1
+        }
+      },
+      {
+        "name": "Avengers Endgame Encore (2026) HQ HDRip - 1080p - x264 - [Tam + Tel + Hin + Eng] - (DD+5.1 - 192Kbps) - 5.5GB - ESub",
+        "site": "ext",
+        "url": "https://ext.to/avengers-endgame-encore-2026-hq-hdrip-1080p-x264-tam-tel-hin-eng-dd-5-1-192kbps-5-5gb-esub-23721586/",
+        "magnet": "magnet:?xt=urn:btih:71BEEF962B6525A83B3B7A625048798D46C45F70&dn=Avengers%20Endgame%20Encore%20%282026%29%20HQ%20HDRip%20-%201080p%20-%20x264%20-%20%5BTam%20%2B%20Tel%20%2B%20Hin%20%2B%20Eng%5D%20-%20%28DD%2B5.1%20-%20192Kbps%29%20-%205.5GB%20-%20ESub%20%5Bext.to%5D&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337&tr=udp%3A%2F%2Ftracker.leechers-paradise.org%3A6969&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337&tr=udp%3A%2F%2Fexplodie.org%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce&tr=udp%3A%2F%2Fp4p.arenabg.com%3A1337%2Fannounce&tr=udp%3A%2F%2Fopen.demonii.com%3A1337%2Fannounce&tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&tr=udp%3A%2F%2Ftracker.t-1.org%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker.plx.im%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker2.dler.org%3A80%2Fannounce&tr=udp%3A%2F%2Fopen.demonoid.ch%3A6969%2Fannounce",
+        "torrent": null,
+        "hash": "71BEEF962B6525A83B3B7A625048798D46C45F70",
+        "size": "5.61 GB",
+        "size_bytes": 6023691632,
+        "seeders": 131,
+        "leechers": 14,
+        "downloads": null,
+        "date": "13 November 2026",
+        "published": "2026-11-13T00:00:00+00:00",
+        "category": "Highres Movies",
+        "uploader": "DHT",
+        "imdb": null,
+        "languages": [
+          "english",
+          "hindi",
+          "tamil",
+          "telugu"
+        ],
+        "files": null,
+        "poster": null,
+        "screenshot": null,
+        "found_on": [
+          "ext"
+        ],
+        "extra": {
+          "file_count": 1
+        }
+      },
+      {
+        "name": "Avengers: Endgame Encore (2026)(CZ/EN)[2160p][HDR10+/DV][HEVC]",
+        "site": "ext",
+        "url": "https://ext.to/avengers-endgame-encore-2026-cz-en-2160p-hdr10-dv-hevc-23734988/",
+        "magnet": "magnet:?xt=urn:btih:6D24A49564098113143B215DB54547A23E6C1C8D&dn=Avengers%3A%20Endgame%20Encore%20%282026%29%28CZ%2FEN%29%5B2160p%5D%5BHDR10%2B%2FDV%5D%5BHEVC%5D%20%5Bext.to%5D&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337&tr=udp%3A%2F%2Ftracker.leechers-paradise.org%3A6969&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337&tr=udp%3A%2F%2Fexplodie.org%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce&tr=udp%3A%2F%2Fp4p.arenabg.com%3A1337%2Fannounce&tr=udp%3A%2F%2Fopen.demonii.com%3A1337%2Fannounce&tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&tr=udp%3A%2F%2Ftracker.t-1.org%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker.plx.im%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker2.dler.org%3A80%2Fannounce&tr=udp%3A%2F%2Fopen.demonoid.ch%3A6969%2Fannounce",
+        "torrent": null,
+        "hash": "6D24A49564098113143B215DB54547A23E6C1C8D",
+        "size": "18.9 GB",
+        "size_bytes": 20293720473,
+        "seeders": 124,
+        "leechers": 32,
+        "downloads": null,
+        "date": "14 November 2026",
+        "published": "2026-11-14T00:00:00+00:00",
+        "category": "UltraHD",
+        "uploader": "SkTorrent",
+        "imdb": null,
+        "languages": [],
+        "files": null,
+        "poster": null,
+        "screenshot": null,
+        "found_on": [
+          "ext"
+        ],
+        "extra": {
+          "file_count": 1
+        }
+      },
+      {
+        "name": "Avengers Endgame Encore (2026) HQ HDRip - 1080p - x264 - [Tam + Tel + Hin + Eng] - (DD+5.1 - 192Kbps) - 3.3GB - ESub",
+        "site": "ext",
+        "url": "https://ext.to/avengers-endgame-encore-2026-hq-hdrip-1080p-x264-tam-tel-hin-eng-dd-5-1-192kbps-3-3gb-esub-23722111/",
+        "magnet": "magnet:?xt=urn:btih:F68FACE8A828611C70C0CB0581B08804B971B512&dn=Avengers%20Endgame%20Encore%20%282026%29%20HQ%20HDRip%20-%201080p%20-%20x264%20-%20%5BTam%20%2B%20Tel%20%2B%20Hin%20%2B%20Eng%5D%20-%20%28DD%2B5.1%20-%20192Kbps%29%20-%203.3GB%20-%20ESub%20%5Bext.to%5D&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337&tr=udp%3A%2F%2Ftracker.leechers-paradise.org%3A6969&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337&tr=udp%3A%2F%2Fexplodie.org%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce&tr=udp%3A%2F%2Fp4p.arenabg.com%3A1337%2Fannounce&tr=udp%3A%2F%2Fopen.demonii.com%3A1337%2Fannounce&tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&tr=udp%3A%2F%2Ftracker.t-1.org%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker.plx.im%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker2.dler.org%3A80%2Fannounce&tr=udp%3A%2F%2Fopen.demonoid.ch%3A6969%2Fannounce",
+        "torrent": null,
+        "hash": "F68FACE8A828611C70C0CB0581B08804B971B512",
+        "size": "3.57 GB",
+        "size_bytes": 3833258311,
+        "seeders": 123,
+        "leechers": 16,
+        "downloads": null,
+        "date": "13 November 2026",
+        "published": "2026-11-13T00:00:00+00:00",
+        "category": "Highres Movies",
+        "uploader": "DHT",
+        "imdb": null,
+        "languages": [
+          "english",
+          "hindi",
+          "tamil",
+          "telugu"
+        ],
+        "files": null,
+        "poster": null,
+        "screenshot": null,
+        "found_on": [
+          "ext"
+        ],
+        "extra": {
+          "file_count": 1
+        }
+      },
+      {
+        "name": "Avengers.Age.of.Ultron.2015.1080p.BluRay.DDP5.1.x265.10bit-GalaxyRG265",
+        "site": "ext",
+        "url": "https://ext.to/avengers-age-of-ultron-2015-1080p-bluray-ddp5-1-x265-10bit-galaxyrg265-14874086/",
+        "magnet": "magnet:?xt=urn:btih:EA2283190846931F89A1E9B490B8E2F9CF4D597E&dn=Avengers.Age.of.Ultron.2015.1080p.BluRay.DDP5.1.x265.10bit-GalaxyRG265%20%5Bext.to%5D&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337&tr=udp%3A%2F%2Ftracker.leechers-paradise.org%3A6969&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337&tr=udp%3A%2F%2Fexplodie.org%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce&tr=udp%3A%2F%2Fp4p.arenabg.com%3A1337%2Fannounce&tr=udp%3A%2F%2Fopen.demonii.com%3A1337%2Fannounce&tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&tr=udp%3A%2F%2Ftracker.t-1.org%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker.plx.im%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker2.dler.org%3A80%2Fannounce&tr=udp%3A%2F%2Fopen.demonoid.ch%3A6969%2Fannounce",
+        "torrent": null,
+        "hash": "EA2283190846931F89A1E9B490B8E2F9CF4D597E",
+        "size": "2.9 GB",
+        "size_bytes": 3113851289,
+        "seeders": 120,
+        "leechers": 39,
+        "downloads": null,
+        "date": "23 March 2024",
+        "published": "2024-03-23T00:00:00+00:00",
+        "category": "Highres Movies",
+        "uploader": "TGxGoodies",
+        "imdb": null,
+        "languages": [],
+        "files": null,
+        "poster": null,
+        "screenshot": null,
+        "found_on": [
+          "ext"
+        ],
+        "extra": {
+          "file_count": 4
+        }
+      },
+      {
+        "name": "Avengers Infinity War 2018 2160p UHD BDRip HEVC 10bit DV HDR TrueHD.7.1 Atmos MUSHR00M",
+        "site": "ext",
+        "url": "https://ext.to/avengers-infinity-war-2018-2160p-uhd-bdrip-hevc-10bit-dv-hdr-truehd-7-1-atmos-mushr00m-20665862/",
+        "magnet": "magnet:?xt=urn:btih:8742E8D33A59557D9898C0B0AF52E0440902631B&dn=Avengers%20Infinity%20War%202018%202160p%20UHD%20BDRip%20HEVC%2010bit%20DV%20HDR%20TrueHD.7.1%20Atmos%20MUSHR00M%20%5Bext.to%5D&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337&tr=udp%3A%2F%2Ftracker.leechers-paradise.org%3A6969&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337&tr=udp%3A%2F%2Fexplodie.org%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce&tr=udp%3A%2F%2Fp4p.arenabg.com%3A1337%2Fannounce&tr=udp%3A%2F%2Fopen.demonii.com%3A1337%2Fannounce&tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&tr=udp%3A%2F%2Ftracker.t-1.org%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker.plx.im%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker2.dler.org%3A80%2Fannounce&tr=udp%3A%2F%2Fopen.demonoid.ch%3A6969%2Fannounce",
+        "torrent": null,
+        "hash": "8742E8D33A59557D9898C0B0AF52E0440902631B",
+        "size": "27.58 GB",
+        "size_bytes": 29613799505,
+        "seeders": 119,
+        "leechers": 74,
+        "downloads": null,
+        "date": "17 July 2026",
+        "published": "2026-07-17T00:00:00+00:00",
+        "category": "UltraHD",
+        "uploader": null,
+        "imdb": null,
+        "languages": [],
+        "files": null,
+        "poster": null,
+        "screenshot": null,
+        "found_on": [
+          "ext"
+        ],
+        "extra": {
+          "file_count": 1
+        }
+      },
+      {
+        "name": "Marvels Avengers-Black Panthers Quest S05E16 480p x264-mSD [eztv]",
+        "site": "ext",
+        "url": "https://ext.to/marvels-avengers-black-panthers-quest-s05e16-480p-x264-msd-eztv-148116/",
+        "magnet": "magnet:?xt=urn:btih:4087668746361037A6D4AF1E0432CE6F164724C9&dn=Marvels%20Avengers-Black%20Panthers%20Quest%20S05E16%20480p%20x264-mSD%20%5Beztv%5D%20%5Bext.to%5D&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337&tr=udp%3A%2F%2Ftracker.leechers-paradise.org%3A6969&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337&tr=udp%3A%2F%2Fexplodie.org%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce&tr=udp%3A%2F%2Fp4p.arenabg.com%3A1337%2Fannounce&tr=udp%3A%2F%2Fopen.demonii.com%3A1337%2Fannounce&tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&tr=udp%3A%2F%2Ftracker.t-1.org%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker.plx.im%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker2.dler.org%3A80%2Fannounce&tr=udp%3A%2F%2Fopen.demonoid.ch%3A6969%2Fannounce",
+        "torrent": null,
+        "hash": "4087668746361037A6D4AF1E0432CE6F164724C9",
+        "size": "62.41 MB",
+        "size_bytes": 65441628,
+        "seeders": 119,
+        "leechers": 12,
+        "downloads": null,
+        "date": "14 January 2019",
+        "published": "2019-01-14T00:00:00+00:00",
+        "category": "Episodes SD",
+        "uploader": "EZTVag",
+        "imdb": null,
+        "languages": [],
+        "files": null,
+        "poster": null,
+        "screenshot": null,
+        "found_on": [
+          "ext"
+        ],
+        "extra": {
+          "file_count": 1
+        }
+      },
+      {
+        "name": "Avengers: Age of Ultron [2015, USA, sci-fi, action, adventure, WEB-DL 1080p] [Localized video sequence] Dub + AVO (Gavrilov) + Dub Kaz + Dub Ukr + Original Eng + Sub (Rus, Eng)",
+        "site": "ext",
+        "url": "https://ext.to/avengers-age-of-ultron-2015-usa-sci-fi-action-adventure-web-dl-1080p-localized-video-sequence-dub-av-22985167/",
+        "magnet": "magnet:?xt=urn:btih:B8D347FE9AE4D6272B5491C556C3786033C43CBB&dn=Avengers%3A%20Age%20of%20Ultron%20%5B2015%2C%20USA%2C%20sci-fi%2C%20action%2C%20adventure%2C%20WEB-DL%201080p%5D%20%5BLocalized%20video%20sequence%5D%20Dub%20%2B%20AVO%20%28Gavrilov%29%20%2B%20Dub%20Kaz%20%2B%20Dub%20Ukr%20%2B%20Original%20Eng%20%2B%20Sub%20%28Rus%2C%20Eng%29%20%5Bext.to%5D&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337&tr=udp%3A%2F%2Ftracker.leechers-paradise.org%3A6969&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337&tr=udp%3A%2F%2Fexplodie.org%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce&tr=udp%3A%2F%2Fp4p.arenabg.com%3A1337%2Fannounce&tr=udp%3A%2F%2Fopen.demonii.com%3A1337%2Fannounce&tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&tr=udp%3A%2F%2Ftracker.t-1.org%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker.plx.im%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker2.dler.org%3A80%2Fannounce&tr=udp%3A%2F%2Fopen.demonoid.ch%3A6969%2Fannounce",
+        "torrent": null,
+        "hash": "B8D347FE9AE4D6272B5491C556C3786033C43CBB",
+        "size": "8.98 GB",
+        "size_bytes": 9642201579,
+        "seeders": 110,
+        "leechers": 5,
+        "downloads": null,
+        "date": "28 February 2023",
+        "published": "2023-02-28T00:00:00+00:00",
+        "category": "Highres Movies",
+        "uploader": "-JokeR-",
+        "imdb": null,
+        "languages": [
+          "english",
+          "russian"
+        ],
+        "files": null,
+        "poster": null,
+        "screenshot": null,
+        "found_on": [
+          "ext"
+        ],
+        "extra": {
+          "file_count": 1
+        }
+      },
+      {
+        "name": "Avengers Age of Ultron 2015 Multi UHD 2160p Blu-Ray x265 HDR ATMOS 7 1-DTOne",
+        "site": "ext",
+        "url": "https://ext.to/avengers-age-of-ultron-2015-multi-uhd-2160p-blu-ray-x265-hdr-atmos-7-1-dtone-123922/",
+        "magnet": "magnet:?xt=urn:btih:33502585F5B4FE037BACAC45C716BCCD935AF88C&dn=Avengers%20Age%20of%20Ultron%202015%20Multi%20UHD%202160p%20Blu-Ray%20x265%20HDR%20ATMOS%207%201-DTOne%20%5Bext.to%5D&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337&tr=udp%3A%2F%2Ftracker.leechers-paradise.org%3A6969&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337&tr=udp%3A%2F%2Fexplodie.org%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce&tr=udp%3A%2F%2Fp4p.arenabg.com%3A1337%2Fannounce&tr=udp%3A%2F%2Fopen.demonii.com%3A1337%2Fannounce&tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&tr=udp%3A%2F%2Ftracker.t-1.org%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker.plx.im%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker2.dler.org%3A80%2Fannounce&tr=udp%3A%2F%2Fopen.demonoid.ch%3A6969%2Fannounce",
+        "torrent": null,
+        "hash": "33502585F5B4FE037BACAC45C716BCCD935AF88C",
+        "size": "14.88 GB",
+        "size_bytes": 15977278341,
+        "seeders": 105,
+        "leechers": 51,
+        "downloads": null,
+        "date": "30 December 2018",
+        "published": "2018-12-30T00:00:00+00:00",
+        "category": "UltraHD",
+        "uploader": "SaM",
+        "imdb": null,
+        "languages": [
+          "multi"
+        ],
+        "files": null,
+        "poster": null,
+        "screenshot": null,
+        "found_on": [
+          "ext"
+        ],
+        "extra": {
+          "file_count": 4
+        }
+      },
+      {
+        "name": "Avengers.Endgame.2019.1080p.BluRay.DDP5.1.x265.10bit-GalaxyRG265",
+        "site": "ext",
+        "url": "https://ext.to/avengers-endgame-2019-1080p-bluray-ddp5-1-x265-10bit-galaxyrg265-14903477/",
+        "magnet": "magnet:?xt=urn:btih:FFB32813478A2F7124E0B5401B87D59EED41F6E7&dn=Avengers.Endgame.2019.1080p.BluRay.DDP5.1.x265.10bit-GalaxyRG265%20%5Bext.to%5D&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337&tr=udp%3A%2F%2Ftracker.leechers-paradise.org%3A6969&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337&tr=udp%3A%2F%2Fexplodie.org%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce&tr=udp%3A%2F%2Fp4p.arenabg.com%3A1337%2Fannounce&tr=udp%3A%2F%2Fopen.demonii.com%3A1337%2Fannounce&tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&tr=udp%3A%2F%2Ftracker.t-1.org%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker.plx.im%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker2.dler.org%3A80%2Fannounce&tr=udp%3A%2F%2Fopen.demonoid.ch%3A6969%2Fannounce",
+        "torrent": null,
+        "hash": "FFB32813478A2F7124E0B5401B87D59EED41F6E7",
+        "size": "3 GB",
+        "size_bytes": 3221225472,
+        "seeders": 97,
+        "leechers": 34,
+        "downloads": null,
+        "date": "06 April 2024",
+        "published": "2024-04-06T00:00:00+00:00",
+        "category": "Highres Movies",
+        "uploader": "TGxGoodies",
+        "imdb": null,
+        "languages": [],
+        "files": null,
+        "poster": null,
+        "screenshot": null,
+        "found_on": [
+          "ext"
+        ],
+        "extra": {
+          "file_count": 4
+        }
+      },
+      {
+        "name": "What.If.2021.S03E01.E.se.Hulk.avesse.combattuto.contro.i.Mech.Avengers.ITA.ENG.1080p.DSNP.WEB-DL.DDP5.1.H.264-MeM.GP.mkv",
+        "site": "ext",
+        "url": "https://ext.to/what-if-2021-s03e01-e-se-hulk-avesse-combattuto-contro-i-mech-avengers-ita-eng-1080p-dsnp-web-dl-ddp-15342431/",
+        "magnet": "magnet:?xt=urn:btih:3C476A6AD7B84CC272A6DE9F037EE707CCDE82EC&dn=What.If.2021.S03E01.E.se.Hulk.avesse.combattuto.contro.i.Mech.Avengers.ITA.ENG.1080p.DSNP.WEB-DL.DDP5.1.H.264-MeM.GP.mkv%20%5Bext.to%5D&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337&tr=udp%3A%2F%2Ftracker.leechers-paradise.org%3A6969&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337&tr=udp%3A%2F%2Fexplodie.org%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce&tr=udp%3A%2F%2Fp4p.arenabg.com%3A1337%2Fannounce&tr=udp%3A%2F%2Fopen.demonii.com%3A1337%2Fannounce&tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&tr=udp%3A%2F%2Ftracker.t-1.org%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker.plx.im%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker2.dler.org%3A80%2Fannounce&tr=udp%3A%2F%2Fopen.demonoid.ch%3A6969%2Fannounce",
+        "torrent": null,
+        "hash": "3C476A6AD7B84CC272A6DE9F037EE707CCDE82EC",
+        "size": "1.2 GB",
+        "size_bytes": 1288490188,
+        "seeders": 97,
+        "leechers": 18,
+        "downloads": null,
+        "date": "22 December 2024",
+        "published": "2024-12-22T00:00:00+00:00",
+        "category": "Episodes HD",
+        "uploader": "ppb1",
+        "imdb": null,
+        "languages": [
+          "english",
+          "italian"
+        ],
+        "files": null,
+        "poster": null,
+        "screenshot": null,
+        "found_on": [
+          "ext"
+        ],
+        "extra": {
+          "file_count": 1
+        }
+      },
+      {
+        "name": "Avengers Endgame 2019 2160p BluRay REMUX HEVC DTS-HD MA TrueHD 7 1 Atmos-FGT",
+        "site": "ext",
+        "url": "https://ext.to/avengers-endgame-2019-2160p-bluray-remux-hevc-dts-hd-ma-truehd-7-1-atmos-fgt-349379/",
+        "magnet": "magnet:?xt=urn:btih:E1430FEDFEE75DCC031D8E7314CB969CF4B71F1A&dn=Avengers%20Endgame%202019%202160p%20BluRay%20REMUX%20HEVC%20DTS-HD%20MA%20TrueHD%207%201%20Atmos-FGT%20%5Bext.to%5D&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337&tr=udp%3A%2F%2Ftracker.leechers-paradise.org%3A6969&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337&tr=udp%3A%2F%2Fexplodie.org%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce&tr=udp%3A%2F%2Fp4p.arenabg.com%3A1337%2Fannounce&tr=udp%3A%2F%2Fopen.demonii.com%3A1337%2Fannounce&tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&tr=udp%3A%2F%2Ftracker.t-1.org%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker.plx.im%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker2.dler.org%3A80%2Fannounce&tr=udp%3A%2F%2Fopen.demonoid.ch%3A6969%2Fannounce",
+        "torrent": null,
+        "hash": "E1430FEDFEE75DCC031D8E7314CB969CF4B71F1A",
+        "size": "61.38 GB",
+        "size_bytes": 65906273157,
+        "seeders": 95,
+        "leechers": 28,
+        "downloads": null,
+        "date": "02 August 2019",
+        "published": "2019-08-02T00:00:00+00:00",
+        "category": "UltraHD",
+        "uploader": "MrStark",
+        "imdb": null,
+        "languages": [],
+        "files": null,
+        "poster": null,
+        "screenshot": null,
+        "found_on": [
+          "ext"
+        ],
+        "extra": {
+          "file_count": 2
+        }
+      },
+      {
+        "name": "Marvels Avengers-Black Panthers Quest S05E22 WEB x264-TBS [eztv]",
+        "site": "ext",
+        "url": "https://ext.to/marvels-avengers-black-panthers-quest-s05e22-web-x264-tbs-eztv-189624/",
+        "magnet": "magnet:?xt=urn:btih:7E22A1D34FD1AC1A1B41D8544C9AB4610CB9902E&dn=Marvels%20Avengers-Black%20Panthers%20Quest%20S05E22%20WEB%20x264-TBS%20%5Beztv%5D%20%5Bext.to%5D&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337&tr=udp%3A%2F%2Ftracker.leechers-paradise.org%3A6969&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337&tr=udp%3A%2F%2Fexplodie.org%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce&tr=udp%3A%2F%2Fp4p.arenabg.com%3A1337%2Fannounce&tr=udp%3A%2F%2Fopen.demonii.com%3A1337%2Fannounce&tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&tr=udp%3A%2F%2Ftracker.t-1.org%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker.plx.im%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker2.dler.org%3A80%2Fannounce&tr=udp%3A%2F%2Fopen.demonoid.ch%3A6969%2Fannounce",
+        "torrent": null,
+        "hash": "7E22A1D34FD1AC1A1B41D8544C9AB4610CB9902E",
+        "size": "179.15 MB",
+        "size_bytes": 187852390,
+        "seeders": 94,
+        "leechers": 20,
+        "downloads": null,
+        "date": "24 February 2019",
+        "published": "2019-02-24T00:00:00+00:00",
+        "category": "Episodes SD",
+        "uploader": "EZTVag",
+        "imdb": null,
+        "languages": [],
+        "files": null,
+        "poster": null,
+        "screenshot": null,
+        "found_on": [
+          "ext"
+        ],
+        "extra": {
+          "file_count": 1
+        }
+      },
+      {
+        "name": "Avengers Endgame 2019 1080p BluRay HDR10 x265-GeneMige",
+        "site": "ext",
+        "url": "https://ext.to/avengers-endgame-2019-1080p-bluray-hdr10-x265-genemige-20612732/",
+        "magnet": "magnet:?xt=urn:btih:3BE6107ED68AEB57414CC5F6487C660142C4D27C&dn=Avengers%20Endgame%202019%201080p%20BluRay%20HDR10%20x265-GeneMige%20%5Bext.to%5D&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337&tr=udp%3A%2F%2Ftracker.leechers-paradise.org%3A6969&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337&tr=udp%3A%2F%2Fexplodie.org%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce&tr=udp%3A%2F%2Fp4p.arenabg.com%3A1337%2Fannounce&tr=udp%3A%2F%2Fopen.demonii.com%3A1337%2Fannounce&tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&tr=udp%3A%2F%2Ftracker.t-1.org%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker.plx.im%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker2.dler.org%3A80%2Fannounce&tr=udp%3A%2F%2Fopen.demonoid.ch%3A6969%2Fannounce",
+        "torrent": null,
+        "hash": "3BE6107ED68AEB57414CC5F6487C660142C4D27C",
+        "size": "2.43 GB",
+        "size_bytes": 2609192632,
+        "seeders": 94,
+        "leechers": 124,
+        "downloads": null,
+        "date": "24 June 2026",
+        "published": "2026-06-24T00:00:00+00:00",
+        "category": "Highres Movies",
+        "uploader": "TvTeam",
+        "imdb": null,
+        "languages": [],
+        "files": null,
+        "poster": null,
+        "screenshot": null,
+        "found_on": [
+          "ext"
+        ],
+        "extra": {
+          "file_count": 3
+        }
+      },
+      {
+        "name": "Avengers Endgame 2019 2160p UHD BDRip HEVC 10bit DV HDR TrueHD.7.1 Atmos MUSHR00M",
+        "site": "ext",
+        "url": "https://ext.to/avengers-endgame-2019-2160p-uhd-bdrip-hevc-10bit-dv-hdr-truehd-7-1-atmos-mushr00m-20668141/",
+        "magnet": "magnet:?xt=urn:btih:D7A192C972C577877F2ECDD8086FAC122CB78DEB&dn=Avengers%20Endgame%202019%202160p%20UHD%20BDRip%20HEVC%2010bit%20DV%20HDR%20TrueHD.7.1%20Atmos%20MUSHR00M%20%5Bext.to%5D&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337&tr=udp%3A%2F%2Ftracker.leechers-paradise.org%3A6969&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337&tr=udp%3A%2F%2Fexplodie.org%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce&tr=udp%3A%2F%2Fp4p.arenabg.com%3A1337%2Fannounce&tr=udp%3A%2F%2Fopen.demonii.com%3A1337%2Fannounce&tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&tr=udp%3A%2F%2Ftracker.t-1.org%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker.plx.im%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker2.dler.org%3A80%2Fannounce&tr=udp%3A%2F%2Fopen.demonoid.ch%3A6969%2Fannounce",
+        "torrent": null,
+        "hash": "D7A192C972C577877F2ECDD8086FAC122CB78DEB",
+        "size": "31.23 GB",
+        "size_bytes": 33532957163,
+        "seeders": 88,
+        "leechers": 25,
+        "downloads": null,
+        "date": "18 July 2026",
+        "published": "2026-07-18T00:00:00+00:00",
+        "category": "UltraHD",
+        "uploader": null,
+        "imdb": null,
+        "languages": [],
+        "files": null,
+        "poster": null,
+        "screenshot": null,
+        "found_on": [
+          "ext"
+        ],
+        "extra": {
+          "file_count": 1
+        }
+      },
+      {
+        "name": "Avengers.Endgame.2019.TRUEFRENCH.BDRip.XviD-EXTREME",
+        "site": "ext",
+        "url": "https://ext.to/avengers-endgame-2019-truefrench-bdrip-xvid-extreme-18008536/",
+        "magnet": "magnet:?xt=urn:btih:0F728DB6C78807C6B40194BE1740383A313D9608&dn=Avengers.Endgame.2019.TRUEFRENCH.BDRip.XviD-EXTREME%20%5Bext.to%5D&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337&tr=udp%3A%2F%2Ftracker.leechers-paradise.org%3A6969&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337&tr=udp%3A%2F%2Fexplodie.org%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce&tr=udp%3A%2F%2Fp4p.arenabg.com%3A1337%2Fannounce&tr=udp%3A%2F%2Fopen.demonii.com%3A1337%2Fannounce&tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&tr=udp%3A%2F%2Ftracker.t-1.org%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker.plx.im%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker2.dler.org%3A80%2Fannounce&tr=udp%3A%2F%2Fopen.demonoid.ch%3A6969%2Fannounce",
+        "torrent": null,
+        "hash": "0F728DB6C78807C6B40194BE1740383A313D9608",
+        "size": "1.37 GB",
+        "size_bytes": 1471026298,
+        "seeders": 88,
+        "leechers": 24,
+        "downloads": null,
+        "date": "24 December 2019",
+        "published": "2019-12-24T00:00:00+00:00",
+        "category": "Dubbed Movies",
+        "uploader": "OxTorrent",
+        "imdb": null,
+        "languages": [
+          "french"
+        ],
+        "files": null,
+        "poster": null,
+        "screenshot": null,
+        "found_on": [
+          "ext"
+        ],
+        "extra": {
+          "file_count": 1
+        }
+      },
+      {
+        "name": "Avengers.Engdame.Encore.2026.MULTi.VF2.HDR.DV.2160p.WEB.H265-SUPPLY",
+        "site": "ext",
+        "url": "https://ext.to/avengers-engdame-encore-2026-multi-vf2-hdr-dv-2160p-web-h265-supply-23873345/",
+        "magnet": "magnet:?xt=urn:btih:02171EBBFE6919FDE34F64CB24FA51077A0AFE6F&dn=Avengers.Engdame.Encore.2026.MULTi.VF2.HDR.DV.2160p.WEB.H265-SUPPLY%20%5Bext.to%5D&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337&tr=udp%3A%2F%2Ftracker.leechers-paradise.org%3A6969&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337&tr=udp%3A%2F%2Fexplodie.org%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce&tr=udp%3A%2F%2Fp4p.arenabg.com%3A1337%2Fannounce&tr=udp%3A%2F%2Fopen.demonii.com%3A1337%2Fannounce&tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&tr=udp%3A%2F%2Ftracker.t-1.org%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker.plx.im%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker2.dler.org%3A80%2Fannounce&tr=udp%3A%2F%2Fopen.demonoid.ch%3A6969%2Fannounce",
+        "torrent": null,
+        "hash": "02171EBBFE6919FDE34F64CB24FA51077A0AFE6F",
+        "size": "19.39 GB",
+        "size_bytes": 20819853967,
+        "seeders": 85,
+        "leechers": 37,
+        "downloads": null,
+        "date": "26 November 2026",
+        "published": "2026-11-26T00:00:00+00:00",
+        "category": "UltraHD",
+        "uploader": "OxTorrent",
+        "imdb": null,
+        "languages": [
+          "multi"
+        ],
+        "files": null,
+        "poster": null,
+        "screenshot": null,
+        "found_on": [
+          "ext"
+        ],
+        "extra": {
+          "file_count": 1
+        }
+      },
+      {
+        "name": "The Avengers 2012 1080p BluRay REMUX AVC DTS-HD-MA 7 1-UnKn0wn",
+        "site": "ext",
+        "url": "https://ext.to/the-avengers-2012-1080p-bluray-remux-avc-dts-hd-ma-7-1-unkn0wn-16179975/",
+        "magnet": "magnet:?xt=urn:btih:DDBAA6363E523647153090CC97C70D75D21E2D75&dn=The%20Avengers%202012%201080p%20BluRay%20REMUX%20AVC%20DTS-HD-MA%207%201-UnKn0wn%20%5Bext.to%5D&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337&tr=udp%3A%2F%2Ftracker.leechers-paradise.org%3A6969&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337&tr=udp%3A%2F%2Fexplodie.org%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce&tr=udp%3A%2F%2Fp4p.arenabg.com%3A1337%2Fannounce&tr=udp%3A%2F%2Fopen.demonii.com%3A1337%2Fannounce&tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&tr=udp%3A%2F%2Ftracker.t-1.org%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker.plx.im%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker2.dler.org%3A80%2Fannounce&tr=udp%3A%2F%2Fopen.demonoid.ch%3A6969%2Fannounce",
+        "torrent": null,
+        "hash": "DDBAA6363E523647153090CC97C70D75D21E2D75",
+        "size": "30.35 GB",
+        "size_bytes": 32588064358,
+        "seeders": 83,
+        "leechers": 16,
+        "downloads": null,
+        "date": "23 June 2025",
+        "published": "2025-06-23T00:00:00+00:00",
+        "category": "Highres Movies",
+        "uploader": "TvTeam",
+        "imdb": null,
+        "languages": [],
+        "files": null,
+        "poster": null,
+        "screenshot": null,
+        "found_on": [
+          "ext"
+        ],
+        "extra": {
+          "file_count": 4
+        }
+      },
+      {
+        "name": "The Avengers 2012 720p BRrip X264 - 1GB - YIFY",
+        "site": "ext",
+        "url": "https://ext.to/the-avengers-2012-720p-bluray-yts-yify-1017256/",
+        "magnet": "magnet:?xt=urn:btih:0BBCA7584749D4E741747E32E6EB588AEA03E40F&dn=The%20Avengers%202012%20720p%20BRrip%20X264%20-%201GB%20-%20YIFY%20%5Bext.to%5D&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337&tr=udp%3A%2F%2Ftracker.leechers-paradise.org%3A6969&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337&tr=udp%3A%2F%2Fexplodie.org%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce&tr=udp%3A%2F%2Fp4p.arenabg.com%3A1337%2Fannounce&tr=udp%3A%2F%2Fopen.demonii.com%3A1337%2Fannounce&tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&tr=udp%3A%2F%2Ftracker.t-1.org%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker.plx.im%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker2.dler.org%3A80%2Fannounce&tr=udp%3A%2F%2Fopen.demonoid.ch%3A6969%2Fannounce",
+        "torrent": null,
+        "hash": "0BBCA7584749D4E741747E32E6EB588AEA03E40F",
+        "size": "1023.45 MB",
+        "size_bytes": 1073165107,
+        "seeders": 81,
+        "leechers": 34,
+        "downloads": null,
+        "date": "01 November 2015",
+        "published": "2015-11-01T00:00:00+00:00",
+        "category": "Highres Movies",
+        "uploader": "HDCaM",
+        "imdb": null,
+        "languages": [],
+        "files": null,
+        "poster": null,
+        "screenshot": null,
+        "found_on": [
+          "ext"
+        ],
+        "extra": {
+          "file_count": 2
+        }
+      },
+      {
+        "name": "Avengers Infinity War 2018 IMAX Hybrid 1080p Repack BluRay DDP7 1 x264-Zoro",
+        "site": "ext",
+        "url": "https://ext.to/avengers-infinity-war-2018-imax-hybrid-1080p-repack-bluray-ddp7-1-x264-zoro-16117236/",
+        "magnet": "magnet:?xt=urn:btih:1A49268B3D53BEBD7839A03F0093FCFAA082DE43&dn=Avengers%20Infinity%20War%202018%20IMAX%20Hybrid%201080p%20Repack%20BluRay%20DDP7%201%20x264-Zoro%20%5Bext.to%5D&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337&tr=udp%3A%2F%2Ftracker.leechers-paradise.org%3A6969&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337&tr=udp%3A%2F%2Fexplodie.org%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce&tr=udp%3A%2F%2Fp4p.arenabg.com%3A1337%2Fannounce&tr=udp%3A%2F%2Fopen.demonii.com%3A1337%2Fannounce&tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&tr=udp%3A%2F%2Ftracker.t-1.org%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker.plx.im%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker2.dler.org%3A80%2Fannounce&tr=udp%3A%2F%2Fopen.demonoid.ch%3A6969%2Fannounce",
+        "torrent": null,
+        "hash": "1A49268B3D53BEBD7839A03F0093FCFAA082DE43",
+        "size": "18.03 GB",
+        "size_bytes": 19359565086,
+        "seeders": 80,
+        "leechers": 15,
+        "downloads": null,
+        "date": "25 May 2025",
+        "published": "2025-05-25T00:00:00+00:00",
+        "category": "Highres Movies",
+        "uploader": "TvTeam",
+        "imdb": null,
+        "languages": [],
+        "files": null,
+        "poster": null,
+        "screenshot": null,
+        "found_on": [
+          "ext"
+        ],
+        "extra": {
+          "file_count": 4
+        }
+      },
+      {
+        "name": "Avengers Infinity War 2018 2160p BluRay HEVC TrueHD 7 1 Atmos-FGT",
+        "site": "ext",
+        "url": "https://ext.to/avengers-infinity-war-2018-2160p-bluray-hevc-truehd-7-1-atmos-fgt-123912/",
+        "magnet": "magnet:?xt=urn:btih:B92F3E76AB9E3E42C9B5EF6A22AE99209CEEE1DC&dn=Avengers%20Infinity%20War%202018%202160p%20BluRay%20HEVC%20TrueHD%207%201%20Atmos-FGT%20%5Bext.to%5D&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337&tr=udp%3A%2F%2Ftracker.leechers-paradise.org%3A6969&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337&tr=udp%3A%2F%2Fexplodie.org%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce&tr=udp%3A%2F%2Fp4p.arenabg.com%3A1337%2Fannounce&tr=udp%3A%2F%2Fopen.demonii.com%3A1337%2Fannounce&tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&tr=udp%3A%2F%2Ftracker.t-1.org%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker.plx.im%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker2.dler.org%3A80%2Fannounce&tr=udp%3A%2F%2Fopen.demonoid.ch%3A6969%2Fannounce",
+        "torrent": null,
+        "hash": "B92F3E76AB9E3E42C9B5EF6A22AE99209CEEE1DC",
+        "size": "61.4 GB",
+        "size_bytes": 65927747993,
+        "seeders": 80,
+        "leechers": 40,
+        "downloads": null,
+        "date": "01 January 2019",
+        "published": "2019-01-01T00:00:00+00:00",
+        "category": "Blu-ray Discs",
+        "uploader": "MrStark",
+        "imdb": null,
+        "languages": [],
+        "files": null,
+        "poster": null,
+        "screenshot": null,
+        "found_on": [
+          "ext"
+        ],
+        "extra": {
+          "file_count": 330
+        }
+      },
+      {
+        "name": "Marvels Avengers-Black Panthers Quest S05E23 WEB x264-TBS [eztv]",
+        "site": "ext",
+        "url": "https://ext.to/marvels-avengers-black-panthers-quest-s05e23-web-x264-tbs-eztv-195331/",
+        "magnet": "magnet:?xt=urn:btih:FB6BC5767CB62685233359A495082C40A97C9253&dn=Marvels%20Avengers-Black%20Panthers%20Quest%20S05E23%20WEB%20x264-TBS%20%5Beztv%5D%20%5Bext.to%5D&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337&tr=udp%3A%2F%2Ftracker.leechers-paradise.org%3A6969&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337&tr=udp%3A%2F%2Fexplodie.org%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce&tr=udp%3A%2F%2Fp4p.arenabg.com%3A1337%2Fannounce&tr=udp%3A%2F%2Fopen.demonii.com%3A1337%2Fannounce&tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&tr=udp%3A%2F%2Ftracker.t-1.org%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker.plx.im%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker2.dler.org%3A80%2Fannounce&tr=udp%3A%2F%2Fopen.demonoid.ch%3A6969%2Fannounce",
+        "torrent": null,
+        "hash": "FB6BC5767CB62685233359A495082C40A97C9253",
+        "size": "178.4 MB",
+        "size_bytes": 187065958,
+        "seeders": 79,
+        "leechers": 15,
+        "downloads": null,
+        "date": "02 March 2019",
+        "published": "2019-03-02T00:00:00+00:00",
+        "category": "Episodes SD",
+        "uploader": "EZTVag",
+        "imdb": null,
+        "languages": [],
+        "files": null,
+        "poster": null,
+        "screenshot": null,
+        "found_on": [
+          "ext"
+        ],
+        "extra": {
+          "file_count": 1
+        }
+      },
+      {
+        "name": "Avengers: Age of Ultron [2015, USA, sci-fi, action, adventure, HDRip-AVC] Dub + Sub Rus + Original Eng",
+        "site": "ext",
+        "url": "https://ext.to/avengers-age-of-ultron-2015-usa-sci-fi-action-adventure-hdrip-avc-dub-sub-rus-original-eng-21917160/",
+        "magnet": "magnet:?xt=urn:btih:53B7DA0D0ABD36C86A0C7BE5FB1C3E3FFF814215&dn=Avengers%3A%20Age%20of%20Ultron%20%5B2015%2C%20USA%2C%20sci-fi%2C%20action%2C%20adventure%2C%20HDRip-AVC%5D%20Dub%20%2B%20Sub%20Rus%20%2B%20Original%20Eng%20%5Bext.to%5D&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337&tr=udp%3A%2F%2Ftracker.leechers-paradise.org%3A6969&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337&tr=udp%3A%2F%2Fexplodie.org%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce&tr=udp%3A%2F%2Fp4p.arenabg.com%3A1337%2Fannounce&tr=udp%3A%2F%2Fopen.demonii.com%3A1337%2Fannounce&tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&tr=udp%3A%2F%2Ftracker.t-1.org%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker.plx.im%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker2.dler.org%3A80%2Fannounce&tr=udp%3A%2F%2Fopen.demonoid.ch%3A6969%2Fannounce",
+        "torrent": null,
+        "hash": "53B7DA0D0ABD36C86A0C7BE5FB1C3E3FFF814215",
+        "size": "2.19 GB",
+        "size_bytes": 2351494594,
+        "seeders": 76,
+        "leechers": 9,
+        "downloads": null,
+        "date": "17 January 2016",
+        "published": "2016-01-17T00:00:00+00:00",
+        "category": "Lowres Movies",
+        "uploader": "hunter2vova",
+        "imdb": null,
+        "languages": [
+          "english",
+          "russian"
+        ],
+        "files": null,
+        "poster": null,
+        "screenshot": null,
+        "found_on": [
+          "ext"
+        ],
+        "extra": {
+          "file_count": 1
+        }
+      }
+    ],
+    "total": 50,
+    "current_page": 1,
+    "total_pages": 20,
+    "dropped_without_link": 0,
+    "time": 19.173853874206543
+  }
+}

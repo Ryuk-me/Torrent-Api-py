@@ -1,11 +1,21 @@
 {
     "name": "Torrent-Api-py",
-    "description": "An Unofficial API for 1337x, Piratebay, Nyaasi, Torlock, Torrent Galaxy, Zooqle, Kickass, Bitsearch, MagnetDL, Libgen, YTS, TorrentFunk, Glodls TorrentProject and YourBittorrent",
+    "description": "Unofficial API for 1337x, TheRARBG, The Pirate Bay, YTS, EXT, Nyaa, Torlock, TorrentFunk, YourBittorrent, Bitsearch, KickAss, LimeTorrents and Libgen",
     "keywords": [
         "fast-api",
         "python",
         "torrent",
         "api"
     ],
-    "repository": "https://github.com/Ryuk-me/Torrent-Api-py"
+    "repository": "https://github.com/Ryuk-me/Torrent-Api-py",
+    "env": {
+        "PYTORRENT_API_KEY": {
+            "description": "Optional: require this value in the x-api-key header",
+            "required": false
+        },
+        "FLARESOLVERR_URL": {
+            "description": "Optional: FlareSolverr URL, needed for 1337x and ext",
+            "required": false
+        }
+    }
 }
