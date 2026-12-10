@@ -12,7 +12,7 @@ import base64
 import re
 from datetime import datetime, timedelta, timezone
 
-_SIZE = re.compile(r"([\d.,]+)\s*([KMGTP]?)i?B\b", re.I)
+_SIZE = re.compile(r"(\d[\d,]*(?:\.\d+)?)\s*([KMGTP]?)i?B\b", re.I)
 _POWERS = {"": 0, "K": 1, "M": 2, "G": 3, "T": 4, "P": 5}
 _BTIH = re.compile(r"btih:([A-Za-z0-9]{40}|[A-Za-z2-7]{32})\b")
 _RELATIVE = re.compile(
@@ -95,6 +95,15 @@ def published(text, now=None):
         if d.tzinfo is None:
             d = d.replace(tzinfo=timezone.utc)
     return d.astimezone(timezone.utc).replace(microsecond=0).isoformat()
+
+
+def dated(when):
+    """The date and published fields for a unix timestamp or an aware datetime."""
+    if not when:
+        return {"date": None, "published": None}
+    d = when if isinstance(when, datetime) else datetime.fromtimestamp(int(when), timezone.utc)
+    d = d.astimezone(timezone.utc).replace(microsecond=0)
+    return {"date": d.strftime("%Y-%m-%d %H:%M"), "published": d.isoformat()}
 
 
 FIELDS = (
@@ -195,6 +204,7 @@ if __name__ == "__main__":
     assert size_bytes("1.5 GB") == size_bytes("1.5 GiB") == int(1.5 * 1024**3)
     assert size_bytes("739 kB") == 739 * 1024 and size_bytes("0 B") == 0 and size_bytes(None) is None
     assert size_bytes("1,234.5 MB") == int(1234.5 * 1024**2)
+    assert size_bytes(". MB") is None and size_bytes("74.33MB") == int(74.33 * 1024**2)
     assert info_hash("magnet:?xt=urn:btih:a6baddd076ee717935156c385ce9da3e7f48a1f7&dn=x") == "A6BADDD076EE717935156C385CE9DA3E7F48A1F7"
     assert info_hash("magnet:?xt=urn:btih:UW5N3UDW5ZYXSNIVNQ4FZ2O2HZ7URIPX") == base64.b32decode("UW5N3UDW5ZYXSNIVNQ4FZ2O2HZ7URIPX").hex().upper()
     cases = {

@@ -1,6 +1,6 @@
 import re
 import time
-from urllib.parse import quote_plus
+from urllib.parse import quote_plus, urljoin
 from selectolax.lexbor import LexborHTMLParser
 import logging
 from helper.html_scraper import Scraper, http_session
@@ -29,7 +29,7 @@ class NyaaSi:
                     url = td[1].css("a")[-1].attributes["href"]
                     magnet_and_torrent = td[2].css("a")
                     magnet = magnet_and_torrent[-1].attributes["href"]
-                    torrent = self.BASE_URL + magnet_and_torrent[0].attributes["href"]
+                    torrent = urljoin(self.BASE_URL, magnet_and_torrent[0].attributes["href"])
                     size = td[3].text()
                     date = td[4].text()
                     seeders = td[5].text()
@@ -48,7 +48,7 @@ class NyaaSi:
                             ).group(0),
                             "magnet": magnet,
                             "torrent": torrent,
-                            "url": self.BASE_URL + url,
+                            "url": urljoin(self.BASE_URL, url),  # the nyaa.wiki mirror writes absolute links
                             "date": date,
                             "downloads": downloads,
                         }

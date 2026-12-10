@@ -6,6 +6,7 @@ import asyncio
 import json
 import logging
 import time
+from urllib.parse import urlsplit
 from fastapi import status
 from helper.cache import CACHE_TTL, EMPTY_TTL, cache_get, cache_set
 from helper.error_messages import error_handler
@@ -28,6 +29,25 @@ _FEATURES = {
 _LABELS = {"search": "Search", "search_by_category": "Category search", "trending": "Trending", "recent": "Recent"}
 
 
+async def _scrape(site, method, args):
+    """Runs the scraper on the site's main domain, then on each mirror until one answers."""
+    info = all_sites[site]
+    scraper = info["website"]()
+    if method == "get_torrent_by_url":  # the URL already names the domain to use
+        parts = urlsplit(args[0])
+        bases = [f"{parts.scheme}://{parts.netloc}"]
+    else:
+        bases = [scraper.BASE_URL, *info.get("mirrors", [])]
+    for i, base in enumerate(bases):
+        scraper.BASE_URL = base
+        result = await getattr(scraper, method)(*args)
+        if result is not None:
+            return result
+        if i + 1 < len(bases):
+            log.info("%s: %s failed, trying mirror %s", site, base, bases[i + 1])
+    return None
+
+
 async def get_results(site, method, *args):
     """Runs the site's scraper method, reusing a recent result for the same arguments."""
     key = "cache:" + json.dumps([_VERSION, site, method, *args])
@@ -35,7 +55,7 @@ async def get_results(site, method, *args):
         hit = await cache_get(key)
         if hit is not None:
             return json.loads(hit)
-    result = normalize(await getattr(all_sites[site]["website"](), method)(*args), site)
+    result = normalize(await _scrape(site, method, args), site)
     if result is None:
         log.warning("%s %s%r returned nothing: blocked, down, timed out or layout changed", site, method, args)
         return None

@@ -6,6 +6,7 @@ CACHE_BACKEND picks the store:
   sqlite - Python's built-in sqlite3, a file shared by all workers (default without REDIS_URL)
   none   - no caching and no site skipping
 CACHE_TTL=0 turns off only the response cache; DOWN_TTL=0 turns off only site skipping.
+A site that keeps failing is skipped for DOWN_TTL, then twice that, and so on up to DOWN_TTL_MAX.
 """
 import asyncio
 import os
@@ -21,7 +22,9 @@ CACHE_BACKEND = (
     os.environ.get("CACHE_BACKEND") or ("redis" if REDIS_URL else "sqlite")
 ).lower()
 CACHE_TTL = int(os.environ.get("CACHE_TTL", 600))  # seconds a scraped result is reused
-DOWN_TTL = int(os.environ.get("DOWN_TTL", 300))  # seconds an unreachable site is skipped
+DOWN_TTL = int(os.environ.get("DOWN_TTL", 300))  # seconds an unreachable site is first skipped
+# each failure in a row doubles the skip, up to this many seconds
+DOWN_TTL_MAX = int(os.environ.get("DOWN_TTL_MAX", 86400))
 EMPTY_TTL = 60  # seconds a result with no torrents is reused
 _PREFIX = "torrent-api:"
 
@@ -60,6 +63,9 @@ class _RedisStore:
 
     async def set(self, key, value, ttl):
         await self._conn().set(key, value, ex=ttl)
+
+    async def delete(self, key):
+        await self._conn().delete(key)
 
     async def close(self):
         if self._client is not None:
@@ -108,12 +114,18 @@ class _SqliteStore:
             "INSERT OR REPLACE INTO kv VALUES (?, ?, ?)", (key, str(value), now + ttl)
         )
 
+    def _delete(self, key):
+        self._conn().execute("DELETE FROM kv WHERE key = ?", (key,))
+
     # sqlite3 blocks, so it runs off the event loop
     async def get(self, key):
         return await asyncio.to_thread(self._get, key)
 
     async def set(self, key, value, ttl):
         await asyncio.to_thread(self._set, key, value, ttl)
+
+    async def delete(self, key):
+        await asyncio.to_thread(self._delete, key)
 
     async def close(self):
         pass
@@ -148,16 +160,55 @@ async def cache_set(key, value, ttl):
         pass
 
 
+async def cache_delete(key):
+    if _store is None:
+        return
+    try:
+        await _store.delete(_PREFIX + key)
+    except Exception:
+        pass
+
+
 async def is_down(url):
     if DOWN_TTL <= 0:
         return False
     return await cache_get("down:" + urlsplit(url).netloc) is not None
 
 
-async def mark_down(url):
-    await cache_set("down:" + urlsplit(url).netloc, 1, DOWN_TTL)
+def backoff(fails, retry_after=None):
+    """Seconds to skip a site after its fails-th failure in a row, or what the site asked for."""
+    if retry_after:
+        return min(retry_after, DOWN_TTL_MAX)
+    return min(DOWN_TTL * 2 ** (fails - 1), DOWN_TTL_MAX)
+
+
+async def mark_down(url, retry_after=None):
+    """Skips the site for a while; returns how many seconds."""
+    if DOWN_TTL <= 0:
+        return 0
+    host = urlsplit(url).netloc
+    # shortcut: get-then-set is not atomic, so two workers failing together count once; harmless here
+    fails = int(await cache_get("fails:" + host) or 0) + 1
+    await cache_set("fails:" + host, fails, DOWN_TTL_MAX)
+    ttl = backoff(fails, retry_after)
+    await cache_set("down:" + host, 1, ttl)
+    return ttl
+
+
+async def mark_up(url):
+    """A success resets the failure count."""
+    key = "fails:" + urlsplit(url).netloc
+    if DOWN_TTL > 0 and await cache_get(key) is not None:
+        await cache_delete(key)
 
 
 async def close_cache():
     if _store is not None:
         await _store.close()
+
+
+if __name__ == "__main__":
+    assert backoff(1) == DOWN_TTL and backoff(2) == 2 * DOWN_TTL
+    assert backoff(30) == DOWN_TTL_MAX and backoff(3, retry_after=42) == 42
+    assert backoff(1, retry_after=10**9) == DOWN_TTL_MAX
+    print("ok")

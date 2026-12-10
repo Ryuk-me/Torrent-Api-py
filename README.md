@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-An unofficial API that searches 13 torrent and book sites and returns every result in the same shape, with a magnet or download link.
+An unofficial API that searches 22 torrent and book sites and returns every result in the same shape, with a magnet or download link.
 </p>
 
 - **The same keys for every site.** Seeders are numbers, sizes come in bytes, dates are ISO 8601, and every row has the info hash, IMDb id and languages. Each site's extra details are under `extra`.
@@ -19,6 +19,7 @@ An unofficial API that searches 13 torrent and book sites and returns every resu
 - **Several sites at once.** Use `site=1337x,nyaasi` or the `/all` routes. Duplicates are merged by info hash, results are sorted by seeders, and each site's outcome is reported.
 - **Filters.** Narrow any result list by `uploader` or `language`, or search by IMDb id (`query=tt0848228`).
 - **Fast.** Requests run in parallel on shared connections, responses are cached, and a site that just failed is skipped for a while instead of waited on.
+- **Polite and resilient.** Requests to each site are spaced out, a server error is retried once, a failing site is skipped for longer each time it fails, and sites with mirror domains fall back to them automatically (see [Reliability](#reliability)).
 - **Cloudflare-protected sites** work through an optional self-hosted [FlareSolverr](https://github.com/FlareSolverr/FlareSolverr).
 
 ---
@@ -40,13 +41,26 @@ An unofficial API that searches 13 torrent and book sites and returns every resu
 | KickAss | `kickass` | https://kickasstorrents.to | ✅ | | ✅ + category | ✅ + category | | 50 |
 | LimeTorrents | `limetorrent` | https://www.limetorrents.fun | ✅ | | ✅ | ✅ + category | | 50 |
 | Libgen ² | `libgen` | https://libgen.la | ✅ | | | | | 25 |
+| TorrentGalaxy ³ | `tgx` | https://torrentgalaxy.one | ✅ | ✅ | ✅ + category | ✅ + category | ✅ | 100 |
+| Knaben ⁴ | `knaben` | https://knaben.org | ✅ | ✅ | | ✅ + category | | 100 |
+| Torrents-CSV | `torrentscsv` | https://torrents-csv.com | ✅ | | | | | 100 |
+| EZTV ⁵ | `eztv` | https://eztvx.to | ✅ | | | ✅ | ✅ | 100 |
+| Uindex ¹ | `uindex` | https://uindex.org | ✅ | ✅ | | ✅ + category | | 100 |
+| SubsPlease ⁶ | `subsplease` | https://subsplease.org | ✅ | | | ✅ | | 50 |
+| Anime Tosho ¹ | `animetosho` | https://animetosho.net | ✅ | | | ✅ | | 75 |
+| Tokyo Toshokan | `tokyotosho` | https://www.tokyo-tosho.net | ✅ | | | ✅ | | 75 |
+| DMHY (動漫花園) | `dmhy` | https://share.dmhy.org | ✅ | | | ✅ | | 80 |
 
 ¹ Behind Cloudflare, so it needs `FLARESOLVERR_URL` (see [Cloudflare-protected sites](#cloudflare-protected-sites)).<br>
-² Books, not torrents. Each row's links are under `extra`: `download`, `annas_archive` and `mirrors`.
+² Books, not torrents. Each row's links are under `extra`: `download`, `annas_archive` and `mirrors`.<br>
+³ A clone of the old TorrentGalaxy running TheRARBG's software, so it shares much of TheRARBG's catalogue.<br>
+⁴ Indexes many public trackers. Each row's source tracker is under `extra.tracker`.<br>
+⁵ TV only. Recent and IMDb id search (`query=tt0386676`) use EZTV's API; a text search goes through its Cloudflare-protected search page, so it needs `FLARESOLVERR_URL`.<br>
+⁶ Anime episodes, one row per resolution. SubsPlease doesn't publish seeder counts, so `seeders` is `null`.
 
 Each site's categories are listed at [`/api/v1/sites/config`](#site-status-and-config). Category names are the same everywhere: `movies`, `tv`, `music`, `games`, `apps`, `books`, `anime`, `documentaries`, `xxx` and `other`, where the site has them.
 
-**Retired sites.** `zooqle`, `magnetdl`, `tgx` (TorrentGalaxy), `glodls` and `torrentproject` no longer work. Requests for them get `410 Gone` with the reason.
+**Retired sites.** `zooqle`, `magnetdl`, `glodls` and `torrentproject` no longer work. Requests for them get `410 Gone` with the reason.
 
 ---
 
@@ -97,7 +111,8 @@ Everything is set with environment variables. All of them are optional.
 | `REDIS_URL` | unset | e.g. `redis://localhost:6379/0`. Needs `poetry install -E redis` (the Docker image includes it) |
 | `CACHE_SQLITE_PATH` | `/dev/shm/torrent-api-cache.sqlite` (RAM on Linux), else the temp folder | Where the SQLite cache file lives |
 | `CACHE_TTL` | `600` | Seconds a result is reused. `0` turns off result caching |
-| `DOWN_TTL` | `300` | Seconds a site that just failed is skipped. `0` turns this off |
+| `DOWN_TTL` | `300` | Seconds a site that just failed is skipped. It doubles with each failure in a row. `0` turns this off |
+| `DOWN_TTL_MAX` | `86400` | The longest a failing site is skipped (1 day) |
 | `LOG_LEVEL` | `INFO` | `DEBUG`, `INFO`, `WARNING` or `ERROR` |
 | `WEB_CONCURRENCY` | `4` in Docker | Number of gunicorn workers |
 
@@ -107,9 +122,16 @@ Results are cached for `CACHE_TTL` seconds, keyed by site and request. Every wor
 
 The SQLite backend needs no setup and is shared by all workers on one machine. Use Redis when several machines need to share one cache.
 
+### Reliability
+
+- **Spacing.** Sites that throttle bursts get a minimum gap between requests (`request_interval` in [`helper/is_site_available.py`](helper/is_site_available.py), e.g. 0.1 s for 1337x and 0.5 s for Nyaa). The gap is kept per worker.
+- **Retries.** A connection error, timeout status (`408`), `429` or `5xx` is retried once after a 2 to 3 second wait, or after the site's `Retry-After` if that's 10 seconds or less.
+- **Backing off.** A site that still fails is skipped for `DOWN_TTL` seconds (5 minutes), then 10, 20, 40 minutes and so on up to `DOWN_TTL_MAX` (1 day) while it keeps failing. A `Retry-After` from the site sets the wait instead. One success resets it. A `429` without `Retry-After` only loses that one page.
+- **Mirrors.** Sites with mirror domains (1337x, Nyaa, YTS, YourBittorrent, TorrentGalaxy, EZTV, Tokyo Toshokan) try them in order when the main domain fails. The list is in each site's `mirrors`, shown at [`/api/v1/sites/config`](#site-status-and-config), and `/search_url` accepts mirror URLs too.
+
 ### Cloudflare-protected sites
 
-1337x and EXT answer plain requests with a Cloudflare challenge. Run [FlareSolverr](https://github.com/FlareSolverr/FlareSolverr) (or [Byparr](https://github.com/ThePhaseless/Byparr), which has the same API) and set `FLARESOLVERR_URL`:
+1337x, EXT, Uindex, Anime Tosho and EZTV's text search answer plain requests with a Cloudflare challenge. Run [FlareSolverr](https://github.com/FlareSolverr/FlareSolverr) (or [Byparr](https://github.com/ThePhaseless/Byparr), which has the same API) and set `FLARESOLVERR_URL`:
 
 ```sh
 docker run -d -p 8191:8191 ghcr.io/flaresolverr/flaresolverr:latest
@@ -184,7 +206,7 @@ A site's status is one of `ok`, `no results`, `not supported`, `timed out`, `blo
 ### Site status and config
 
 - `/api/v1/sites` lists the supported sites, the retired ones with their reasons, and each site's live status: `ok`, `down` (it failed recently and is being skipped) or `needs FLARESOLVERR_URL`.
-- `/api/v1/sites/config` lists what each site supports: categories, trending, recent and max `limit`.
+- `/api/v1/sites/config` lists what each site supports: categories, trending, recent and max `limit`, plus its `mirrors` and `request_interval` where it has them.
 - `/health` reports the app version and uptime. It never needs an API key.
 
 ---
@@ -215,7 +237,7 @@ Every row has exactly these keys, in this order, whatever site it came from. A v
 | `poster` | string | Image URL |
 | `screenshot` | list | Image URLs |
 | `found_on` | list | Every site that has this torrent; more than one only in multi-site results |
-| `extra` | object | Anything else the site gives, e.g. YTS's `quality`, `genre`, `rating` and `runtime`, TheRARBG's `tags`, or Libgen's `authors` and `download` |
+| `extra` | object | Anything else the site gives, e.g. YTS's `quality`, `genre`, `rating` and `runtime`, TheRARBG's `tags`, Knaben's `tracker`, EZTV's `season` and `episode`, Anime Tosho's `nzb`, or Libgen's `authors` and `download` |
 
 **YTS** returns one row per file, so a movie with 720p and 1080p releases gives two rows, each with its own magnet. `limit` caps rows, not movies.
 

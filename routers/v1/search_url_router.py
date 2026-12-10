@@ -26,7 +26,7 @@ async def get_torrent_from_url(url: str, site: Optional[str] = None):
     # only fetch pages on a supported site's own domain, so the API can't be pointed at arbitrary hosts
     matches = [
         s for s, info in active_sites().items()
-        if _host(info["website"]().BASE_URL) == _host(url)
+        if _host(url) in {_host(b) for b in [info["website"]().BASE_URL, *info.get("mirrors", [])]}
     ]
     if parts.scheme not in ("http", "https") or not matches:
         return error_handler(
