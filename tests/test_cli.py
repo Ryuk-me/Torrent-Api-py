@@ -32,3 +32,13 @@ def test_no_command_is_a_usage_error():
     with pytest.raises(SystemExit) as e:
         cli.main([])
     assert e.value.code == 2
+
+
+def test_serve_help_mentions_the_server_extra(capsys):
+    import pytest as _pytest
+
+    from torrent_api.cli import HINT, main
+
+    with _pytest.raises(SystemExit):
+        main(["serve", "--help"])
+    assert " ".join(HINT.split()) in " ".join(capsys.readouterr().out.split())

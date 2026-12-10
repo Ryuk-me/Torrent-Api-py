@@ -47,8 +47,12 @@ def test_published_ends_in_z(client):
 @pytest.mark.parametrize("url,status,body", [
     ("/api/v1/search?site=nope&query=q", 404, {"error": "Selected site not available: nope", "supported_sites": ...}),
     ("/api/v1/search?site=,&query=q", 404, {"error": "No site given."}),
-    ("/api/v1/search?site=zooqle&query=q", 410, {"error": ...}),
-    ("/api/v1/category?site=fake&query=q&category=tv", 404, {"error": ..., "available_categories": ["movies"]}),
+    ("/api/v1/search?site=zooqle&query=q", 410,
+     {"error": "zooqle is deprecated: site is down (Cloudflare 522: origin unreachable)"}),
+    ("/api/v1/category?site=fake&query=q&category=tv", 404,
+     {"error": "Category 'tv' is not available for fake.", "available_categories": ["movies"]}),
+    ("/api/v1/category?site=fake&query=q&category=", 404,
+     {"error": "Category '' is not available for fake.", "available_categories": ["movies"]}),
     ("/api/v1/search_url?url=https://example.com/x", 400,
      {"error": "URL is not on a supported site.", "supported_sites": ...}),
     ("/api/v1/search_url?url=https://fake.example/x&site=fake2", 400, {"error": "URL belongs to fake, not fake2."}),
@@ -69,7 +73,8 @@ def test_unavailable_is_503(client):
     FakeSite.fail = True
     r = client.get("/api/v1/search?site=fake&query=q")
     assert r.status_code == 503
-    assert r.json().keys() == {"error"}
+    assert r.json() == {"error": "Couldn't get results from fake: the site is blocked, down, timed out "
+                                 "or has changed its layout. Try again later."}
 
 
 def test_scraper_crash_is_503(client, monkeypatch):
@@ -124,8 +129,9 @@ def test_sites(client):
 
 def test_api_key(monkeypatch, client):
     monkeypatch.setenv("PYTORRENT_API_KEY", "secret")
-    assert client.get("/api/v1/search?site=fake&query=q").status_code == 403
-    assert client.get("/api/v1/search?site=fake&query=q", headers={"x-api-key": "wrong"}).status_code == 403
+    for headers in ({}, {"x-api-key": "wrong"}, {"x-api-key": "sécret".encode()}):
+        r = client.get("/api/v1/search?site=fake&query=q", headers=headers)
+        assert r.status_code == 403 and r.json() == {"detail": "Access forbidden: Incorrect credentials."}
     assert client.get("/api/v1/search?site=fake&query=q", headers={"x-api-key": "secret"}).status_code == 200
     monkeypatch.delenv("PYTORRENT_API_KEY")
     assert client.get("/api/v1/search?site=fake&query=q").status_code == 200

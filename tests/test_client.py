@@ -294,3 +294,13 @@ def test_sync_signatures_are_spelled_out():
         params = [p for p in inspect.signature(fn).parameters if p != "self"]
         assert params == want
     assert "options" not in inspect.signature(Client.trending).parameters
+
+
+async def test_empty_category_matches_the_http_api(rows):
+    from torrent_api import UnsupportedFeature
+
+    async with AsyncClient() as c:
+        with pytest.raises(UnsupportedFeature, match="Category '' is not available for fake."):
+            await c.search("q", "fake", category="")
+        await c.trending("fake", category="")  # trending and recent treat "" as no category
+    assert FakeSite.calls[-1] == ("trending", (None, 1, 50))

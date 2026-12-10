@@ -1,5 +1,6 @@
 """Request dependencies: the API-key check and the app's AsyncClient."""
 import os
+import secrets
 from typing import Annotated
 
 from fastapi import Depends, HTTPException, Request, Security, status
@@ -16,8 +17,8 @@ def authenticate_request(
     """
     Dependency function to authenticate a request with an API key.
     """
-    api_key = os.environ.get("PYTORRENT_API_KEY")  # read per request, so the key can change without a restart
-    if api_key and x_api_key != api_key:
+    api_key = os.environ.get("PYTORRENT_API_KEY")  # read per request, so importing the app reads no environment
+    if api_key and not secrets.compare_digest((x_api_key or "").encode(), api_key.encode()):
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,
             detail="Access forbidden: Incorrect credentials."

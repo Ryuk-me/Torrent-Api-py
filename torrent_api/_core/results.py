@@ -165,7 +165,7 @@ async def run(site, method, args, *, page=1, limit=None, category=None, uploader
     No results is an empty SearchResult, not an error. limit None or 0 means each site's maximum.
     """
     args = tuple(a.lower() if isinstance(a, str) else a for a in args)
-    category = category.lower() if category else None
+    category = category.lower() if category is not None else None
     sites, skipped = resolve(site, method, category)
     if site is not None and len(sites) == 1 and not skipped:
         site = sites[0]

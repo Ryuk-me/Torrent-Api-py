@@ -38,19 +38,22 @@ class AsyncClient:
                      limit: int | None = None, uploader: str | None = None,
                      language: str | None = None) -> SearchResult:
         """Searches one site, several ("1337x,nyaasi" or a list) or all (None). A category uses category search."""
-        method, args = ("search_by_category", (query, category)) if category else ("search", (query,))
+        # category="" is a category search for an unknown category, as on the HTTP API's /category route
+        method, args = ("search_by_category", (query, category)) if category is not None else ("search", (query,))
         return await self._call(run, site, method, args, page=page, limit=limit, category=category,
                                 uploader=uploader, language=language)
 
     async def trending(self, site: Sites = None, *, category: str | None = None, page: int = 1,
                        limit: int | None = None, uploader: str | None = None,
                        language: str | None = None) -> SearchResult:
+        category = category or None  # an empty category means none, as on the HTTP API
         return await self._call(run, site, "trending", (category,), page=page, limit=limit, category=category,
                                 uploader=uploader, language=language)
 
     async def recent(self, site: Sites = None, *, category: str | None = None, page: int = 1,
                      limit: int | None = None, uploader: str | None = None,
                      language: str | None = None) -> SearchResult:
+        category = category or None  # an empty category means none, as on the HTTP API
         return await self._call(run, site, "recent", (category,), page=page, limit=limit, category=category,
                                 uploader=uploader, language=language)
 
