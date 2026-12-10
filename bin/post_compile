@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# Heroku's Python buildpack runs `poetry sync --only main`, which can't add extras; the server needs them.
+set -euo pipefail
+poetry install --only main -E server -E redis --compile --no-interaction --no-ansi

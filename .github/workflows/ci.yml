@@ -19,14 +19,40 @@ jobs:
       - name: Install Poetry
         run: pipx install "poetry>=2,<3"
       - name: Install dependencies
-        run: poetry install --no-root -E redis
+        run: poetry install -E server -E redis
       - name: The app and every scraper import
         run: poetry run python -c "import main"
-      - name: Self-checks
+      - name: Tests
+        run: poetry run pytest
+
+  wheel:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - name: Install Poetry
+        run: pipx install "poetry>=2,<3"
+      - name: Build
+        run: poetry build
+      - name: The bare wheel imports without the server packages
         run: |
-          poetry run python -m helper.normalize
-          poetry run python -m helper.cache
-          poetry run python -m helper.torznab
+          python -m venv /tmp/v
+          /tmp/v/bin/pip install dist/*.whl
+          /tmp/v/bin/python -c "import torrent_api, importlib.util as u; assert u.find_spec('fastapi') is None; print(torrent_api.__version__)"
+      - name: Without the server extra, serve prints the install hint and exits 1
+        run: |
+          set +e
+          out=$(/tmp/v/bin/torrent-api serve 2>&1); code=$?
+          set -e
+          echo "$out"
+          test "$code" -eq 1
+          grep -qF 'torrent-api-py[server]' <<<"$out"
+      - name: With the server extra, serve --help works
+        run: |
+          /tmp/v/bin/pip install "$(ls dist/*.whl)[server]"
+          /tmp/v/bin/torrent-api serve --help
 
   docker:
     runs-on: ubuntu-latest

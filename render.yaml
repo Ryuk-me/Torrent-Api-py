@@ -5,8 +5,8 @@ services:
     runtime: python
     plan: free
     autoDeploy: true
-    buildCommand: poetry install --only main --no-root
-    startCommand: poetry run gunicorn -w 4 -k uvicorn.workers.UvicornWorker --bind 0.0.0.0:$PORT main:app
+    buildCommand: poetry install --only main -E server -E redis
+    startCommand: poetry run gunicorn -w 4 -k uvicorn_worker.UvicornWorker --bind 0.0.0.0:$PORT torrent_api.server.app:app
     envVars:
       # poetry.lock is written by Poetry 2; older Poetry can't read it
       - key: POETRY_VERSION

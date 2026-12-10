@@ -14,3 +14,6 @@ test.json
 
 # live API responses saved for testing
 response-fixtures/
+
+# poetry build output
+dist/

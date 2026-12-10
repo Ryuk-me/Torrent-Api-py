@@ -8,3 +8,9 @@ function.*
 .github
 .venv
 .git
+tests
+docs
+dist
+response-fixtures
+.pytest_cache
+vercel.json
