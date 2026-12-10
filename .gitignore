@@ -7,3 +7,10 @@ function.*
 test.py
 *.log
 test.json
+.venv
+
+# local Claude Code settings
+.claude/
+
+# live API responses saved for testing
+response-fixtures/

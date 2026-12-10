@@ -1,121 +1,77 @@
-import asyncio
+import re
 import time
-import aiohttp
-from bs4 import BeautifulSoup
-from helper.asyncioPoliciesFix import decorator_asyncio_fix
-from helper.html_scraper import Scraper
-from constants.base_url import LIBGEN
-from constants.headers import HEADER_AIO
+from urllib.parse import urlencode
+from selectolax.lexbor import LexborHTMLParser
+from helper.html_scraper import Scraper, http_session
+from constants.base_url import LIBGEN_MIRRORS
 
 
 class Libgen:
     _name = "Libgen"
+
     def __init__(self):
-        self.BASE_URL = LIBGEN
+        self.BASE_URL = LIBGEN_MIRRORS[0]
         self.LIMIT = None
 
-    @decorator_asyncio_fix
-    async def _individual_scrap(self, session, url, obj, sem):
-        async with sem:
-            try:
-                async with session.get(url, headers=HEADER_AIO) as res:
-                    html = await res.text(encoding="ISO-8859-1")
-                    soup = BeautifulSoup(html, "html.parser")
-                    try:
-                        x = soup.find_all("a")
-                        for a in x:
-                            if a.text == "One-filetorrent":
-                                if a["href"] != "#":
-                                    obj["torrent"] = self.BASE_URL + a["href"]
-                        poster = soup.find_all("img")[0]
-
-                        if poster:
-                            obj["poster"] = "http://library.lol" + poster["src"]
-                    except:
-                        ...
-            except:
-                return None
-
-    async def _get_torrent(self, result, session, urls):
-        tasks = []
-        sem = asyncio.Semaphore(3)
-        for idx, url in enumerate(urls):
-            for obj in result["data"]:
-                if obj["url"] == url:
-                    task = asyncio.create_task(
-                        self._individual_scrap(session, url, result["data"][idx], sem)
-                    )
-                    tasks.append(task)
-        await asyncio.gather(*tasks)
-        return result
-
-    def _parser(self, htmls):
-        try:
-            for html in htmls:
-                soup = BeautifulSoup(html, "html.parser")
-                list_of_urls = []
-                my_dict = {"data": []}
-                trs = soup.select("[valign=top]")
-                for tr in trs[1:]:
-                    td = tr.find_all("td")
-                    id = td[0].text
-                    authors = []
-                    author = td[1].find_all("a")
-                    for a in author:
-                        authors.append(a.text.strip())
-                    name_and_url = td[2].find("a")
-                    name = name_and_url.text
-                    url = self.BASE_URL + "/" + name_and_url["href"]
-                    list_of_urls.append(url)
-                    publisher = td[3].text
-                    year = td[4].text
-                    pages = None
-                    try:
-                        pages = td[5].text
-                    except:
-                        ...
-                    language = td[6].text
-                    size = td[7].text
-                    extension = td[8].text
-
-                    my_dict["data"].append(
-                        {
-                            "id": id,
-                            "authors": authors,
-                            "name": name,
-                            "publisher": publisher,
-                            "year": year,
-                            "pages": pages,
-                            "language": language,
-                            "size": size,
-                            "extension": extension,
-                            "url": url,
-                        }
-                    )
-                    if len(my_dict["data"]) == self.LIMIT:
-                        break
-                return my_dict, list_of_urls
-        except:
-            return None, None
+    def _parser(self, html):
+        tree = LexborHTMLParser(html)
+        table = tree.css_first("table#tablelibgen")
+        my_dict = {"data": []}
+        if table is None:
+            # a real libgen page without the table is an empty search; anything else is a failure
+            title = tree.css_first("title")
+            return my_dict if title is not None and "Library Genesis" in title.text() else None
+        for tr in table.css("tbody tr"):
+            td = tr.css("td")
+            if len(td) < 9:
+                continue
+            title = td[0].css_first("a")
+            md5 = next(
+                (m.group(1) for a in td[8].css("a") if (m := re.search(r"md5=([0-9a-fA-F]{32})", a.attributes.get("href") or ""))),
+                None,
+            )
+            file_id = re.search(r"id=(\d+)", (td[6].css_first("a") or title).attributes.get("href") or "")
+            # query strings are dropped: they carry the site's referral and tracking tags
+            mirrors = [
+                a.attributes["href"].split("?")[0]
+                for a in td[8].css("a")
+                if (a.attributes.get("href") or "").startswith("http")
+            ]
+            my_dict["data"].append(
+                {
+                    "id": file_id.group(1) if file_id else None,
+                    "authors": [a.strip() for a in td[1].text().split(";") if a.strip()],
+                    "name": title.text().strip(),
+                    "publisher": td[2].text().strip(),
+                    "year": td[3].text().strip(),
+                    "pages": td[5].text().strip(),
+                    "language": td[4].text().strip(),
+                    "size": td[6].text().strip(),
+                    "extension": td[7].text().strip(),
+                    "url": f"{self.BASE_URL}/{title.attributes['href'].lstrip('/')}",
+                    "md5": md5,
+                    "download": f"{self.BASE_URL}/ads.php?md5={md5}" if md5 else None,
+                    "annas_archive": next((m for m in mirrors if "annas-archive" in m), None),
+                    "mirrors": mirrors,
+                }
+            )
+            if len(my_dict["data"]) == self.LIMIT:
+                break
+        return my_dict
 
     async def search(self, query, page, limit):
-        async with aiohttp.ClientSession() as session:
-            start_time = time.time()
-            self.LIMIT = limit
-            url = (
-                self.BASE_URL
-                + "/search.php?req={}&lg_topic=libgen&open=0&view=simple&res=100&phrase=1&column=def".format(
-                    query
-                )
-            )
-            return await self.parser_result(start_time, url, session)
-
-    async def parser_result(self, start_time, url, session):
-        htmls = await Scraper().get_all_results(session, url)
-        result, urls = self._parser(htmls)
-        if result is not None:
-            results = await self._get_torrent(result, session, urls)
-            results["time"] = time.time() - start_time
-            results["total"] = len(results["data"])
-            return results
-        return result
+        start_time = time.time()
+        self.LIMIT = limit
+        params = urlencode({"req": query, "res": 100, "page": page})
+        async with http_session() as session:
+            # mirrors come and go: use the first one that answers with a results table
+            for base in LIBGEN_MIRRORS:
+                html = (await Scraper().get_all_results(session, f"{base}/index.php?{params}"))[0]
+                self.BASE_URL = base
+                result = self._parser(html) if html else None
+                if result is not None:
+                    result["current_page"] = page
+                    result["time"] = time.time() - start_time
+                    result["total"] = len(result["data"])
+                    return result
+        return None

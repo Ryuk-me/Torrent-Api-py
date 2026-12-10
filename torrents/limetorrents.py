@@ -1,12 +1,14 @@
 import asyncio
 import re
 import time
-import aiohttp
-from bs4 import BeautifulSoup
+from urllib.parse import quote
+from selectolax.lexbor import LexborHTMLParser
 from helper.asyncioPoliciesFix import decorator_asyncio_fix
-from helper.html_scraper import Scraper
+import logging
+from helper.html_scraper import Scraper, fetch_text, http_session
 from constants.base_url import LIMETORRENT
-from constants.headers import HEADER_AIO
+
+log = logging.getLogger("torrent_api")
 
 
 class Limetorrent:
@@ -18,20 +20,35 @@ class Limetorrent:
     @decorator_asyncio_fix
     async def _individual_scrap(self, session, url, obj):
         try:
-            async with session.get(url, headers=HEADER_AIO) as res:
-                html = await res.text(encoding="ISO-8859-1")
-                soup = BeautifulSoup(html, "html.parser")
-                try:
-                    a_tag = soup.find_all("a", class_="csprite_dltorrent")
-                    obj["torrent"] = a_tag[0]["href"]
-                    obj["magnet"] = a_tag[-1]["href"]
-                    obj["hash"] = re.search(
-                        r"([{a-f\d,A-F\d}]{32,40})\b", obj["magnet"]
-                    ).group(0)
-                except:
-                    ...
-        except:
+            html = await fetch_text(session, url, encoding="ISO-8859-1")
+            tree = LexborHTMLParser(html)
+            title = tree.css_first("h1") or tree.css_first("title")
+            if title is not None:
+                obj.setdefault("name", title.text(strip=True))
+            imdb = re.search(r"imdb\.com/title/(tt\d{5,})", html)
+            if imdb:
+                obj["imdb"] = imdb.group(1)
+            try:
+                a_tag = tree.css("a.csprite_dltorrent")
+                obj["torrent"] = a_tag[0].attributes["href"]
+                obj["magnet"] = a_tag[-1].attributes["href"]
+                obj["hash"] = re.search(
+                    r"([{a-f\d,A-F\d}]{32,40})\b", obj["magnet"]
+                ).group(0)
+            except Exception:
+                log.warning("detail page %s has no magnet link", url)
+        except Exception as e:
+            log.warning("detail page %s failed: %s: %s", url, type(e).__name__, e)
             return None
+
+    async def get_torrent_by_url(self, url):
+        start_time = time.time()
+        obj = {"url": url}
+        async with http_session() as session:
+            await self._individual_scrap(session, url, obj)
+        if not obj.get("magnet"):
+            return None
+        return {"data": [obj], "time": time.time() - start_time, "total": 1}
 
     async def _get_torrent(self, result, session, urls):
         tasks = []
@@ -48,23 +65,25 @@ class Limetorrent:
     def _parser(self, htmls, idx=0):
         try:
             for html in htmls:
-                soup = BeautifulSoup(html, "html.parser")
+                if not html:  # not fetched (blocked, down or timed out); already logged
+                    return None, None
+                tree = LexborHTMLParser(html)
                 list_of_urls = []
                 my_dict = {"data": []}
 
-                for tr in soup.find_all("tr")[idx:]:
-                    td = tr.find_all("td")
+                for tr in tree.css("tr")[idx:]:
+                    td = tr.css("td")
                     if len(td) == 0:
                         continue
-                    name = td[0].get_text(strip=True)
-                    url = self.BASE_URL + td[0].find_all("a")[-1]["href"]
+                    name = td[0].text(strip=True)
+                    url = self.BASE_URL + td[0].css("a")[-1].attributes["href"]
                     list_of_urls.append(url)
-                    added_on_and_category = td[1].get_text(strip=True)
+                    added_on_and_category = td[1].text(strip=True)
                     date = (added_on_and_category.split("-")[0]).strip()
                     category = (added_on_and_category.split("in")[-1]).strip()
-                    size = td[2].text
-                    seeders = td[3].text
-                    leechers = td[4].text
+                    size = td[2].text()
+                    seeders = td[3].text()
+                    leechers = td[4].text()
                     my_dict["data"].append(
                         {
                             "name": name,
@@ -79,9 +98,9 @@ class Limetorrent:
                     if len(my_dict["data"]) == self.LIMIT:
                         break
                 try:
-                    div = soup.find("div", class_="search_stat")
-                    current_page = int(div.find("span", class_="active").text)
-                    total_page = int((div.find_all("a"))[-2].text)
+                    div = tree.css_first("div.search_stat")
+                    current_page = int(div.css_first("span.active").text())
+                    total_page = int(div.css("a")[-2].text())
                     if current_page > total_page:
                         total_page = current_page
                     my_dict["current_page"] = current_page
@@ -89,11 +108,13 @@ class Limetorrent:
                 except:
                     ...
                 return my_dict, list_of_urls
-        except:
+        except Exception:
+            log.exception("%s: could not parse the page; its layout may have changed", self._name)
             return None, None
 
     async def search(self, query, page, limit):
-        async with aiohttp.ClientSession() as session:
+        query = quote(query, safe="")  # ':', '/', '#', '?' would otherwise break the URL
+        async with http_session() as session:
             start_time = time.time()
             self.LIMIT = limit
             url = self.BASE_URL + "/search/all/{}//{}".format(query, page)
@@ -110,14 +131,14 @@ class Limetorrent:
         return result
 
     async def trending(self, category, page, limit):
-        async with aiohttp.ClientSession() as session:
+        async with http_session() as session:
             start_time = time.time()
             self.LIMIT = limit
             url = self.BASE_URL + "/top100"
             return await self.parser_result(start_time, url, session)
 
     async def recent(self, category, page, limit):
-        async with aiohttp.ClientSession() as session:
+        async with http_session() as session:
             start_time = time.time()
             self.LIMIT = limit
             if not category:

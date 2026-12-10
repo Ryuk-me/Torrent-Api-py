@@ -5,5 +5,9 @@ services:
     runtime: python
     plan: free
     autoDeploy: true
-    buildCommand: pip install -r requirements.txt
-    startCommand: uvicorn main:app --host 0.0.0.0 --port 8009
+    buildCommand: poetry install --only main --no-root
+    startCommand: poetry run gunicorn -w 4 -k uvicorn.workers.UvicornWorker --bind 0.0.0.0:$PORT main:app
+    envVars:
+      # poetry.lock is written by Poetry 2; older Poetry can't read it
+      - key: POETRY_VERSION
+        value: 2.4.1
