@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main, dev]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Poetry
+        run: pipx install "poetry>=2,<3"
+      - name: Install dependencies
+        run: poetry install --no-root -E redis
+      - name: The app and every scraper import
+        run: poetry run python -c "import main"
+      - name: Self-checks
+        run: |
+          poetry run python -m helper.normalize
+          poetry run python -m helper.cache
+          poetry run python -m helper.torznab
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the image
+        run: docker build -t torrent-api-py .
+      - name: Start it and check /health
+        run: |
+          docker run -d --name api -p 8009:8009 torrent-api-py
+          for i in $(seq 1 30); do curl -fsS localhost:8009/health && exit 0; sleep 1; done
+          docker logs api
+          exit 1
