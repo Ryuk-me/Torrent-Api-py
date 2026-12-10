@@ -1,4 +1,4 @@
-FROM python:3.12-slim
+FROM python:3.13-slim
 WORKDIR /app
 # install into the image's Python; no separate venv needed in a container
 ENV POETRY_VIRTUALENVS_CREATE=false PIP_NO_CACHE_DIR=1 WEB_CONCURRENCY=4
