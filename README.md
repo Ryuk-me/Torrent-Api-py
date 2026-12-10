@@ -11,8 +11,10 @@
 </p>
 
 <p align="center">
-An unofficial API that searches 22 torrent and book sites and returns every result in the same shape, with a magnet or download link.
+An unofficial API and Python library that searches 22 torrent and book sites and returns every result in the same shape, with a magnet or download link.
 </p>
+
+Use it from Python (`pip install torrent-api-py`, see [Python SDK](#python-sdk)) or run it as an HTTP API (see [Running the HTTP API](#running-the-http-api)). Both run the same scrapers and return the same fields.
 
 - **The same keys for every site.** Seeders are numbers, sizes come in bytes, dates are ISO 8601, and every row has the info hash, IMDb id and languages. Each site's extra details are under `extra`.
 - **Every result has a link.** Rows whose magnet couldn't be fetched are dropped, and the response says how many.
@@ -64,7 +66,199 @@ Each site's categories are listed at [`/api/v1/sites/config`](#site-status-and-c
 
 ---
 
-## Quick start
+## Python SDK
+
+### Install
+
+```sh
+pip install torrent-api-py               # the SDK: aiohttp, selectolax and pydantic
+pip install "torrent-api-py[server]"     # adds FastAPI, uvicorn, gunicorn and Mangum to run the HTTP API
+pip install "torrent-api-py[redis]"      # adds the Redis client, for cache="redis"
+```
+
+Needs Python 3.12 or newer. The package is typed (`py.typed`).
+
+### Quick start
+
+The module-level functions `search`, `trending`, `recent`, `get_torrent` and `sites` block until the result is ready. They share one client with default settings, made on first use and closed when the process exits.
+
+```python
+import torrent_api
+
+result = torrent_api.search("ubuntu", site="knaben", limit=5)
+for t in result.data:
+    print(t.name, t.seeders, t.size, t.magnet[:50])
+```
+
+`Client` does the same with your own [settings](#settings). Close it when you're done, or use `with`:
+
+```python
+from torrent_api import Client
+
+with Client() as client:
+    result = client.search("big buck bunny", site="nyaasi,therarbg", limit=5)
+    print(result.total, result.duplicates_merged, result.sites)
+    for t in client.recent("yts", limit=3).data:
+        print(t.name, t.published, t.extra.get("quality"))
+```
+
+For bots and other asyncio code, `AsyncClient` has the same methods, awaited:
+
+```python
+import asyncio
+from torrent_api import AsyncClient
+
+async def main():
+    async with AsyncClient() as client:
+        result = await client.search("one piece", site=["nyaasi", "knaben"], limit=5)
+        for t in result.data:
+            print(t.seeders, t.name, t.found_on)
+        print(result.sites)
+
+asyncio.run(main())
+```
+
+Without `async with`, call `await client.close()` when you're done.
+
+The methods, on both clients and as module functions:
+
+```python
+search(query, site=None, *, category=None, page=1, limit=None, uploader=None, language=None)
+trending(site=None, *, category=None, page=1, limit=None, uploader=None, language=None)
+recent(site=None, *, category=None, page=1, limit=None, uploader=None, language=None)
+get_torrent(url)    # one torrent page on 1337x, KickAss, LimeTorrents or EXT, like /search_url
+sites()             # list[SiteInfo], like /api/v1/sites
+```
+
+`search` with a `category` runs the site's category search. `limit=None` means the site's maximum. `uploader` and `language` filter the rows as on the [HTTP API](#search).
+
+### The `site` argument
+
+- one name: `site="yts"`;
+- several names, as a comma-separated string or a list: `site="nyaasi,therarbg"` or `site=["nyaasi", "therarbg"]`;
+- `None` (the default): every site that supports the request, like the `/all` routes.
+
+Names are trimmed, lowercased and deduplicated. Several sites run in parallel and are merged as described in [Several sites at once](#several-sites-at-once).
+
+### Results
+
+Every method except `sites()` returns a `SearchResult`:
+
+| Field | Type | Notes |
+|---|---|---|
+| `data` | `list[Torrent]` | The rows |
+| `total` | `int` | Number of rows |
+| `current_page`, `total_pages` | `int \| None` | `None` when the site doesn't say, and for several sites |
+| `dropped_without_link` | `int` | Rows the site listed but whose magnet couldn't be fetched, summed over sites |
+| `duplicates_merged` | `int` | Rows merged by info hash; 0 for one site |
+| `sites` | `dict[str, str]` | Each site's outcome: `ok`, `no results`, `blocked or down`, `timed out`, `error` or `not supported` |
+| `time` | `float` | Seconds taken |
+
+A `Torrent` has the fields listed in [Responses](#responses), with the same names and in the same order. Text fields are `str | None`; `size_bytes`, `seeders`, `leechers` and `downloads` are `int | None`; `published` is a UTC `datetime | None`; `languages` and `found_on` are lists; `extra` is a dict.
+
+`sites()` returns a `SiteInfo` per site: `name`, `url`, `mirrors`, `categories`, `limit`, the feature flags `search_by_category`, `trending`, `trending_category`, `recent`, `recent_category` and `url_lookup`, `cloudflare`, and `status` (see [Site status and config](#site-status-and-config)).
+
+These are Pydantic models. Use `model_dump()` for dicts and `model_dump_json()` for JSON, which writes `published` as ISO 8601 ending in `Z`:
+
+```python
+import torrent_api
+
+t = torrent_api.search("ubuntu", site="therarbg", limit=1).data[0]
+print(t.model_dump(mode="json", include={"name", "hash", "size_bytes", "published", "found_on"}))
+# {'name': 'ubuntu-24.04.1-desktop-amd64.iso', 'hash': '4A3F5E08BCEF825718EDA30637230585E3330599', 'size_bytes': 6206227742, 'published': '2026-04-23T12:56:50Z', 'found_on': ['therarbg']}
+```
+
+### Exceptions
+
+Every exception subclasses `TorrentApiError`. Each message is the HTTP API's error message for the same case.
+
+| Exception | Raised when | HTTP API status |
+|---|---|---|
+| `UnknownSite` (also a `ValueError`) | A site name isn't supported, or no site was given (`""`, `[]`). `.supported` lists the names | 404 |
+| `SiteRetired` | The site is retired. `.reason` says why | 410 |
+| `UnsupportedFeature` (also a `ValueError`) | The one site asked for lacks the feature or category. `.categories` lists its categories | 404 |
+| `SiteUnavailable` | The one site asked for was blocked, down, timed out or crashed, or listed results but none of their magnets could be fetched | 503 |
+| `InvalidUrl` (also a `ValueError`) | `get_torrent` got a URL that isn't on a supported site or its mirrors | 400 |
+
+- **No results is not an error.** You get a `SearchResult` with empty `data` (the HTTP API answers 404 instead).
+- **Several sites never raise for one failing site.** Check `.sites` for each site's outcome. They still raise for argument errors, such as an unknown or retired site name. A site in the list that lacks the feature shows as `not supported`.
+
+```python
+import torrent_api
+from torrent_api import TorrentApiError
+
+for call in (
+    lambda: torrent_api.search("ubuntu", site="nosuchsite"),
+    lambda: torrent_api.search("ubuntu", site="zooqle"),
+    lambda: torrent_api.trending("nyaasi"),
+    lambda: torrent_api.get_torrent("https://example.com/torrent/1"),
+):
+    try:
+        call()
+    except TorrentApiError as e:
+        print(type(e).__name__, "-", e)
+
+result = torrent_api.search("zzqxjv no such thing", site="yts")
+print(result.total, result.sites)
+```
+
+```
+UnknownSite - Selected site not available: nosuchsite
+SiteRetired - zooqle is deprecated: site is down (Cloudflare 522: origin unreachable)
+UnsupportedFeature - Trending is not available for nyaasi.
+InvalidUrl - URL is not on a supported site.
+0 {'yts': 'no results'}
+```
+
+### Settings
+
+Pass a `Settings` to `Client` or `AsyncClient`. Plain `Settings()` ignores environment variables; `Settings.from_env()` reads the same variables, with the same defaults, as the server (see [Configuration](#configuration)).
+
+| Field | Default | Environment variable read by `from_env()` |
+|---|---|---|
+| `flaresolverr_url` | `None` | `FLARESOLVERR_URL`. Needed for sites marked ¹ |
+| `http_proxy` | `None` | `HTTP_PROXY` |
+| `clearance_ttl` | `1800` | `CLEARANCE_TTL`. Seconds a solved Cloudflare clearance is reused |
+| `cache` | `"memory"` | `CACHE_BACKEND` (`redis` if `REDIS_URL` is set, else `sqlite`; `none` gives `None`). `"memory"`, `"sqlite"`, `"redis"` or `None` |
+| `cache_ttl` | `600` | `CACHE_TTL`. Seconds a result is reused; `0` turns off result caching |
+| `redis_url` | `None` | `REDIS_URL`. Needed for `cache="redis"`, which also needs the `redis` extra |
+| `sqlite_path` | `None` (a file in `/dev/shm` or the temp folder) | `CACHE_SQLITE_PATH` |
+| `down_ttl` | `300` | `DOWN_TTL`. Seconds a site that just failed is skipped; doubles with each failure in a row |
+| `down_ttl_max` | `86400` | `DOWN_TTL_MAX` |
+| `site_timeout` | `20` | none. Seconds before a site is dropped from a multi-site request |
+
+```python
+from torrent_api import Client, Settings
+
+client = Client(Settings(flaresolverr_url="http://localhost:8191", cache="sqlite", cache_ttl=300))
+```
+
+The default `cache="memory"` keeps everything in the process and writes no files. The store holds more than results: it also remembers which sites failed recently (so they're skipped instead of waited on) and solved Cloudflare clearances. `cache=None` turns all of that off.
+
+### Several workers or processes
+
+Server workers and SDK processes don't share memory. Shared state goes through the cache store; the rest is per process.
+
+| State | Server with several gunicorn workers (`Settings.from_env()`) | SDK in several processes (default `Settings()`) |
+|---|---|---|
+| Result cache | Shared: the SQLite file (one machine) or Redis (several machines) | Per process; shared with `cache="sqlite"` or `cache="redis"` |
+| "Site failed recently" and its backoff | Shared through the store | Per process; shared with SQLite or Redis |
+| Solved Cloudflare clearances | Shared: one worker solves, the others reuse it | Per process, so each solves once; shared with SQLite or Redis |
+| Spacing between requests to a site | Per worker: N workers can reach N times the configured rate | Per process |
+| aiohttp connections | Per worker | Per client |
+
+Two workers failing on the same site at the same moment count one failure, so the backoff grows a step slower. If a site rate-limits a multi-worker deployment, raise its `request_interval` (see [Reliability](#reliability)).
+
+### Notes
+
+- `Client` runs its requests on its own event loop in a background thread, so it works in Jupyter, inside a running event loop and in forked child processes. In async code, prefer `AsyncClient`: a `Client` call blocks the caller's loop until it returns.
+- A closed client raises `RuntimeError`. Make a new one.
+- A single-site request has no overall timeout. `site_timeout` applies only to multi-site requests; to bound one site, wrap an `AsyncClient` call in `asyncio.wait_for`.
+- The library logs to the `torrent_api` logger and never configures logging itself.
+
+---
+
+## Running the HTTP API
 
 ### Docker (recommended)
 
@@ -78,28 +272,45 @@ This starts the API on http://localhost:8009 with Redis (cache) and FlareSolverr
 
 It runs anywhere Docker does, including a Synology NAS (Container Manager → Project → point it at this folder).
 
-### Without Docker
+### From PyPI
+
+```sh
+pip install "torrent-api-py[server]"     # or "torrent-api-py[server,redis]" for a Redis cache
+torrent-api serve --host 0.0.0.0 --port 8009 --workers 1
+```
+
+`--host`, `--port` and `--workers` default to `0.0.0.0`, `8009` and `1`. Without the `server` extra, `torrent-api serve` prints the install command and exits.
+
+### From source
 
 Needs Python 3.12+ and [Poetry](https://python-poetry.org/docs/#installation) 2.
 
 ```sh
 git clone https://github.com/Ryuk-me/Torrent-Api-py
 cd Torrent-Api-py
-poetry install                 # add -E redis to use a Redis cache
-poetry run python main.py      # http://localhost:8009
+poetry install -E server -E redis
+poetry run torrent-api serve     # http://localhost:8009
 ```
 
-For production, run it under gunicorn. It reads the worker count from `WEB_CONCURRENCY`:
+`poetry run python main.py` still works too.
+
+### In production
+
+Run it under gunicorn. It reads the worker count from `WEB_CONCURRENCY` when `-w` isn't given:
 
 ```sh
-poetry run gunicorn -w 4 -k uvicorn.workers.UvicornWorker -b 0.0.0.0:8009 main:app
+gunicorn -w 4 -k uvicorn_worker.UvicornWorker -b 0.0.0.0:8009 torrent_api.server.app:app
 ```
+
+The app is `torrent_api.server.app:app`. The old `main:app` still works from a checkout, through `main.py`. The old worker class `uvicorn.workers.UvicornWorker` also still works, but uvicorn has deprecated it.
+
+The server builds its client in the app's lifespan. With the lifespan turned off (`uvicorn --lifespan off`), `/health` still answers but every search returns `500`.
 
 ---
 
 ## Configuration
 
-Everything is set with environment variables. All of them are optional.
+The server is configured with environment variables. All of them are optional. The SDK ignores them unless you pass `Settings.from_env()` (see [Settings](#settings)).
 
 | Variable | Default | What it does |
 |---|---|---|
@@ -108,7 +319,7 @@ Everything is set with environment variables. All of them are optional.
 | `CLEARANCE_TTL` | `1800` | Seconds a solved Cloudflare clearance is shared between workers |
 | `HTTP_PROXY` | unset | e.g. `http://proxy-host:port`. Sends all scraping through a proxy (a Tor proxy such as `dperson/torproxy` works) |
 | `CACHE_BACKEND` | `redis` if `REDIS_URL` is set, else `sqlite` | `redis`, `sqlite` (built into Python, nothing to install) or `none` |
-| `REDIS_URL` | unset | e.g. `redis://localhost:6379/0`. Needs `poetry install -E redis` (the Docker image includes it) |
+| `REDIS_URL` | unset | e.g. `redis://localhost:6379/0`. Needs the `redis` extra (the Docker image includes it) |
 | `CACHE_SQLITE_PATH` | `/dev/shm/torrent-api-cache.sqlite` (RAM on Linux), else the temp folder | Where the SQLite cache file lives |
 | `CACHE_TTL` | `600` | Seconds a result is reused. `0` turns off result caching |
 | `DOWN_TTL` | `300` | Seconds a site that just failed is skipped. It doubles with each failure in a row. `0` turns this off |
@@ -124,7 +335,7 @@ The SQLite backend needs no setup and is shared by all workers on one machine. U
 
 ### Reliability
 
-- **Spacing.** Sites that throttle bursts get a minimum gap between requests (`request_interval` in [`helper/is_site_available.py`](helper/is_site_available.py), e.g. 0.1 s for 1337x and 0.5 s for Nyaa). The gap is kept per worker.
+- **Spacing.** Sites that throttle bursts get a minimum gap between requests (`request_interval` in [`torrent_api/_core/registry.py`](torrent_api/_core/registry.py), e.g. 0.1 s for 1337x and 0.5 s for Nyaa). The gap is kept per worker.
 - **Retries.** A connection error, timeout status (`408`), `429` or `5xx` is retried once after a 2 to 3 second wait, or after the site's `Retry-After` if that's 10 seconds or less.
 - **Backing off.** A site that still fails is skipped for `DOWN_TTL` seconds (5 minutes), then 10, 20, 40 minutes and so on up to `DOWN_TTL_MAX` (1 day) while it keeps failing. A `Retry-After` from the site sets the wait instead. One success resets it. A `429` without `Retry-After` only loses that one page.
 - **Mirrors.** Sites with mirror domains (1337x, Nyaa, YTS, YourBittorrent, TorrentGalaxy, EZTV, Tokyo Toshokan) try them in order when the main domain fails. The list is in each site's `mirrors`, shown at [`/api/v1/sites/config`](#site-status-and-config), and `/search_url` accepts mirror URLs too.
@@ -187,6 +398,9 @@ Results are merged. Rows with the same info hash become one row, which keeps the
 {
   "data": [ ... ],
   "total": 34,
+  "current_page": null,
+  "total_pages": null,
+  "dropped_without_link": 0,
   "duplicates_merged": 12,
   "sites": { "1337x": "ok", "piratebay": "ok", "yts": "no results", "torlock": "not supported", "kickass": "timed out" },
   "time": 2.1
@@ -205,7 +419,7 @@ A site's status is one of `ok`, `no results`, `not supported`, `timed out`, `blo
 
 ### Site status and config
 
-- `/api/v1/sites` lists the supported sites, the retired ones with their reasons, and each site's live status: `ok`, `down` (it failed recently and is being skipped) or `needs FLARESOLVERR_URL`.
+- `/api/v1/sites` lists the supported sites, the retired ones with their reasons, and each site's status: `ok`, `down` or `needs FLARESOLVERR_URL`. `down` means a request to the site failed recently and it's being skipped; `ok` means no recent failure. Nothing is probed, so a freshly started server or SDK client shows every site as `ok` until a request fails.
 - `/api/v1/sites/config` lists what each site supports: categories, trending, recent and max `limit`, plus its `mirrors` and `request_interval` where it has them.
 - `/health` reports the app version and uptime. It never needs an API key.
 
@@ -259,7 +473,7 @@ Example: `/api/v1/search?site=therarbg&query=tt0848228&limit=1`
       "leechers": 50,
       "downloads": null,
       "date": "2026-12-08 06:34",
-      "published": "2026-12-08T06:34:27+00:00",
+      "published": "2026-12-08T06:34:27Z",
       "category": "Movies",
       "uploader": "anonymous",
       "imdb": "tt0848228",
@@ -275,11 +489,13 @@ Example: `/api/v1/search?site=therarbg&query=tt0848228&limit=1`
   "current_page": 1,
   "total_pages": 56,
   "dropped_without_link": 0,
+  "duplicates_merged": 0,
+  "sites": { "therarbg": "ok" },
   "time": 0.23
 }
 ```
 
-Single-site responses always have the six top-level keys shown above. `dropped_without_link` counts rows the site listed but whose magnet couldn't be fetched (for example, the detail page failed). `current_page` and `total_pages` are `null` when the site doesn't say.
+Every response has the eight top-level keys shown above, for one site or several. `dropped_without_link` counts rows the site listed but whose magnet couldn't be fetched (for example, the detail page failed), summed over sites. `current_page` and `total_pages` are `null` when the site doesn't say, and in multi-site responses.
 
 ### Languages
 
@@ -305,9 +521,13 @@ Recognised languages: `english`, `hindi`, `tamil`, `telugu`, `malayalam`, `kanna
 |---|---|
 | Docker / any VPS / NAS | `docker compose up -d`, or build the `Dockerfile` (listens on 8009) |
 | Render | [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/Ryuk-me/Torrent-Api-py). Uses `render.yaml` |
-| Heroku | [![Deploy](https://www.herokucdn.com/deploy/button.svg)](https://heroku.com/deploy). Uses `Procfile` and `app.json` |
+| Heroku | [![Deploy](https://www.herokucdn.com/deploy/button.svg)](https://heroku.com/deploy). Uses `Procfile` and `app.json`; `bin/post_compile` installs the `server` and `redis` extras |
 | Okteto | `okteto-stack.yaml` builds the Dockerfile |
-| AWS Lambda | `main.handler` is a [Mangum](https://github.com/jordaneremieff/mangum) handler. Set `CACHE_BACKEND=none` or point `REDIS_URL` at a Redis |
+| AWS Lambda | `torrent_api.server.app.handler` (or `main.handler` from a checkout) is a [Mangum](https://github.com/jordaneremieff/mangum) handler. Install the `server` extra. Set `CACHE_BACKEND=none` or point `REDIS_URL` at a Redis |
+
+Any other platform needs the `server` extra installed (`pip install "torrent-api-py[server,redis]"` or `poetry install --only main -E server -E redis`) and the start command `gunicorn -k uvicorn_worker.UvicornWorker torrent_api.server.app:app`. Without the extra the server fails at startup with `No module named 'fastapi'`. A Render service created in the dashboard instead of from `render.yaml` needs its build command changed to `poetry install --only main -E server -E redis`.
+
+On Lambda, Mangum runs the app's lifespan on every invocation, so nothing stays warm between invocations: no in-process cache, connection pool or Cloudflare clearance. Use Redis to share the cache.
 
 Free hosting tiers don't run FlareSolverr, so 1337x and EXT will answer `503` there unless `FLARESOLVERR_URL` points at one you host.
 
