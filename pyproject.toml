@@ -1,13 +1,50 @@
 [project]
 name = "torrent-api-py"
-version = "1.0.1"
-description = "Unofficial Torrent-Api"
+version = "2.0.0"
+description = "Search 1337x, The Pirate Bay, YTS, Nyaa and other torrent sites from Python, or run them as an HTTP API"
 readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
 requires-python = ">=3.12,<3.16"
-dependencies = ["fastapi (>=0.166.0,<0.167.0)", "aiohttp[speedups] (>=3.14.5,<4.0.0)", "gunicorn (>=27.0.1,<28.0.0)", "mangum (>=0.22.0,<0.23.0)", "uvicorn[standard] (>=0.56.0,<0.57.0)", "selectolax (>=1.0.2,<2.0.0)"]
+keywords = ["torrent", "scraper", "sdk", "api", "fastapi", "1337x", "piratebay", "yts", "nyaa"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Framework :: AsyncIO",
+    "Framework :: FastAPI",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Internet :: WWW/HTTP :: Indexing/Search",
+    "Typing :: Typed",
+]
+dependencies = [
+    "aiohttp[speedups] (>=3.14.5,<4.0.0)",
+    "selectolax (>=1.0.2,<2.0.0)",
+    # 2.5 added coerce_numbers_to_str, which the models use
+    "pydantic (>=2.5,<3.0.0)",
+]
 
 [project.optional-dependencies]
+server = [
+    "fastapi (>=0.166.0,<0.167.0)",
+    "uvicorn[standard] (>=0.56.0,<0.57.0)",
+    "gunicorn (>=27.0.1,<28.0.0)",
+    # gunicorn's uvicorn worker class; uvicorn.workers is deprecated
+    "uvicorn-worker (>=0.4.0,<0.5.0)",
+    "mangum (>=0.22.0,<0.23.0)",
+]
 redis = ["redis (>=8.2.0,<9.0.0)"]
+
+[project.scripts]
+torrent-api = "torrent_api.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/Ryuk-me/Torrent-Api-py"
+Repository = "https://github.com/Ryuk-me/Torrent-Api-py"
+Issues = "https://github.com/Ryuk-me/Torrent-Api-py/issues"
+
 [tool.poetry]
 package-mode = true
 packages = [{ include = "torrent_api" }]
@@ -18,6 +55,10 @@ dev = [
     "pytest-asyncio (>=1.5.0,<2.0.0)",
     "httpx (>=0.29.0,<0.30.0)"
 ]
+
+[build-system]
+requires = ["poetry-core>=2.2,<3"]
+build-backend = "poetry.core.masonry.api"
 
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
