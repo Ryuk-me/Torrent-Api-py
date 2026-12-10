@@ -9,4 +9,12 @@ dependencies = ["fastapi (>=0.166.0,<0.167.0)", "aiohttp[speedups] (>=3.14.5,<4.
 [project.optional-dependencies]
 redis = ["redis (>=8.2.0,<9.0.0)"]
 [tool.poetry]
-package-mode = false
+package-mode = true
+packages = [{ include = "torrent_api" }]
+
+[dependency-groups]
+dev = [
+    "pytest (>=9.2.0,<10.0.0)",
+    "pytest-asyncio (>=1.5.0,<2.0.0)",
+    "httpx (>=0.29.0,<0.30.0)"
+]

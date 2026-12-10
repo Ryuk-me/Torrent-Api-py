@@ -8,4 +8,4 @@ COPY pyproject.toml poetry.lock ./
 RUN poetry install --only main --no-root -E redis
 COPY . .
 # gunicorn reads the worker count from WEB_CONCURRENCY
-CMD ["gunicorn", "-k", "uvicorn.workers.UvicornWorker", "--bind", "0.0.0.0:8009", "main:app"]
+CMD ["gunicorn", "-k", "uvicorn.workers.UvicornWorker", "--bind", "0.0.0.0:8009", "torrent_api.server.app:app"]

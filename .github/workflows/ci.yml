@@ -19,14 +19,11 @@ jobs:
       - name: Install Poetry
         run: pipx install "poetry>=2,<3"
       - name: Install dependencies
-        run: poetry install --no-root -E redis
+        run: poetry install -E redis
       - name: The app and every scraper import
         run: poetry run python -c "import main"
-      - name: Self-checks
-        run: |
-          poetry run python -m helper.normalize
-          poetry run python -m helper.cache
-          poetry run python -m helper.torznab
+      - name: Tests
+        run: poetry run pytest
 
   docker:
     runs-on: ubuntu-latest
