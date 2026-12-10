@@ -1,5 +1,6 @@
 import pytest
 
+from torrent_api import client
 from torrent_api._core import registry
 from torrent_api._core.runtime import Runtime, current, set_default
 from torrent_api.settings import Settings
@@ -11,6 +12,9 @@ def fresh_runtime():
     set_default(Runtime(Settings()))
     yield
     set_default(None)
+    if client._shared is not None:  # the module shortcuts' client would otherwise keep its cache across tests
+        client._shared.close()
+        client._shared = None
 
 
 class FakeSite:

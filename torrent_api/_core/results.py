@@ -12,7 +12,7 @@ from torrent_api._core.cache import EMPTY_TTL, cache_get, cache_set, is_down
 from torrent_api._core.runtime import current
 from torrent_api._core.registry import all_sites, deprecated_sites, resolve
 from torrent_api._core.normalize import normalize
-from torrent_api.exceptions import InvalidUrl, SiteRetired, SiteUnavailable
+from torrent_api.exceptions import InvalidUrl, SiteRetired, SiteUnavailable, TorrentApiError
 from torrent_api.models import SearchResult, SiteInfo, Torrent
 
 log = logging.getLogger("torrent_api")
@@ -137,6 +137,17 @@ def _model(resp):
     return SearchResult.model_validate({**resp, "data": rows, "total": len(rows), "time": resp.get("time") or 0})
 
 
+async def _get_single(site, method, *args):
+    """get_results for a one-site request: a scraper crash becomes SiteUnavailable, like a block or a timeout."""
+    try:
+        return await get_results(site, method, *args)
+    except TorrentApiError:
+        raise
+    except Exception as e:
+        log.exception("%s %s failed", site, method)
+        raise SiteUnavailable(site) from e
+
+
 def _single(site, resp, uploader=None, language=None):
     if resp is None:
         raise SiteUnavailable(site)
@@ -158,7 +169,7 @@ async def run(site, method, args, *, page=1, limit=None, category=None, uploader
     sites, skipped = resolve(site, method, category)
     if site is not None and len(sites) == 1 and not skipped:
         site = sites[0]
-        return _single(site, await get_results(site, method, *args, page, _limit(site, limit)), uploader, language)
+        return _single(site, await _get_single(site, method, *args, page, _limit(site, limit)), uploader, language)
     return await combined(sites, method, args, page, limit, uploader, language, skipped)
 
 
@@ -188,7 +199,7 @@ async def lookup(url, site=None):
         raise InvalidUrl(f"URL belongs to {found}, not {site}.")
     if found not in _lookup_sites():
         raise InvalidUrl(f"Lookup by URL is not available for {found}.", _lookup_sites())
-    resp = await get_results(found, "get_torrent_by_url", parts._replace(scheme="https", fragment="").geturl())
+    resp = await _get_single(found, "get_torrent_by_url", parts._replace(scheme="https", fragment="").geturl())
     return _single(found, resp)
 
 

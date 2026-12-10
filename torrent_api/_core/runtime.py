@@ -34,6 +34,11 @@ class Runtime:
         loop = asyncio.get_running_loop()
         # sessions and locks are bound to their loop; recreate if the loop changed (asyncio.run twice, Lambda)
         if self._session is None or self._session.closed or self._loop is not loop:
+            if self._session is not None and self._loop.is_closed():
+                # its loop is gone, so this only marks it closed; without it aiohttp logs "Unclosed client session"
+                await self._session.close()
+            # shortcut: a session on another loop that is still running is left open for that loop's requests;
+            # close it there if one client is ever shared by two live loops at once
             self._session = aiohttp.ClientSession(
                 timeout=TIMEOUT,
                 connector=aiohttp.TCPConnector(limit_per_host=LIMIT_PER_HOST),

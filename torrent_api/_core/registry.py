@@ -392,6 +392,8 @@ def resolve(site: str | Sequence[str] | None, method: str, category: str | None)
     if site is None:
         return [s for s in all_sites if not unsupported(s, method, category)], {}
     parts = site.split(",") if isinstance(site, str) else site
+    if not isinstance(parts, (list, tuple)) or not all(isinstance(n, str) for n in parts):
+        raise TypeError(f"site must be a name, a comma-separated string or a list of names, not {site!r}")
     names = list(dict.fromkeys(n.strip().lower() for n in parts if n.strip()))
     if not names:
         raise UnknownSite("", all_sites)

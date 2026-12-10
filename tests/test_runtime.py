@@ -43,7 +43,7 @@ def test_runtime_survives_a_new_event_loop():  # Review Focus 3
     rt = Runtime(Settings())
     s1 = asyncio.run(rt.session())
     s2 = asyncio.run(rt.session())
-    assert s2 is not s1 and not s2.closed
+    assert s2 is not s1 and not s2.closed and s1.closed  # the old loop's session is closed, not abandoned
     asyncio.run(rt.aclose())
 
 
