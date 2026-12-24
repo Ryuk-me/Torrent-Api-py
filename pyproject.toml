@@ -29,14 +29,14 @@ dependencies = [
 
 [project.optional-dependencies]
 server = [
-    "fastapi (>=0.166.0,<1.0.0)",
-    "uvicorn[standard] (>=0.56.0,<1.0.0)",
+    "fastapi (>=0.168.4,<1.0.0)",
+    "uvicorn[standard] (>=0.58.0,<1.0.0)",
     "gunicorn (>=27.0.1,<28.0.0)",
     # gunicorn's uvicorn worker class; uvicorn.workers is deprecated
     "uvicorn-worker (>=0.4.0,<1.0.0)",
     "mangum (>=0.22.0,<1.0.0)",
 ]
-redis = ["redis (>=8.2.0,<9.0.0)"]
+redis = ["redis (>=8.2.1,<9.0.0)"]
 
 [project.scripts]
 torrent-api = "torrent_api.cli:main"
